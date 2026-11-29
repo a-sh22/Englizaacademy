@@ -1062,6 +1062,38 @@ button[onclick="toggleReviews()"]:hover{
 color:#FACC15;
 transform:translateY(-1px);
 }
+/* ===== تحسين تفاصيل البرنامج (وضوح الخط) ===== */
+#course .program-intro{
+  font-size:16.5px;
+  line-height:2.1;
+  color:#e5e7eb;
+  opacity:1;
+  max-width:560px;
+}
+#course .program-intro strong{
+  color:#FACC15;
+  font-weight:700;
+}
+#course .program-box{
+  padding:24px 20px;
+  border:1px solid rgba(250,204,21,.14);
+}
+#course .program-box h4{
+  font-size:19px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+#course .program-box p{
+  font-size:16px;
+  line-height:2;
+  color:#f1f5f9;
+  font-weight:500;
+}
+@media (max-width:480px){
+  #course .program-intro{ font-size:15.5px; }
+  #course .program-box h4{ font-size:17.5px; }
+  #course .program-box p{ font-size:15px; line-height:1.95; }
+}
 </style>
 </head>
 <body>
@@ -1108,9 +1140,6 @@ transform:translateY(-1px);
       </p>
     </div>
 
-   <div class="earlo-container">
-  <img src="earlo .PNG" class="earlo" alt="شخصية إيرلو">
-</div>
 
 </div> <!-- about-box -->
 </section> <!-- about -->
@@ -1288,7 +1317,7 @@ transform:translateY(-1px);
 
 
   <!-- القيمة -->
- <div style="margin-bottom:28px; font-size:18px; line-height:1.8;">
+ <div style="margin:0 auto 16px; max-width:340px; font-size:15px; line-height:1.7; color:#cbd5e1;">
   استثمار واحد في لغتك الإنجليزية،
   <br>
   <span style="color:#FACC15; font-weight:600;">
@@ -1298,14 +1327,16 @@ transform:translateY(-1px);
   
   <!-- تنبيه الدفعة -->
   <div style="
-margin:20px auto;
-padding:12px;
-max-width:420px;
+margin:10px auto 6px;
+padding:7px 14px;
+display:inline-block;
+max-width:320px;
 background:rgba(250,204,21,0.08);
 border:1px solid rgba(250,204,21,0.25);
-border-radius:12px;
-font-size:15px;
+border-radius:10px;
+font-size:13px;
 font-weight:600;
+line-height:1.6;
 color:#FACC15;
 ">
 
@@ -1745,7 +1776,7 @@ opacity:.9;">
     <a href="https://www.instagram.com/engliza_academy_/"
        target="_blank"
        style="color:#FACC15; font-weight:600; text-decoration:none;">
-       @_engliza_academy
+       @engliza_academy_
     </a>
     <br><br>
     أو عبر البريد الإلكتروني:
@@ -1835,16 +1866,15 @@ opacity:.9;">
   <h3>📄 الشروط والأحكام</h3>
 
   <p>
-• الكورس رقمي ويصلك مباشرة بعد الدفع 💻✨<br>
-• نظرًا لطبيعته الرقمية، لا يمكن استرجاع المبلغ بعد التفعيل<br>
-• الاشتراك شخصي، ونرجو عدم مشاركة المحتوى 🤍<br>
-• نحدث الكورس باستمرار لتقديم أفضل تجربة لك 🚀<br><br>
+• الكورس رقمي، ويوصلك رابط الدخول على إيميلك مباشرة بعد الدفع 💻<br>
+• لأن المحتوى ينفتح لك كامل فور الدفع، ما نقدر نسترجع المبلغ بعد التفعيل، عشان كذا لا تتردد تسألنا عن أي شي قبل الشراء 🤍<br>
+• الاشتراك شخصي لك، ونتمنى ما تشارك المحتوى مع غيرك<br>
+• نطوّر الكورس باستمرار عشان تاخذ أفضل تجربة 🚀<br><br>
 
-💙 هدفنا الأول هو تطوير مستواك،  
-وأي استفسار أو مشكلة فريقنا دائمًا معك 🤝✨<br><br>
+💙 ولو واجهتك أي مشكلة أو عندك سؤال، فريقنا معك ويرد عليك بأسرع وقت.<br><br>
 
-بإتمام الشراء، أنت توافق على هذه الشروط،  
-ونتمنى لك رحلة ممتعة ومثمرة في تعلم الإنجليزية 🌟
+بإتمام الشراء، أنت توافق على هذه الشروط،
+ونتمنى لك رحلة ممتعة في تعلّم الإنجليزي 🌟
 </p>
 <p style="margin-top:10px; color:#FACC15; font-weight:600;">
 ✨ كل شيء واضح وبسيط — ركّز على تعلّمك والباقي علينا
@@ -1878,7 +1908,8 @@ opacity:.9;">
 </div> <!-- section-box -->
   
 <footer>
-  <p id="footer-text">© 2025 أكاديمية إنجليزا – جميع الحقوق محفوظة</p>
+  <p id="footer-text">© <span id="footer-year">2026</span> أكاديمية إنجليزا – جميع الحقوق محفوظة</p>
+  <script>try{document.getElementById("footer-year").textContent=new Date().getFullYear();}catch(e){}</script>
 </footer>
 
 <script>
@@ -1899,7 +1930,14 @@ function buyNow(){
     gtag('event', 'begin_checkout', { currency: 'USD', value: 123 });
   } catch (e) {}
 
-  setTimeout(function(){ window.location.href = CHECKOUT_URL; }, 250);
+  var url = CHECKOUT_URL;
+  try {
+    if (window.affonso_referral) {
+      url += '&metadata_affonso_referral=' + encodeURIComponent(window.affonso_referral);
+    }
+  } catch (e) {}
+
+  setTimeout(function(){ window.location.href = url; }, 250);
 }
 
 
