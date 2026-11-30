@@ -868,7 +868,8 @@ import {
 
 import {
     getAuth,
-    onAuthStateChanged
+    onAuthStateChanged,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
 import {
@@ -1051,6 +1052,23 @@ async function loadUserData(user) {
 onAuthStateChanged(auth, async function(user) {
     if (!user) {
         currentUser = null;
+        window.location.href = "login.html";
+        return;
+    }
+
+    /* ✅ التحقق من الاشتراك: إذا الاشتراك غير فعّال يطلع من المنصة */
+    try {
+        const accessDoc = await getDoc(
+            doc(db, "allowedEmails", (user.email || "").trim().toLowerCase())
+        );
+        if (!accessDoc.exists() || accessDoc.data().active !== true) {
+            await signOut(auth);
+            window.location.href = "login.html";
+            return;
+        }
+    } catch (error) {
+        console.error("Access check error:", error);
+        await signOut(auth);
         window.location.href = "login.html";
         return;
     }
