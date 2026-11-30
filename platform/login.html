@@ -1541,6 +1541,8 @@ and (orientation:portrait) {
                     </div>
 
                     <p class="password-note">
+                        📩 سجّل بنفس البريد الإلكتروني اللي استخدمته في الدفع.
+                        <br>
                         🔒 احتفظ بكلمة المرور في مكان آمن،
                         ستحتاج إليها عند تسجيل الدخول لاحقًا.
                     </p>
@@ -1595,13 +1597,15 @@ import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     sendPasswordResetEmail,
-    updateProfile
+    updateProfile,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
 import {
     getFirestore,
     doc,
     setDoc,
+    getDoc,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 
@@ -1702,6 +1706,25 @@ function clearMessage(element) {
     element.className = "message";
 }
 
+/* ACCESS CHECK: هل هذا الإيميل دفع؟ */
+const NO_ACCESS_MESSAGE =
+    "هذا البريد غير مسجّل كمشترك. استخدم نفس البريد الإلكتروني اللي دفعت فيه، أو تواصل معنا على support@englizaacademy.com";
+
+async function hasAccess(user, retries) {
+    const email = (user.email || "").trim().toLowerCase();
+    for (let i = 0; i <= retries; i++) {
+        try {
+            const snap = await getDoc(doc(db, "allowedEmails", email));
+            if (snap.exists() && snap.data().active === true) return true;
+        } catch (e) {
+            console.error("Access check error:", e);
+        }
+        // الدفع ممكن ياخذ ثواني لين يوصل، فننتظر شوي ونعيد
+        if (i < retries) await new Promise(r => setTimeout(r, 3000));
+    }
+    return false;
+}
+
 /* FIREBASE ERROR TRANSLATION */
 function getArabicError(errorCode) {
     switch (errorCode) {
@@ -1731,6 +1754,9 @@ function getArabicError(errorCode) {
 
         case "auth/network-request-failed":
             return "تعذر الاتصال بالإنترنت. تحقق من الاتصال وحاول مرة أخرى.";
+
+        case "auth/user-disabled":
+            return "تم إيقاف هذا الحساب. للاستفسار تواصل معنا على support@englizaacademy.com";
 
         case "auth/operation-not-allowed":
             return "تسجيل الدخول بهذه الطريقة غير مفعّل حاليًا.";
@@ -1767,6 +1793,18 @@ registerForm.addEventListener("submit", async function(event) {
             email,
             password
         );
+
+        registerSubmitBtn.textContent = "جارٍ التحقق من الاشتراك...";
+
+        const allowed = await hasAccess(userCredential.user, 3);
+        if (!allowed) {
+            // نحذف الحساب اللي انعمل لأن الإيميل ما دفع
+            try { await userCredential.user.delete(); } catch (e) { await signOut(auth); }
+            showMessage(registerMessage, NO_ACCESS_MESSAGE, "error");
+            registerSubmitBtn.disabled = false;
+            registerSubmitBtn.textContent = "إنشاء الحساب";
+            return;
+        }
 
         await updateProfile(userCredential.user, {
             displayName: name
@@ -1835,11 +1873,20 @@ loginForm.addEventListener("submit", async function(event) {
     loginSubmitBtn.textContent = "جارٍ تسجيل الدخول...";
 
     try {
-        await signInWithEmailAndPassword(
+        const loginCredential = await signInWithEmailAndPassword(
             auth,
             email,
             password
         );
+
+        const allowed = await hasAccess(loginCredential.user, 1);
+        if (!allowed) {
+            await signOut(auth);
+            showMessage(loginMessage, NO_ACCESS_MESSAGE, "error");
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.textContent = "تسجيل الدخول";
+            return;
+        }
 
         showMessage(
             loginMessage,
