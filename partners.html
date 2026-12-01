@@ -276,6 +276,7 @@ onAuthStateChanged(auth, (user) => {
 async function load(){
   const email = (auth.currentUser.email || "").toLowerCase();
   try {
+    await auth.currentUser.getIdToken(true); // fresh token (includes email verification)
     const affSnap = await getDocs(query(collection(db, "affiliates"), where("email", "==", email)));
     if (affSnap.empty) { show("noView"); return; }
     const affDoc = affSnap.docs[0]; const a = { code: affDoc.id, ...affDoc.data() };
@@ -289,7 +290,7 @@ async function load(){
     const payouts = paySnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) }));
     render(a, sales, payouts);
     show("appView");
-  } catch(e){ console.error(e); show("noView"); $("noText").textContent = arError(e); }
+  } catch(e){ console.error(e); show("noView"); $("noText").textContent = arError(e) + " (" + (e.code || e.message) + ")"; }
 }
 
 function render(a, sales, payouts){
