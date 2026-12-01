@@ -1967,6 +1967,29 @@ opacity:.9;">
 
 <script>
 
+// ===== Engliza affiliates: remember ?ref= for 30 days =====
+(function(){
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var r = (p.get('ref') || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    if (r) {
+      localStorage.setItem('engliza_ref', JSON.stringify({ code: r, ts: Date.now() }));
+      if (!sessionStorage.getItem('engliza_ref_seen_' + r)) {
+        sessionStorage.setItem('engliza_ref_seen_' + r, '1');
+        fetch('https://engliza-access.englizaacademy.workers.dev/click?ref=' + encodeURIComponent(r), { mode: 'no-cors', keepalive: true });
+      }
+    }
+  } catch (e) {}
+})();
+
+function getEnglizaRef(){
+  try {
+    var o = JSON.parse(localStorage.getItem('engliza_ref') || 'null');
+    if (o && o.code && (Date.now() - o.ts) < 30 * 24 * 60 * 60 * 1000) return o.code;
+  } catch (e) {}
+  return '';
+}
+
 var CHECKOUT_URL = 'https://www.checkout.dodopayments.com/buy/pdt_0NqD4LvgSqnhZCJUy7zSx'
   + '?redirect_url=' + encodeURIComponent('https://www.englizaacademy.com/thank-you.html');
 
@@ -1984,6 +2007,10 @@ function buyNow(){
   } catch (e) {}
 
   var url = CHECKOUT_URL;
+  try {
+    var ref = getEnglizaRef();
+    if (ref) { url += '&metadata_ref=' + encodeURIComponent(ref); }
+  } catch (e) {}
   try {
     if (window.affonso_referral) {
       url += '&metadata_affonso_referral=' + encodeURIComponent(window.affonso_referral);
