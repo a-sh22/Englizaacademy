@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1028">
+<meta name="robots" content="noindex, nofollow">
+<title>Engliza Academy | شركاء إنجليزا</title>
+<style>:root{--navy:#0b1028;--navy2:#111a39;--navy3:#19264b;--purple:#a78bfa;--gold:#e8c77a;--gold2:#f6e4b1;--white:#f8f9ff;--muted:#aeb9d5;--line:rgba(255,255,255,.12);--panel:rgba(255,255,255,.055);--green:#5fd39a;--red:#ff8a8a;--orange:#ffc36b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"SF Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--white);background:radial-gradient(circle at 80% 0%,rgba(167,139,250,.18),transparent 45%),radial-gradient(circle at 0% 30%,rgba(232,199,122,.10),transparent 40%),var(--navy);line-height:1.7;font-size:16px}
+button,input,select{font:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.brand{text-align:center;letter-spacing:.35em;font-size:12px;font-weight:700;color:var(--gold);margin:6px 0 4px}
+.bar{width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--purple));margin:6px auto 14px}
+h1{text-align:center;font-size:24px;margin-bottom:4px}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin-bottom:10px;color:var(--gold2)}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(5,10,30,.5);color:var(--white);outline:none;direction:ltr;text-align:right}
+input:focus,select:focus{border-color:var(--gold)}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1430;font-weight:700;cursor:pointer;margin-top:14px;font-size:16px}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin-top:0}
+.btn:disabled{opacity:.6}
+.msg{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px;display:none}
+.msg.err{display:block;background:rgba(255,100,100,.12);color:var(--red);border:1px solid rgba(255,120,120,.3)}
+.msg.ok{display:block;background:rgba(95,211,154,.12);color:var(--green);border:1px solid rgba(95,211,154,.3)}
+.tabs{display:flex;gap:6px;background:rgba(5,10,30,.45);padding:5px;border-radius:14px;margin-bottom:14px}
+.tab{flex:1;padding:10px 6px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-weight:600;font-size:14px}
+.tab.on{background:var(--navy3);color:var(--gold2);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(5,10,30,.4);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat .n{font-size:22px;font-weight:800;color:var(--gold2)}
+.stat .l{font-size:13px;color:var(--muted)}
+.stat.green .n{color:var(--green)}.stat.orange .n{color:var(--orange)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:0}
+.row .r{text-align:left;direction:ltr}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.paid{background:rgba(95,211,154,.15);color:var(--green)}
+.pill.pending{background:rgba(255,195,107,.15);color:var(--orange)}
+.pill.refunded{background:rgba(255,120,120,.15);color:var(--red)}
+.pill.vip{background:rgba(232,199,122,.18);color:var(--gold)}
+.progress{height:12px;border-radius:10px;background:rgba(5,10,30,.6);overflow:hidden;border:1px solid var(--line)}
+.progress div{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:10px;transition:width .6s}
+.linkbox{display:flex;gap:8px;align-items:center}
+.linkbox input{font-size:14px}
+.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.month button{background:var(--navy3);color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;font-size:18px}
+.month b{font-size:16px}
+.hidden{display:none!important}
+.clickable{cursor:pointer}
+.clickable:hover{background:rgba(255,255,255,.03)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.top a,.top button{color:var(--muted);font-size:13px;background:none;border:0;cursor:pointer;text-decoration:underline}
+.empty{text-align:center;color:var(--muted);padding:14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">ENGLIZA ACADEMY</div>
+  <div class="bar"></div>
+  <h1>شركاء إنجليزا 🤝</h1>
+  <p class="sub" id="subline">تابع مبيعاتك وعمولاتك أول بأول</p>
+
+  <!-- AUTH -->
+  <div id="authView" class="card hidden">
+    <div class="tabs">
+      <button class="tab on" id="tLogin">تسجيل الدخول</button>
+      <button class="tab" id="tReg">أول مرة؟ أنشئ حساب</button>
+    </div>
+    <label>البريد الإلكتروني</label>
+    <input id="email" type="email" autocomplete="username">
+    <label>كلمة المرور</label>
+    <input id="pass" type="password" autocomplete="current-password">
+    <p class="muted hidden" id="regNote" style="margin-top:8px">📩 استخدم نفس الإيميل اللي أعطيته لأكاديمية إنجليزا.</p>
+    <button class="btn" id="authBtn">دخول</button>
+    <button class="btn ghost" id="forgot">نسيت كلمة المرور؟</button>
+    <div class="msg" id="aMsg"></div>
+  </div>
+
+  <!-- VERIFY -->
+  <div id="verifyView" class="card hidden">
+    <h2>📩 أكّد بريدك الإلكتروني</h2>
+    <p class="muted" style="font-size:15px">أرسلنا لك رابط تأكيد على إيميلك. افتحه (وشيك Spam)، وارجع هنا واضغط "أكّدت".</p>
+    <button class="btn" id="vDone">أكّدت ✅</button>
+    <button class="btn ghost" id="vSend">أرسل الرابط مرة ثانية</button>
+    <div class="msg" id="vMsg"></div>
+  </div>
+
+  <!-- NOT AN AFFILIATE -->
+  <div id="noView" class="card hidden">
+    <h2>هذا الإيميل غير مسجّل كشريك</h2>
+    <p class="muted" style="font-size:15px" id="noText">تأكد إنك دخلت بنفس الإيميل اللي أعطيته للأكاديمية، أو تواصل معنا على support@englizaacademy.com</p>
+    <button class="btn ghost" id="noLogout">تسجيل خروج</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="appView" class="hidden">
+    <div class="top"><span class="muted" id="whoami"></span><button id="logout">تسجيل خروج</button></div>
+
+    <div class="card">
+      <h2 id="hello"></h2>
+      <label>رابطك الخاص (شاركه مع متابعينك)</label>
+      <div class="linkbox"><input id="link" readonly><button class="btn small" id="copy">نسخ</button></div>
+      <p class="muted" style="margin-top:8px">أي أحد يفتح رابطك ويشتري خلال 30 يوم، تنحسب البيعة لك ✨</p>
+    </div>
+
+    <div class="card">
+      <h2 id="monthTitle">هالشهر</h2>
+      <div class="grid">
+        <div class="stat"><div class="n" id="clicks">0</div><div class="l">زيارات من رابطك</div></div>
+        <div class="stat"><div class="n" id="mSales">0</div><div class="l">مبيعات هالشهر</div></div>
+        <div class="stat"><div class="n" id="mComm">$0</div><div class="l">عمولة هالشهر</div></div>
+        <div class="stat"><div class="n" id="rate">$13</div><div class="l">عمولتك الحالية لكل بيعة</div></div>
+      </div>
+      <div id="tierBox" style="margin-top:12px">
+        <div class="progress"><div id="tierBar" style="width:0%"></div></div>
+        <p class="muted" id="tierText" style="margin-top:6px"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💰 عمولاتك</h2>
+      <div class="grid">
+        <div class="stat orange"><div class="n" id="pending">$0</div><div class="l">معلّقة ⏳</div></div>
+        <div class="stat green"><div class="n" id="due">$0</div><div class="l">جاهزة للتحويل ✅</div></div>
+      </div>
+      <div class="row" style="margin-top:8px"><span>استلمت لين الحين</span><span class="r" id="paid">$0</span></div>
+      <div class="row"><span>كل أرباحك من البداية</span><span class="r" id="total">$0</span></div>
+      <p class="muted" style="margin-top:8px">العمولة تكون "معلّقة" أول 14 يوم من البيعة (فترة ضمان الطالب)، وبعدها تصير جاهزة. التحويل مرة بالشهر على PayPal.</p>
+    </div>
+
+    <div class="card">
+      <h2>🎁 تحدي الآيفون</h2>
+      <div class="progress"><div id="iphoneBar" style="width:0%"></div></div>
+      <p class="muted" id="iphoneText" style="margin-top:6px"></p>
+    </div>
+
+    <div class="card"><h2>مبيعاتك</h2><div id="salesList"></div></div>
+    <div class="card"><h2>تحويلاتك</h2><div id="payoutsList"></div></div>
+
+    <div class="card">
+      <h2>نظام العمولات</h2>
+      <div id="rules"></div>
+      <p class="muted" style="margin-top:8px">إيميل PayPal المسجّل: <span id="paypal" style="direction:ltr;display:inline-block"></span><br>لأي استفسار: support@englizaacademy.com</p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+// ===== shared logic (commission rules) =====
+const ADMIN_EMAIL = "englizaacademy@gmail.com";
+const HOLD_DAYS = 14;
+const IPHONE_GOAL = 100;
+const SITE = "https://www.englizaacademy.com/";
+
+function toDate(v){ if(!v) return new Date(0); if(v.toDate) return v.toDate(); return new Date(v); }
+function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+const AR_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function monthLabel(key){ const [y,m]=key.split("-"); return AR_MONTHS[Number(m)-1]+" "+y; }
+function shiftMonth(key,delta){ const [y,m]=key.split("-").map(Number); const d=new Date(y,m-1+delta,1); return monthKey(d); }
+function fmtDate(d){ return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(); }
+function usd(n){ return "$"+(Math.round(n*100)/100).toLocaleString("en-US"); }
+function money(amount,currency){
+  try{
+    const f=new Intl.NumberFormat("en-US",{style:"currency",currency:currency||"USD"});
+    const digits=f.resolvedOptions().maximumFractionDigits;
+    return f.format((Number(amount)||0)/Math.pow(10,digits));
+  }catch(e){ return String(amount)+" "+(currency||""); }
+}
+// Normal: per calendar month, sale #1-15 $13, #16-30 $18, #31+ $23. VIP: $26 each.
+function rateFor(index,type){ if(type==="vip") return 26; if(index<15) return 13; if(index<30) return 18; return 23; }
+function nextTierInfo(countThisMonth,type){
+  if(type==="vip") return null;
+  if(countThisMonth<15) return {left:15-countThisMonth,rate:18};
+  if(countThisMonth<30) return {left:30-countThisMonth,rate:23};
+  return null;
+}
+// sales: [{id, createdAt(Date), status}] -> adds .commission and .ready
+function computeCommissions(sales,type){
+  const now=Date.now(); const byMonth={};
+  sales.sort((a,b)=>a.createdAt-b.createdAt);
+  for(const s of sales){
+    s.commission=0; s.ready=false;
+    if(s.status==="refunded") continue;
+    const k=monthKey(s.createdAt); byMonth[k]=(byMonth[k]||0);
+    s.commission=rateFor(byMonth[k],type); byMonth[k]++;
+    s.ready=(now-s.createdAt.getTime())>=HOLD_DAYS*86400000;
+  }
+  return sales;
+}
+function summarize(sales,payouts){
+  let ready=0,pending=0,total=0,count=0;
+  for(const s of sales){ if(s.status==="refunded") continue; count++; total+=s.commission; if(s.ready) ready+=s.commission; else pending+=s.commission; }
+  const paid=payouts.reduce((a,p)=>a+(Number(p.amountUsd)||0),0);
+  return {count,total,ready,pending,paid,due:Math.max(0,ready-paid)};
+}
+function statusPill(s){
+  if(s.status==="refunded") return '<span class="pill refunded">مسترجعة</span>';
+  if(s.ready===false) return '<span class="pill pending">معلّقة</span>';
+  return '<span class="pill paid">مؤكدة</span>';
+}
+function esc(t){ return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function showMsg(el,text,kind){ el.className="msg "+kind; el.textContent=text; }
+function arError(e){
+  const c=(e&&e.code)||"";
+  const m={"auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة.","auth/wrong-password":"كلمة المرور غير صحيحة.","auth/user-not-found":"لا يوجد حساب بهذا البريد.","auth/email-already-in-use":"هذا البريد لديه حساب، استخدم تسجيل الدخول.","auth/weak-password":"كلمة المرور ضعيفة (6 أحرف على الأقل).","auth/invalid-email":"البريد الإلكتروني غير صحيح.","auth/too-many-requests":"محاولات كثيرة، حاول بعد قليل.","permission-denied":"لا توجد صلاحية للوصول."};
+  return m[c]||("حدث خطأ: "+(e&&e.message||c));
+}
+
+
+const app = initializeApp({
+  apiKey:"AIzaSyD-t1qrChOYuMIGO8O3JFVgRZolstvZUrk",
+  authDomain:"engliza-academy.firebaseapp.com",
+  projectId:"engliza-academy",
+  storageBucket:"engliza-academy.firebasestorage.app",
+  messagingSenderId:"389916153039",
+  appId:"1:389916153039:web:95b8a3056b1718cfd353ba"
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = (id) => document.getElementById(id);
+function show(view){ for(const v of ["authView","verifyView","noView","appView"]) $(v).classList.toggle("hidden", v!==view); }
+
+// ---------- AUTH ----------
+let mode = "login";
+function setMode(m){
+  mode = m;
+  $("tLogin").classList.toggle("on", m === "login"); $("tReg").classList.toggle("on", m === "reg");
+  $("authBtn").textContent = m === "login" ? "دخول" : "إنشاء الحساب";
+  $("regNote").classList.toggle("hidden", m !== "reg"); $("forgot").classList.toggle("hidden", m !== "login");
+  $("aMsg").className = "msg";
+}
+$("tLogin").onclick = () => setMode("login");
+$("tReg").onclick = () => setMode("reg");
+$("authBtn").onclick = async () => {
+  const email = $("email").value.trim(), pass = $("pass").value;
+  $("authBtn").disabled = true;
+  try {
+    if (mode === "login") await signInWithEmailAndPassword(auth, email, pass);
+    else { const c = await createUserWithEmailAndPassword(auth, email, pass); await sendEmailVerification(c.user); }
+  } catch(e){ showMsg($("aMsg"), arError(e), "err"); }
+  $("authBtn").disabled = false;
+};
+$("forgot").onclick = async () => {
+  try { await sendPasswordResetEmail(auth, $("email").value.trim()); showMsg($("aMsg"), "أرسلنا رابط تغيير كلمة المرور لإيميلك 📩", "ok"); }
+  catch(e){ showMsg($("aMsg"), arError(e), "err"); }
+};
+$("vSend").onclick = async () => {
+  try { await sendEmailVerification(auth.currentUser); showMsg($("vMsg"), "تم الإرسال ✅ شيك إيميلك (وSpam).", "ok"); }
+  catch(e){ showMsg($("vMsg"), arError(e), "err"); }
+};
+$("vDone").onclick = async () => {
+  await auth.currentUser.reload();
+  if (auth.currentUser.emailVerified) { await auth.currentUser.getIdToken(true); load(); }
+  else showMsg($("vMsg"), "لسه ما تأكد. افتح الرابط اللي في الإيميل أول.", "err");
+};
+$("logout").onclick = () => signOut(auth);
+$("noLogout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) { show("authView"); return; }
+  if (!user.emailVerified) { show("verifyView"); return; }
+  load();
+});
+
+// ---------- DASHBOARD ----------
+async function load(){
+  const email = (auth.currentUser.email || "").toLowerCase();
+  try {
+    const affSnap = await getDocs(query(collection(db, "affiliates"), where("email", "==", email)));
+    if (affSnap.empty) { show("noView"); return; }
+    const affDoc = affSnap.docs[0]; const a = { code: affDoc.id, ...affDoc.data() };
+    if (a.active === false) { $("noText").textContent = "حسابك كشريك موقوف حاليًا. للاستفسار: support@englizaacademy.com"; show("noView"); return; }
+
+    const [salesSnap, paySnap] = await Promise.all([
+      getDocs(query(collection(db, "affiliateSales"), where("affiliateEmail", "==", email))),
+      getDocs(query(collection(db, "payouts"), where("affiliateEmail", "==", email)))
+    ]);
+    const sales = computeCommissions(salesSnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) })).filter(s => s.affiliateCode === a.code), a.type);
+    const payouts = paySnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) }));
+    render(a, sales, payouts);
+    show("appView");
+  } catch(e){ console.error(e); show("noView"); $("noText").textContent = arError(e); }
+}
+
+function render(a, sales, payouts){
+  const sum = summarize(sales, payouts);
+  const thisMonth = monthKey(new Date());
+  const mSales = sales.filter(s => s.status !== "refunded" && monthKey(s.createdAt) === thisMonth);
+  $("whoami").textContent = auth.currentUser.email;
+  $("hello").textContent = "أهلًا " + (a.name || "") + " 👋";
+  $("link").value = SITE + "?ref=" + a.code;
+  $("monthTitle").textContent = "شهر " + monthLabel(thisMonth);
+  $("clicks").textContent = Number(a.clicks || 0);
+  $("mSales").textContent = mSales.length;
+  $("mComm").textContent = usd(mSales.reduce((x, s) => x + s.commission, 0));
+  $("rate").textContent = "$" + rateFor(mSales.length, a.type);
+
+  if (a.type === "vip") {
+    $("tierBox").innerHTML = '<p class="muted">عمولتك ثابتة <b style="color:var(--gold2)">$26</b> على كل بيعة ⭐</p>';
+    $("rules").innerHTML = '<div class="row"><span>كل بيعة</span><span class="r">$26</span></div>';
+  } else {
+    const n = mSales.length; const nt = nextTierInfo(n, a.type);
+    const start = n < 15 ? 0 : 15, end = n < 15 ? 15 : 30;
+    $("tierBar").style.width = (nt ? Math.min(100, (n - start) / (end - start) * 100) : 100) + "%";
+    $("tierText").textContent = nt ? `باقي لك ${nt.left} مبيعات هالشهر وتصير عمولتك $${nt.rate} لكل بيعة 🔥` : "وصلت أعلى مرحلة هالشهر: $23 لكل بيعة 🏆";
+    $("rules").innerHTML = `
+      <div class="row"><span>أول 15 بيعة في الشهر</span><span class="r">$13 لكل بيعة</span></div>
+      <div class="row"><span>من البيعة 16 إلى 30</span><span class="r">$18 لكل بيعة</span></div>
+      <div class="row"><span>بعد البيعة 30</span><span class="r">$23 لكل بيعة</span></div>
+      <p class="muted" style="margin-top:6px">المراحل تبدأ من جديد كل شهر.</p>`;
+  }
+
+  $("pending").textContent = usd(sum.pending);
+  $("due").textContent = usd(sum.due);
+  $("paid").textContent = usd(sum.paid);
+  $("total").textContent = usd(sum.total);
+
+  $("iphoneBar").style.width = Math.min(100, sum.count / IPHONE_GOAL * 100) + "%";
+  $("iphoneText").textContent = sum.count >= IPHONE_GOAL ? `🎉 وصلت ${sum.count} بيعة! تستحق الآيفون 📱` : `${sum.count} / ${IPHONE_GOAL} بيعة — باقي ${IPHONE_GOAL - sum.count} وتفوز بآيفون 📱`;
+
+  const list = [...sales].sort((x, y) => y.createdAt - x.createdAt);
+  $("salesList").innerHTML = list.length ? list.map((s, i) => `
+    <div class="row"><span>بيعة <span class="muted">${fmtDate(s.createdAt)}</span></span>
+    <span class="r">${s.status === "refunded" ? "$0" : usd(s.commission)} ${statusPill(s)}</span></div>`).join("")
+    : `<div class="empty">ما في مبيعات للحين. شارك رابطك وابدأ 🚀</div>`;
+
+  const pl = [...payouts].sort((x, y) => y.createdAt - x.createdAt);
+  $("payoutsList").innerHTML = pl.length ? pl.map(p => `
+    <div class="row"><span>${fmtDate(p.createdAt)}</span><span class="r">${usd(Number(p.amountUsd) || 0)}</span></div>`).join("")
+    : `<div class="empty">ما في تحويلات للحين</div>`;
+  $("paypal").textContent = a.paypal || "—";
+}
+
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("link").value); $("copy").textContent = "تم ✅"; setTimeout(() => $("copy").textContent = "نسخ", 1500); } catch(e){ $("link").select(); } };
+</script>
+</body>
+</html>
