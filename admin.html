@@ -317,8 +317,8 @@ let S = { month: monthKey(new Date()), sales: [], affs: {}, payouts: [], current
 async function start(){
   show("appView");
   $("whoami").textContent = auth.currentUser.email;
-  try { await loadAll(); }
-  catch(e){ console.error(e); alert(arError(e)); }
+  try { await auth.currentUser.getIdToken(true); await loadAll(); }
+  catch(e){ console.error(e); alert(arError(e) + " (" + (e.code || e.message) + ")"); }
 }
 
 async function loadAll(){
