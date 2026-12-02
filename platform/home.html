@@ -7,659 +7,7 @@
 <title>Engliza Academy | Home</title>
 
     
-<style>
-:root {
-    --navy: #0b1028;
-    --navy2: #111a39;
-    --navy3: #19264b;
-    --blue: #6e8dff;
-    --purple: #a78bfa;
-    --gold: #e8c77a;
-    --gold2: #f6e4b1;
-    --white: #f8f9ff;
-    --muted: #aeb9d5;
-    --panel: rgba(255,255,255,.055);
-    --line: rgba(255,255,255,.12);
-    --shadow: 0 20px 60px rgba(0,0,0,.25);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Inter, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Arial, sans-serif;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    min-height: 100vh;
-    background:
-        radial-gradient(
-            ellipse at 50% -15%,
-            rgba(94,112,207,.22),
-            transparent 55%
-        ),
-        radial-gradient(
-            circle at 0% 40%,
-            rgba(110,141,255,.07),
-            transparent 30%
-        ),
-        var(--navy);
-    padding: 45px 20px;
-    color: var(--white);
-    line-height: 1.7;
-}
-
-button {
-    font: inherit;
-}
-
-.container {
-    width: 100%;
-    max-width: 1100px;
-    margin: auto;
-}
-
-/* STATUS BAR */
-.status-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    background: rgba(17,26,57,.88);
-    padding: 14px 18px;
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--line);
-    margin-bottom: 45px;
-    backdrop-filter: blur(14px);
-}
-
-.status-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--gold2);
-    background: rgba(255,255,255,.045);
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(232,199,122,.2);
-    transition: .25s;
-    min-width: 120px;
-}
-
-.status-item:hover {
-    transform: translateY(-2px);
-    background: rgba(232,199,122,.09);
-    box-shadow: 0 7px 18px rgba(0,0,0,.15);
-}
-
-.status-item span {
-    font-size: 20px;
-    color: var(--gold);
-    font-variant-numeric: tabular-nums;
-}
-
-/* HEADER */
-.header {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.logo-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 18px;
-}
-
-/* LOGO */
-.logo-frame {
-    width: 95px;
-    height: 95px;
-    flex: 0 0 95px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,.3);
-    background: var(--navy2);
-    border: 2px solid rgba(232,199,122,.65);
-}
-
-.logo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.28);
-    display: block;
-}
-
-h1 {
-    color: var(--white);
-    font-size: 32px;
-    line-height: 1.5;
-    font-weight: 800;
-}
-
-.student-name {
-    background: linear-gradient(
-        90deg,
-        var(--gold2),
-        var(--gold),
-        var(--purple)
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 21px;
-    line-height: 2;
-    font-weight: 600;
-}
-
-/* DIVIDER */
-.header-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 25px auto 40px;
-}
-
-.header-divider span {
-    height: 1px;
-    width: 65px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(232,199,122,.65)
-    );
-    border-radius: 20px;
-}
-
-.header-divider span:last-child {
-    background: linear-gradient(
-        90deg,
-        rgba(232,199,122,.65),
-        transparent
-    );
-}
-
-.header-divider i {
-    font-style: normal;
-    font-size: 17px;
-    color: var(--gold);
-}
-
-/* WELCOME VIDEO */
-.video-card {
-    background: linear-gradient(
-        145deg,
-        rgba(25,38,75,.94),
-        rgba(17,26,57,.96)
-    );
-    border-radius: 32px;
-    padding: 18px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--line);
-    margin-bottom: 45px;
-}
-
-.video-heading {
-    text-align: center;
-    padding: 12px 15px 20px;
-}
-
-.video-heading h2 {
-    font-size: 27px;
-    color: var(--gold2);
-    margin-bottom: 8px;
-}
-
-.video-heading p {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-.video-wrapper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16/9;
-    background:
-        radial-gradient(
-            circle at 50% 45%,
-            rgba(110,141,255,.13),
-            transparent 55%
-        ),
-        linear-gradient(135deg, var(--navy2), var(--navy3));
-    border-radius: 24px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--line);
-}
-
-.video-wrapper video {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    border-radius: 24px;
-}
-
-.video-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: var(--gold2);
-    font-size: 21px;
-    font-weight: bold;
-    text-align: center;
-    padding: 20px;
-}
-
-.video-placeholder-icon {
-    width: 70px;
-    height: 70px;
-    border-radius: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(110,141,255,.12);
-    border: 1px solid rgba(110,141,255,.3);
-    font-size: 32px;
-    box-shadow: 0 10px 25px rgba(0,0,0,.2);
-}
-
-/* CARDS GRID */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-}
-
-/* GENERAL CARD */
-.card {
-    position: relative;
-    background: linear-gradient(
-        145deg,
-        rgba(25,38,75,.88),
-        rgba(17,26,57,.94)
-    );
-    border-radius: 30px;
-    padding: 32px;
-    border: 1px solid var(--line);
-    box-shadow: 0 12px 32px rgba(0,0,0,.18);
-    overflow: hidden;
-    transition:
-        transform .3s ease,
-        box-shadow .3s ease,
-        border-color .3s ease;
-    isolation: isolate;
-}
-
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(
-        180deg,
-        var(--gold),
-        var(--blue),
-        var(--purple)
-    );
-    opacity: .9;
-    z-index: -1;
-}
-
-.card::after {
-    content: "";
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    left: -100px;
-    bottom: -120px;
-    background: radial-gradient(
-        circle,
-        rgba(167,139,250,.11),
-        transparent 70%
-    );
-    pointer-events: none;
-    z-index: -1;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 22px 48px rgba(0,0,0,.3);
-    border-color: rgba(232,199,122,.35);
-}
-
-.card h2 {
-    position: relative;
-    z-index: 1;
-    color: var(--gold2);
-    font-size: 27px;
-    line-height: 1.5;
-    margin-bottom: 14px;
-}
-
-.card p {
-    position: relative;
-    z-index: 1;
-    color: var(--muted);
-    font-size: 19px;
-    line-height: 1.9;
-    font-weight: 500;
-    margin-bottom: 25px;
-}
-
-.card-icon {
-    width: 58px;
-    height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(110,141,255,.1);
-    border: 1px solid rgba(110,141,255,.24);
-    border-radius: 18px;
-    font-size: 27px;
-    margin-bottom: 20px;
-    position: relative;
-    z-index: 1;
-    box-shadow: inset 0 0 18px rgba(110,141,255,.035);
-}
-
-/* BUTTON */
-.btn {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    border: 1px solid rgba(246,228,177,.55);
-    background: linear-gradient(
-        135deg,
-        #f2d997,
-        #d8b65e
-    );
-    color: #17203c;
-    padding: 16px;
-    border-radius: 17px;
-    font-size: 17px;
-    cursor: pointer;
-    font-weight: 800;
-    box-shadow: 0 10px 25px rgba(0,0,0,.18);
-    transition:
-        transform .25s ease,
-        box-shadow .25s ease,
-        filter .25s ease;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 32px rgba(0,0,0,.25);
-    filter: brightness(1.06);
-}
-
-.btn:active {
-    transform: scale(.98);
-}
-
-.btn:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-    transform: none;
-    filter: none;
-}
-
-/* KEYBOARD ACCESSIBILITY */
-.btn:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: 4px;
-}
-
-/* ANIMATION */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.status-bar,
-.header,
-.video-card,
-.card {
-    animation: fadeUp .55s ease both;
-}
-
-.card:nth-child(2) {
-    animation-delay: .06s;
-}
-
-.card:nth-child(3) {
-    animation-delay: .12s;
-}
-
-.card:nth-child(4) {
-    animation-delay: .18s;
-}
-
-.card:nth-child(5) {
-    animation-delay: .24s;
-}
-
-.card:nth-child(6) {
-    animation-delay: .30s;
-}
-
-/* TABLET AND MOBILE */
-@media(max-width:768px) {
-    body {
-        padding: 25px 15px;
-    }
-
-    .status-bar {
-        padding: 11px;
-        gap: 8px;
-        margin-bottom: 35px;
-        border-radius: 19px;
-    }
-
-    .status-item {
-        font-size: 15px;
-        padding: 9px 12px;
-        min-width: 0;
-        flex: 1;
-    }
-
-    .status-item span {
-        font-size: 18px;
-    }
-
-    .logo-row {
-        gap: 12px;
-        margin-bottom: 14px;
-    }
-
-    .logo-frame {
-        width: 72px;
-        height: 72px;
-        flex-basis: 72px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
-
-    .subtitle {
-        font-size: 17px;
-        line-height: 1.9;
-    }
-
-    .header-divider {
-        margin: 20px auto 30px;
-    }
-
-    .header-divider span {
-        width: 42px;
-    }
-
-    .video-card {
-        padding: 12px;
-        border-radius: 27px;
-        margin-bottom: 35px;
-    }
-
-    .video-heading {
-        padding: 10px 10px 16px;
-    }
-
-    .video-heading h2 {
-        font-size: 23px;
-    }
-
-    .video-heading p {
-        font-size: 16px;
-    }
-
-    .video-wrapper,
-    .video-wrapper video {
-        border-radius: 20px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .card {
-        padding: 27px;
-        border-radius: 27px;
-    }
-
-    .card h2 {
-        font-size: 24px;
-    }
-
-    .card p {
-        font-size: 17px;
-        line-height: 1.9;
-    }
-
-    .card-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 16px;
-        font-size: 24px;
-        margin-bottom: 17px;
-    }
-
-    .btn {
-        font-size: 17px;
-        padding: 16px;
-    }
-}
-
-/* SMALL MOBILE */
-@media(max-width:430px) {
-    body {
-        padding: 22px 12px;
-    }
-
-    .status-bar {
-        margin-bottom: 30px;
-    }
-
-    .status-item {
-        font-size: 14px;
-        padding: 8px 9px;
-    }
-
-    .status-item span {
-        font-size: 17px;
-    }
-
-    .logo-frame {
-        width: 65px;
-        height: 65px;
-        flex-basis: 65px;
-    }
-
-    h1 {
-        font-size: 23px;
-    }
-
-    .subtitle {
-        font-size: 16px;
-    }
-
-    .video-heading h2 {
-        font-size: 21px;
-    }
-
-    .video-heading p {
-        font-size: 15px;
-    }
-
-    .card {
-        padding: 24px;
-    }
-
-    .card h2 {
-        font-size: 22px;
-    }
-
-    .card p {
-        font-size: 16px;
-    }
-
-    .card-icon {
-        width: 48px;
-        height: 48px;
-        font-size: 22px;
-    }
-}
-
-/* REDUCED MOTION */
-@media(prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
-}
-</style>
+<link rel="stylesheet" href="engliza.css">
 </head>
 
 <body>
@@ -667,197 +15,104 @@ h1 {
 
     <!-- STATUS BAR -->
     <div class="status-bar">
-
-        <div id="streakBox" class="status-item">
-            🔥
-            <span id="streakCounter">0</span>
-            أيام
+        <div class="brand-mark">E</div>
+        <div class="status-group">
+            <div id="streakBox" class="status-item" title="أيام متتالية"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:#C98A12"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2.5 2.5 3 4 0-3-.5-5 0-8z"/></svg><span id="streakCounter">0</span></div>
+            <div id="coinBox" class="status-item" title="عملاتك"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:#5B45D6"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h3.5a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3H15"/></svg><span id="coinCounter">0</span></div>
         </div>
-
-        <div id="coinBox" class="status-item">
-            🪙
-            <span id="coinCounter">0</span>
-        </div>
-
     </div>
 
-    <!-- HEADER -->
-    <div class="header">
-
-        <div class="logo-row">
-
-            <div class="logo-frame">
-                <img
-                    src="../owl.PNG"
-                    class="logo"
-                    alt="Engliza Academy">
-            </div>
-
-            <h1>
-                مرحبًا،
-                <span id="studentName" class="student-name">...</span>
-                💜
-            </h1>
-
+    <!-- GREETING -->
+    <div class="greeting">
+        <img src="../owl.PNG" alt="">
+        <div>
+            <small>مرحباً <span id="studentName">...</span></small>
+            <h1 class="en">Ready for today?</h1>
         </div>
-
-        <p class="subtitle">
-            سعداء بعودتك، واصل رحلتك التعليمية بثقة.
-        </p>
-
     </div>
 
-    <!-- HEADER DIVIDER -->
-    <div class="header-divider">
-        <span></span>
-        <i>✦</i>
-        <span></span>
+    <!-- CONTINUE (shows only when a last lesson is saved) -->
+    <div class="card continue-card" id="continueCard" hidden>
+        <small>أكمل من حيث توقفت</small>
+        <div>
+            <h2 id="continueTitle"></h2>
+            <div class="crumb" id="continueMeta"></div>
+        </div>
+        <a class="btn" id="continueBtn" href="#">Continue</a>
     </div>
 
     <!-- WELCOME VIDEO -->
-    <div class="video-card">
-
+    <div class="card video-card" id="introCard">
         <div class="video-heading">
-            <h2>🎬 قبل أن تبدأ</h2>
-            <p>شاهد هذا الفيديو لتتعرف على طريقة استخدام الأكاديمية.</p>
-        </div>
-
-        <div class="video-wrapper" id="videoContainer">
-
-            <!-- يمكن إضافة الفيديو لاحقًا مع الحفاظ على التصميم -->
-
-            <div class="video-placeholder">
-                <div class="video-placeholder-icon">▶️</div>
-                <div>الفيديو الترحيبي</div>
+            <div>
+                <h2>كيف تستخدم المنصة</h2>
+                <p>فيديو قصير يشرح لك كل شيء</p>
             </div>
-
+            <button type="button" class="dismiss-btn" id="hideIntro">إخفاء</button>
         </div>
-
+        <div class="video-wrapper" id="videoContainer">
+            <!-- ضعي هنا وسم الفيديو عند جاهزيته -->
+            <div class="video-placeholder">
+                <div class="play-dot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><polygon points="8 5 19 12 8 19"/></svg></div>
+                <div>الفيديو التوجيهي</div>
+            </div>
+        </div>
     </div>
 
     <!-- MAIN CARDS -->
     <div class="cards">
-
-        <!-- 1. START LEARNING -->
-        <div class="card">
-
-            <div class="card-icon">📚</div>
-
-            <h2>ابدأ تعلم اللغة الإنجليزية</h2>
-
-            <p>
-                تصفح جميع مستويات ودروس الكورس، وابدأ رحلتك التعليمية.
-            </p>
-
-            <button id="startLearningBtn" class="btn">
-                🚀 الدخول
-            </button>
-
-        </div>
-
-        <!-- 2. ENHANCE LANGUAGE SKILLS -->
-        <div class="card">
-
-            <div class="card-icon">💡</div>
-
-            <h2>Enhance language skills</h2>
-
-            <p>
-                هنا مساحتك الخاصة للتدرب على القراءة والاستماع والمفردات
-                وتطوير مهاراتك في اللغة الإنجليزية.
-            </p>
-
-            <button
-                class="btn"
-                onclick="window.location.href='skills-practice.html';">
-                💡 الدخول
-            </button>
-
-        </div>
-
-        <!-- 3. STUDENT COMMUNITY -->
-        <div class="card">
-
-            <div class="card-icon">💬</div>
-
-            <h2>Student community</h2>
-
-            <p>
-                اسأل واستفسر وتفاعل مع بقية الطلاب وفريق الأكاديمية.
-            </p>
-
-            <button
-                class="btn"
-                onclick="window.location.href='english-space.html';">
-                💬 الدخول
-            </button>
-
-        </div>
-
-        <!-- 4. STORY LIBRARY -->
-        <div class="card">
-
-            <div class="card-icon">📚</div>
-
-            <h2>Story Library</h2>
-
-            <p>
-                اكتشف مكتبة القصص الإنجليزية لمختلف المستويات، وطوّر
-                قراءتك واستماعك من خلال القصص الصوتية والمواد المناسبة
-                لمستواك.
-            </p>
-
-            <button
-                class="btn"
-                onclick="window.location.href='story-library.html';">
-                🎧 استكشف القصص
-            </button>
-
-        </div>
-
-        <!-- 5. ENGLISH PRACTICE -->
-        <div class="card">
-
-            <div class="card-icon">📖</div>
-
-            <h2>English Practice</h2>
-
-            <p>
-                تدرب على استخدام اللغة الإنجليزية وعزّز مستواك من خلال
-                الممارسة المستمرة. 🚀
-            </p>
-
-            <button
-                class="btn"
-                onclick="window.location.href='english-practice.html';">
-                ابدأ التدريب 🔥
-            </button>
-
-        </div>
-
-        <!-- 6. ACADEMY BANK -->
-        <div class="card">
-
-            <div class="card-icon">🏦</div>
-
+        <button id="startLearningBtn" class="card" type="button">
+            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span>
+            <h2>Course</h2>
+            <p>المستويات والدروس</p>
+        </button>
+        <a class="card" href="skills-practice.html">
+            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+            <h2>Skills</h2>
+            <p>قراءة، استماع، مفردات</p>
+        </a>
+        <a class="card" href="story-library.html">
+            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></span>
+            <h2>Stories</h2>
+            <p>قصص صوتية لمستواك</p>
+        </a>
+        <a class="card" href="english-practice.html">
+            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+            <h2>Practice</h2>
+            <p>تدرّب على الاستخدام</p>
+        </a>
+        <a class="card" href="english-space.html">
+            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+            <h2>Community</h2>
+            <p>اسأل وتفاعل</p>
+        </a>
+        <a class="card" href="academy-bank.html">
+            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span>
             <h2>Academy Bank</h2>
-
-            <p>
-                اكتشف رصيدك من العملات، واستخدمها لشراء العبارات والمكافآت
-                وفتح أشياء مميزة داخل الأكاديمية.
-            </p>
-
-            <button
-                class="btn"
-                onclick="window.location.href='academy-bank.html';">
-                🪙 دخول إلى بنك الأكاديمية
-            </button>
-
-        </div>
-
+            <p>عملاتك والمكافآت</p>
+        </a>
     </div>
 
 </div>
+
+<nav class="bottom-nav" aria-label="التنقل">
+    <a href="home.html" class="active"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+    <a href="levels.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span>الكورس</span></a>
+    <a href="story-library.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>القصص</span></a>
+    <a href="academy-bank.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><span>البنك</span></a>
+</nav>
+
+<script>
+/* Intro video: student can hide it after watching */
+(function () {
+    var card = document.getElementById("introCard");
+    try { if (localStorage.getItem("engliza_hide_intro") === "1") card.hidden = true; } catch (e) {}
+    document.getElementById("hideIntro").addEventListener("click", function () {
+        card.hidden = true;
+        try { localStorage.setItem("engliza_hide_intro", "1"); } catch (e) {}
+    });
+})();
+</script>
 
 <!-- FIREBASE -->
 <script type="module">
@@ -1040,6 +295,15 @@ async function loadUserData(user) {
         streakCounter.textContent = userData.streak ?? 0;
         coinCounter.textContent = userData.coins ?? 0;
 
+        /* CONTINUE WHERE YOU LEFT OFF */
+        const last = userData.resume;
+        if (last && last.url) {
+            document.getElementById("continueTitle").textContent = last.title || "";
+            document.getElementById("continueMeta").textContent = last.meta || "";
+            document.getElementById("continueBtn").href = last.url;
+            document.getElementById("continueCard").hidden = false;
+        }
+
     } catch (error) {
         console.error(
             "حدث خطأ أثناء تحميل بيانات المستخدم:",
@@ -1093,7 +357,7 @@ startLearningBtn.addEventListener("click", async function() {
     }
 
     startLearningBtn.disabled = true;
-    startLearningBtn.textContent = "جارٍ التحميل...";
+    startLearningBtn.querySelector("p").textContent = "جارٍ التحميل...";
 
     try {
         const userDocument = await getDoc(
@@ -1104,7 +368,7 @@ startLearningBtn.addEventListener("click", async function() {
             alert("لم يتم العثور على بيانات المستخدم.");
 
             startLearningBtn.disabled = false;
-            startLearningBtn.textContent = "🚀 الدخول";
+            startLearningBtn.querySelector("p").textContent = "المستويات والدروس";
             return;
         }
 
@@ -1122,7 +386,7 @@ startLearningBtn.addEventListener("click", async function() {
         alert("حدث خطأ أثناء تحميل بياناتك. حاول مرة أخرى.");
 
         startLearningBtn.disabled = false;
-        startLearningBtn.textContent = "🚀 الدخول";
+        startLearningBtn.querySelector("p").textContent = "المستويات والدروس";
     }
 });
 
