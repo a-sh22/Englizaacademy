@@ -2377,56 +2377,17 @@ button
 
 shuffleWords("words1");
 
-
 // =========================================================
-// إنهاء الوحدة الثالثة
+// إنهاء الدرس الثالث والانتقال إلى Let's Practice
 // =========================================================
 
 function finishUnit3(){
 
-/*
-   هذا آخر درس في الوحدة الثالثة.
-
-   لذلك لا نستخدم مكافأة الدرس العادية
-   (+5 Coins).
-
-   مكافأة إنهاء الوحدة:
-+15 Coins.
-
-*/
-
-
-if(
-typeof window.finishLesson === "function"
-){
-
-window.finishLesson(
-
-UNIT_ID,
-
-LESSON_ID,
-
-LESSON_TITLE,
-
-UNIT_REWARD,
-
-UNIT3_REVIEW_PAGE
-
-);
-
-}
-
-else{
-
-/*
-   في حال لم يتم تحميل reward.js،
-   ننتقل مباشرة إلى المراجعة.
-*/
-
-window.location.href =
-UNIT3_REVIEW_PAGE;
-
-}
+    window.finishLesson(
+        LESSON_ID,
+        LESSON_TITLE,
+        UNIT3_REVIEW_PAGE
+    );
 
 }
 
