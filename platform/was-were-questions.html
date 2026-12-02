@@ -2251,7 +2251,7 @@ class="answer-result">
 
 <span class="next-unit-name">
 
-الوحدة الثانية
+مراجعة الوحدة
 
 </span>
 
@@ -2263,7 +2263,7 @@ class="next-lesson-btn"
 onclick="finishUnit(
 'unit1',
 'الوحدة الأولى',
-'beginner-practice.html'
+'unit1-review.html'
 )">
  
 🚀 الانتقال إلى مراجعة الوحدة
@@ -2665,9 +2665,6 @@ answerBox.classList.remove("shake");
 
 
  
-</script>
-
-
 <script type="module">
 
 import {
@@ -2680,34 +2677,20 @@ unitTitle,
 nextPage
 ){
 
-const success =
+try {
+
 await completeUnit(
 unitId,
 unitTitle
 );
 
-if(success){
+window.location.href = nextPage;
 
-const btn =
-document.getElementById("rewardBtn");
+} catch(error) {
 
-btn.onclick=function(){
+console.error("Unit completion error:", error);
 
-document
-.getElementById("rewardOverlay")
-.style.display="none";
-
-window.location.href =
-nextPage;
-
-};
-
-}
-
-else{
-
-window.location.href =
-nextPage;
+window.location.href = nextPage;
 
 }
 
