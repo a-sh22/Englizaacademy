@@ -629,3 +629,24 @@ body.lvl-adv { --lv: #D99A1E; --lv-soft: #FDF3DC; --lv-dark: #8A6510; }
 .v5 .levels .level.row5::before, .v5 .levels .level.row5::after { display: none !important; content: none !important; }
 .v5 .levels .level.row5.current { border: 2px solid var(--lv) !important; padding: 13px !important; }
 .ring5 .r-fg:not([style]) { opacity: 0; }
+
+/* v5 — skills hub */
+.seg5 { display: flex; gap: 4px; background: rgba(255,255,255,.08); border-radius: 13px; padding: 4px; margin-top: 16px; }
+.seg5 button { flex: 1; min-height: 38px; border: 0; border-radius: 10px; background: transparent; color: #C9CBE6; font: 600 12.5px Inter, var(--font); cursor: pointer; }
+.seg5 button.selected { background: #fff; color: #171A3A; }
+body[data-level="pre"] { --lv: #3B7BEA; --lv-soft: #E6EEFC; --lv-dark: #1F4FA8; }
+body[data-level="intermediate"] { --lv: #6C4CE0; --lv-soft: #EEEAFD; --lv-dark: #4433B0; }
+body[data-level="advanced"] { --lv: #D99A1E; --lv-soft: #FDF3DC; --lv-dark: #8A6510; }
+.skill-card .skill-tile { width: 52px; height: 52px; border-radius: 15px; }
+.skill-card .skill-tile svg { width: 24px; height: 24px; }
+.skill-card .skill-count { flex: none; font-size: 12px; font-weight: 700; color: var(--lv-dark); background: var(--lv-soft); padding: 4px 10px; border-radius: 99px; }
+.skill-card .lvbtn { position: absolute; inset: 0; z-index: 2; border-radius: 18px; }
+.skill-card .lvbtn.coming-soon { cursor: default; }
+.skill-card:has(.coming-soon) { opacity: .6; }
+.skill-card .lvbtn { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; color: transparent !important; font-size: 0 !important; min-height: 0 !important; width: auto !important; margin: 0 !important; }
+.v5 .skill-card.row5 { background: #fff !important; border: 1px solid #E8E5DE !important; box-shadow: none !important; padding: 16px !important; border-radius: 18px !important; transform: none !important; animation: none !important; }
+.v5 .skill-card.row5::before, .v5 .skill-card.row5::after { display: none !important; }
+.v5 .seg5 button.level-card { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: #C9CBE6 !important; border-radius: 10px !important; min-height: 38px !important; transform: none !important; }
+.v5 .seg5 button.level-card.selected { background: #fff !important; color: #171A3A !important; }
+.v5 .seg5 button.level-card::before, .v5 .seg5 button.level-card::after { display: none !important; }
+.v5 .seg5 button.level-card { font-size: 11.5px !important; letter-spacing: -.01em; }

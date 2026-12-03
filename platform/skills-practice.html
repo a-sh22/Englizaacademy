@@ -7,941 +7,44 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#0b1028" name="theme-color"/>
 <title>English Skills | Engliza Academy</title>
-<style>
-:root {
-  --navy: #0b1028;
-  --navy2: #111a39;
-  --navy3: #19264b;
-  --blue: #6e8dff;
-  --purple: #a78bfa;
-  --gold: #e8c77a;
-  --gold2: #f6e4b1;
-  --white: #f8f9ff;
-  --muted: #aeb9d5;
-  --panel: rgba(255,255,255,.055);
-  --line: rgba(255,255,255,.12);
-  --shadow: 0 20px 60px rgba(0,0,0,.25);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 24px;
-}
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  color: var(--white);
-  background:
-    radial-gradient(ellipse at 50% -15%, rgba(94,112,207,.22), transparent 55%),
-    radial-gradient(ellipse at 100% 40%, rgba(167,139,250,.07), transparent 35%),
-    var(--navy);
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Tahoma, Arial, sans-serif;
-  line-height: 1.7;
-}
-
-button, a {
-  font: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-
-.page {
-  width: min(1120px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 24px 0 48px;
-}
-
-/* =====================================================
-   HERO — MINIMAL DARK IDENTITY
-===================================================== */
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 280px;
-  display: flex;
-  align-items: center;
-  padding: clamp(28px, 5vw, 54px);
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  background:
-    linear-gradient(120deg, rgba(25,38,75,.97), rgba(17,26,57,.97) 60%, rgba(38,37,83,.94));
-  box-shadow: var(--shadow);
-}
-
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-}
-
-.hero::before {
-  width: 340px;
-  height: 340px;
-  top: -230px;
-  left: -80px;
-  background: rgba(110,141,255,.14);
-}
-
-.hero::after {
-  width: 260px;
-  height: 260px;
-  right: 42%;
-  bottom: -215px;
-  background: rgba(167,139,250,.10);
-}
-
-.hero-content {
-  width: 100%;
-  max-width: 730px;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-brand {
-  margin-bottom: 12px;
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  direction: ltr;
-  text-align: right;
-}
-
-.hero-title {
-  margin-bottom: 13px;
-  color: var(--white);
-  font-size: clamp(34px, 5vw, 54px);
-  line-height: 1.15;
-  font-weight: 850;
-  letter-spacing: -1px;
-  direction: ltr;
-  text-align: right;
-}
-
-.hero-description {
-  max-width: 610px;
-  margin-bottom: 23px;
-  color: var(--muted);
-  font-size: clamp(14px, 2vw, 17px);
-  line-height: 1.95;
-}
-
-.hero-button {
-  min-height: 46px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 10px 19px;
-  border: 1px solid rgba(246,228,177,.3);
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--gold2), #d8b65e);
-  color: #17203c;
-  font-size: 14px;
-  font-weight: 800;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.hero-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0,0,0,.2);
-}
-
-/* =====================================================
-   INTRO NOTICE
-===================================================== */
-
-.notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 20px;
-  padding: 22px 24px;
-  border: 1px solid rgba(167,139,250,.22);
-  border-radius: 18px;
-  background: linear-gradient(120deg, rgba(167,139,250,.08), rgba(255,255,255,.025));
-}
-
-.notice-icon {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: rgba(255,255,255,.05);
-  font-size: 20px;
-}
-
-.notice-content {
-  min-width: 0;
-}
-
-.notice-title {
-  margin-bottom: 4px;
-  color: var(--gold2);
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.notice-text {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-/* =====================================================
-   SECTION HEADINGS
-===================================================== */
-
-.section {
-  margin-top: 34px;
-}
-
-.section-heading {
-  margin-bottom: 18px;
-  text-align: center;
-}
-
-.section-title {
-  color: var(--white);
-  font-size: clamp(23px, 3vw, 29px);
-  line-height: 1.35;
-  font-weight: 850;
-}
-
-.section-subtitle {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* =====================================================
-   LEVEL SELECTOR
-===================================================== */
-
-.level-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.level-card {
-  position: relative;
-  min-width: 0;
-  min-height: 204px;
-  padding: 22px 15px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: right;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  color: var(--white);
-  background: var(--panel);
-  cursor: pointer;
-  transition: border-color .2s ease, background .2s ease, transform .2s ease;
-}
-
-.level-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(110,141,255,.45);
-  background: rgba(255,255,255,.075);
-}
-
-.level-card.selected {
-  border-color: rgba(232,199,122,.8);
-  background: linear-gradient(145deg, rgba(232,199,122,.105), rgba(255,255,255,.045));
-  box-shadow: inset 0 0 0 1px rgba(232,199,122,.1);
-}
-
-.level-top {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 17px;
-}
-
-.level-icon {
-  width: 43px;
-  height: 43px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: rgba(255,255,255,.055);
-  font-size: 21px;
-}
-
-.level-number {
-  color: #8594ba;
-  font-size: 12px;
-  font-weight: 800;
-  direction: ltr;
-}
-
-.level-name {
-  margin-bottom: 2px;
-  color: var(--white);
-  font-size: 18px;
-  font-weight: 850;
-}
-
-.level-en {
-  color: var(--muted);
-  font-size: 12px;
-  direction: ltr;
-  text-align: right;
-}
-
-.level-status {
-  margin-top: auto;
-  padding-top: 17px;
-  color: #98a7c9;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.level-card.selected .level-status {
-  color: var(--gold2);
-}
-
-.level-card.selected .level-status::before {
-  content: "✓ ";
-}
-
-/* =====================================================
-   SELECTED LEVEL LABEL
-===================================================== */
-
-.selected-level-line {
-  display: flex;
-  justify-content: center;
-  margin: -3px 0 20px;
-}
-
-.selected-level-label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 6px 15px;
-  border: 1px solid rgba(232,199,122,.25);
-  border-radius: 999px;
-  background: rgba(232,199,122,.08);
-  color: var(--gold2);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-/* =====================================================
-   SKILL CARDS
-===================================================== */
-
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.skill-card {
-  min-width: 0;
-  min-height: 285px;
-  padding: 24px 22px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.025));
-  box-shadow: 0 12px 30px rgba(0,0,0,.12);
-  transition: transform .22s ease, border-color .22s ease, background .22s ease;
-}
-
-.skill-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(110,141,255,.4);
-  background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.035));
-}
-
-.skill-icon {
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
-  border: 1px solid rgba(110,141,255,.22);
-  border-radius: 15px;
-  background: rgba(110,141,255,.1);
-  font-size: 25px;
-}
-
-.skill-card.listening .skill-icon {
-  border-color: rgba(167,139,250,.24);
-  background: rgba(167,139,250,.11);
-}
-
-.skill-card.vocabulary .skill-icon {
-  border-color: rgba(232,199,122,.23);
-  background: rgba(232,199,122,.09);
-}
-
-.skill-name-en {
-  margin-bottom: 1px;
-  color: var(--white);
-  font-size: 21px;
-  font-weight: 850;
-  direction: ltr;
-  text-align: right;
-}
-
-.skill-name-ar {
-  margin-bottom: 11px;
-  color: var(--gold2);
-  font-size: 14px;
-  font-weight: 750;
-}
-
-.skill-description {
-  min-height: 70px;
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.skill-count {
-  margin-bottom: 16px;
-  color: #aab9e4;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.skill-button {
-  width: 100%;
-  min-height: 43px;
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid rgba(110,141,255,.25);
-  border-radius: 11px;
-  background: linear-gradient(135deg, #6e8dff, #6355d9);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  transition: filter .2s ease, transform .2s ease;
-}
-
-.skill-card.listening .skill-button {
-  background: linear-gradient(135deg, #8b78ed, #7654d9);
-  border-color: rgba(167,139,250,.3);
-}
-
-.skill-card.vocabulary .skill-button {
-  background: linear-gradient(135deg, #e8c77a, #d8b65e);
-  border-color: rgba(232,199,122,.3);
-  color: #17203c;
-}
-
-.skill-button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-}
-
-/* Advanced skill pages are placeholders until content is ready */
-
-.skill-button.coming-soon {
-  color: #b9c3dc;
-  background: rgba(255,255,255,.045);
-  border-color: var(--line);
-  cursor: default;
-  pointer-events: none;
-}
-
-.skill-button.coming-soon:hover {
-  filter: none;
-  transform: none;
-}
-
-.skill-count.coming-soon-text {
-  color: var(--gold);
-}
-
-/* Subtle reveal animation */
-
-.skill-card.skill-highlight {
-  animation: skillReveal .35s ease both;
-}
-
-@keyframes skillReveal {
-  from {
-    opacity: .65;
-    transform: translateY(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =====================================================
-   HELP
-===================================================== */
-
-.help-card {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-top: 24px;
-  padding: 20px 23px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: rgba(255,255,255,.035);
-}
-
-.help-icon {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: rgba(255,255,255,.045);
-  font-size: 21px;
-}
-
-.help-content {
-  min-width: 0;
-}
-
-.help-title {
-  margin-bottom: 3px;
-  color: var(--white);
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.help-text {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-footer {
-  margin-top: 30px;
-  color: #7986a7;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-align: center;
-  direction: ltr;
-}
-
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width: 900px) {
-  .level-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .skill-grid {
-    gap: 12px;
-  }
-
-  .skill-card {
-    padding: 20px 16px 17px;
-  }
-
-  .skill-description {
-    min-height: 88px;
-  }
-}
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media (max-width: 600px) {
-  .page {
-    width: calc(100% - 24px);
-    padding: 12px 0 30px;
-  }
-
-  .hero {
-    min-height: 260px;
-    padding: 27px 21px;
-    border-radius: 21px;
-  }
-
-  .hero-brand {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-
-  .hero-title {
-    font-size: clamp(30px, 8vw, 39px);
-    letter-spacing: -.5px;
-  }
-
-  .hero-description {
-    margin-bottom: 19px;
-    font-size: 13px;
-  }
-
-  .hero-button {
-    width: 100%;
-    min-height: 44px;
-    font-size: 12px;
-  }
-
-  .notice {
-    gap: 11px;
-    margin-top: 13px;
-    padding: 16px 14px;
-    border-radius: 15px;
-  }
-
-  .notice-icon {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
-    font-size: 17px;
-  }
-
-  .notice-title {
-    font-size: 16px;
-  }
-
-  .notice-text {
-    font-size: 12px;
-  }
-
-  .section {
-    margin-top: 28px;
-  }
-
-  .section-heading {
-    margin-bottom: 14px;
-  }
-
-  .section-title {
-    font-size: 22px;
-  }
-
-  .section-subtitle {
-    font-size: 12px;
-  }
-
-  .level-grid {
-    gap: 9px;
-  }
-
-  .level-card {
-    min-height: 170px;
-    padding: 15px 12px 13px;
-    border-radius: 15px;
-  }
-
-  .level-top {
-    margin-bottom: 12px;
-  }
-
-  .level-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    font-size: 18px;
-  }
-
-  .level-name {
-    font-size: 15px;
-  }
-
-  .level-en {
-    font-size: 11px;
-  }
-
-  .level-status {
-    padding-top: 12px;
-    font-size: 10px;
-  }
-
-  .selected-level-line {
-    margin-bottom: 15px;
-  }
-
-  .skill-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .skill-card {
-    min-height: 0;
-    padding: 19px;
-    border-radius: 17px;
-  }
-
-  .skill-icon {
-    width: 45px;
-    height: 45px;
-    margin-bottom: 12px;
-    border-radius: 13px;
-    font-size: 22px;
-  }
-
-  .skill-name-en {
-    font-size: 20px;
-  }
-
-  .skill-name-ar {
-    margin-bottom: 7px;
-    font-size: 13px;
-  }
-
-  .skill-description {
-    min-height: 0;
-    margin-bottom: 10px;
-    font-size: 12px;
-  }
-
-  .skill-count {
-    margin-bottom: 13px;
-  }
-
-  .skill-button {
-    min-height: 43px;
-  }
-
-  .help-card {
-    gap: 11px;
-    margin-top: 17px;
-    padding: 16px 14px;
-    border-radius: 15px;
-  }
-
-  .help-icon {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
-    font-size: 18px;
-  }
-
-  .help-title {
-    font-size: 15px;
-  }
-
-  .help-text {
-    font-size: 12px;
-  }
-
-  footer {
-    margin-top: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
-  }
-}
-</style>
-<style id="engliza-remap">
-:root{color-scheme:light;--bg:#F7F5F0;--bg-soft:#FFFFFF;--card:#FFFFFF;--card-hover:#FBFAF7;--panel:#FFFFFF;--panel-2:#FFFFFF;--panel-deep:#FFFFFF;
---navy:#F7F5F0;--navy-2:#FFFFFF;--navy2:#FFFFFF;--navy-3:#F7F5F0;--navy3:#F7F5F0;--border:#E6E3DC;--border-hover:#5B45D6;--line:#E6E3DC;
---text:#16172B;--white:#16172B;--muted:#5E6175;--gold:#5B45D6;--gold-2:#4433B0;--gold2:#4433B0;--gold-soft:#EEEAFD;--blue:#5B45D6;--blue-soft:#EEEAFD;
---blue-light:#5B45D6;--purple:#5B45D6;--shadow:none}
-body{background:#F7F5F0 !important;color:#16172B}
-</style>
-<link href="engliza.css?v=6" rel="stylesheet"/>
+<link rel="stylesheet" href="engliza.css?v=8">
 </head>
-<body data-resume-meta="" data-resume-title="ENGLISH SKILLS">
-<div class="page">
-<!-- HERO: no mascot or decorative character -->
-<section class="hero">
-<div class="hero-content">
-<div class="hero-brand">ENGLIZA ACADEMY</div>
-<h1 class="hero-title">ENGLISH SKILLS</h1>
-<p class="hero-description">
-        طوّر لغتك الإنجليزية من خلال القراءة والاستماع والمفردات.
-        اختر مستواك، ثم ابدأ الممارسة بالطريقة التي تناسب رحلتك التعليمية.
-      </p>
-<a class="hero-button" href="home.html">
-<span aria-hidden="true">←</span>
-        العودة إلى الصفحة الرئيسية
-      </a>
+<body class="v5 lvl-beg" data-resume-meta="" data-resume-title="ENGLISH SKILLS">
+<div class="container">
+<div class="topbar5"><a class="back5" href="home.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></a><span class="crumb5">المهارات</span><span class="spacer5"></span></div>
+<header class="hero5" style="display:block">
+<div class="hero5-kicker">تدرّب خارج الدروس</div>
+<h1>English Skills</h1>
+<p class="hero5-sub">اختر مستواك، وابدأ بالمهارة اللي تبيها</p>
+<div class="seg5" role="group" aria-label="المستوى">
+<button aria-pressed="true" class="level-card selected" data-level="beginner" type="button">Beginner</button>
+<button aria-pressed="false" class="level-card" data-level="pre" type="button">Pre-Int</button>
+<button aria-pressed="false" class="level-card" data-level="intermediate" type="button">Intermediate</button>
+<button aria-pressed="false" class="level-card" data-level="advanced" type="button">Advanced</button>
 </div>
-</section>
-<!-- INTRODUCTION -->
-<section class="notice">
-<div aria-hidden="true" class="notice-icon"></div>
-<div class="notice-content">
-<h2 class="notice-title">تعلّم بالممارسة</h2>
-<p class="notice-text">
-        استخدم هذه المساحة لتطوير مهاراتك وتثبيت ما تعلمته.
-        يُفضّل إنهاء معظم دروس المستوى الأساسية أولًا، ثم الانتقال
-        إلى القراءة والاستماع والمفردات لتوسيع حصيلتك اللغوية.
-      </p>
-</div>
-</section>
-<!-- LEVEL SELECTOR -->
-<section class="section" id="levels">
-<div class="section-heading">
-<h2 class="section-title">اختر مستواك</h2>
-<p class="section-subtitle">
-        اختر المستوى الذي تدرسه حاليًا لعرض المهارات المناسبة له
-      </p>
-</div>
-<div class="level-grid">
-<button aria-pressed="true" class="level-card selected" data-level="beginner" type="button">
-<div class="level-top">
-<span aria-hidden="true" class="level-icon"></span>
-<span class="level-number">01</span>
-</div>
-<h3 class="level-name">المبتدئ</h3>
-<p class="level-en">Beginner</p>
-<span class="level-status">المستوى المختار</span>
-</button>
-<button aria-pressed="false" class="level-card" data-level="pre" type="button">
-<div class="level-top">
-<span aria-hidden="true" class="level-icon"></span>
-<span class="level-number">02</span>
-</div>
-<h3 class="level-name">ما قبل المتوسط</h3>
-<p class="level-en">Pre-intermediate</p>
-<span class="level-status">اختيار المستوى</span>
-</button>
-<button aria-pressed="false" class="level-card" data-level="intermediate" type="button">
-<div class="level-top">
-<span aria-hidden="true" class="level-icon"></span>
-<span class="level-number">03</span>
-</div>
-<h3 class="level-name">المتوسط</h3>
-<p class="level-en">Intermediate</p>
-<span class="level-status">اختيار المستوى</span>
-</button>
-<button aria-pressed="false" class="level-card" data-level="advanced" type="button">
-<div class="level-top">
-<span aria-hidden="true" class="level-icon"></span>
-<span class="level-number">04</span>
-</div>
-<h3 class="level-name">المتقدم</h3>
-<p class="level-en">Advanced</p>
-<span class="level-status">اختيار المستوى</span>
-</button>
-</div>
-</section>
-<!-- SKILLS -->
-<section class="section" id="skills">
-<div class="section-heading">
-<h2 class="section-title">مهارات المستوى</h2>
-<p class="section-subtitle">
-        ثلاث طرق لتطوير فهمك واستخدامك للغة الإنجليزية
-      </p>
-</div>
-<div class="selected-level-line">
-<span class="selected-level-label" id="selectedLevelLabel">
-        المبتدئ · Beginner
-      </span>
-</div>
-<div class="skill-grid">
-<!-- READING -->
-<article class="skill-card reading skill-highlight">
-<div aria-hidden="true" class="skill-icon"></div>
-<h3 class="skill-name-en">Reading</h3>
-<p class="skill-name-ar">القراءة</p>
-<p class="skill-description" id="readingDescription">
-          اقرأ نصوصًا متنوعة، وتعلّم كلمات وعبارات جديدة،
-          واختبر مدى فهمك لما تقرأه.
-        </p>
-<p class="skill-count" id="readingCount">30 قراءة</p>
-<a class="skill-button" href="reading-page.html" id="readingLink">
-          ابدأ القراءة <span aria-hidden="true">←</span>
-</a>
+</header>
+<div class="sec5" id="selectedLevelLabel">المهارات · Beginner</div>
+<div class="list5" style="margin-top:0">
+<article class="skill-card reading row5" style="min-height:88px">
+<a class="skill-button lvbtn" href="reading-page.html" id="readingLink" aria-label="Reading"></a>
+<span class="tile5 skill-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span>
+<span class="txt5"><span class="en5" style="font-size:17px">Reading</span><span class="ar5" id="readingDescription">نصوص قصيرة مع صور وأسئلة</span></span>
+<span class="skill-count" id="readingCount"></span>
 </article>
-<!-- LISTENING -->
-<article class="skill-card listening skill-highlight">
-<div aria-hidden="true" class="skill-icon"></div>
-<h3 class="skill-name-en">Listening</h3>
-<p class="skill-name-ar">الاستماع</p>
-<p class="skill-description" id="listeningDescription">
-          استمع إلى مقاطع باللغة الإنجليزية، وتدرّب على
-          فهم الكلمات والعبارات في سياقها.
-        </p>
-<p class="skill-count" id="listeningCount">30 مقطعًا</p>
-<a class="skill-button" href="listening-page.html" id="listeningLink">
-          ابدأ الاستماع <span aria-hidden="true">←</span>
-</a>
+<article class="skill-card listening row5" style="min-height:88px">
+<a class="skill-button lvbtn" href="listening-page.html" id="listeningLink" aria-label="Listening"></a>
+<span class="tile5 skill-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span>
+<span class="txt5"><span class="en5" style="font-size:17px">Listening</span><span class="ar5" id="listeningDescription">مقاطع صوتية تدرّب أذنك</span></span>
+<span class="skill-count" id="listeningCount"></span>
 </article>
-<!-- VOCABULARY -->
-<article class="skill-card vocabulary skill-highlight">
-<div aria-hidden="true" class="skill-icon">Aa</div>
-<h3 class="skill-name-en">Vocabulary</h3>
-<p class="skill-name-ar">المفردات</p>
-<p class="skill-description" id="vocabularyDescription">
-          تعلّم كلمات وعبارات وتراكيب إنجليزية،
-          وتعرّف على كيفية استخدامها في السياق.
-        </p>
-<p class="skill-count" id="vocabularyCount">30 وحدة</p>
-<a class="skill-button" href="vocabulary-page.html" id="vocabularyLink">
-          ابدأ المفردات <span aria-hidden="true">←</span>
-</a>
+<article class="skill-card vocabulary row5" style="min-height:88px">
+<a class="skill-button lvbtn" href="vocabulary-page.html" id="vocabularyLink" aria-label="Vocabulary"></a>
+<span class="tile5 skill-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span>
+<span class="txt5"><span class="en5" style="font-size:17px">Vocabulary</span><span class="ar5" id="vocabularyDescription">كلمات بالنطق والأمثلة</span></span>
+<span class="skill-count" id="vocabularyCount"></span>
 </article>
 </div>
-</section>
-<!-- HELP -->
-<section class="help-card">
-<div aria-hidden="true" class="help-icon"></div>
-<div class="help-content">
-<h2 class="help-title">لا تعرف من أين تبدأ؟</h2>
-<p class="help-text">
-        اختر المستوى الذي تدرس دروسه حاليًا، ثم ابدأ بالمهارة
-        التي تريد تطويرها. يمكنك العودة إلى هذه الصفحة واختيار
-        مهارة أخرى في أي وقت.
-      </p>
-</div>
-</section>
-<footer>
-    ENGLIZA ACADEMY · PRACTICE · LEARN · GROW
-  </footer>
+<details class="how5" style="margin-top:16px"><summary>لا تعرف من وين تبدأ؟<span>عرض</span></summary><ul><li>اختر المستوى اللي تدرس دروسه حاليًا، ثم ابدأ بالمهارة اللي تبي تطوّرها.</li><li>يُفضّل تنهي معظم دروس المستوى أولًا، ثم تنتقل للقراءة والاستماع والمفردات.</li></ul></details>
 </div>
 <script>
 /*
@@ -958,8 +61,8 @@ const levels = {
     vocabulary: "vocabulary-page.html",
     count: {
       reading: "30 قراءة",
-      listening: "30 مقطعًا",
-      vocabulary: "30 وحدة"
+      listening: "30 مقطع",
+      vocabulary: "32 موضوع"
     }
   },
 
@@ -971,8 +74,8 @@ const levels = {
     vocabulary: "vocabulary-pre-intermediate.html",
     count: {
       reading: "30 قراءة",
-      listening: "30 مقطعًا",
-      vocabulary: "30 وحدة"
+      listening: "45 مقطع",
+      vocabulary: "30 موضوع"
     }
   },
 
@@ -984,8 +87,8 @@ const levels = {
     vocabulary: "vocabulary-intermediate.html",
     count: {
       reading: "30 قراءة",
-      listening: "30 مقطعًا",
-      vocabulary: "30 وحدة"
+      listening: "45 مقطع",
+      vocabulary: "30 موضوع"
     }
   },
 
@@ -1005,9 +108,9 @@ const levels = {
     vocabulary: "",
 
     count: {
-      reading: "سيُضاف المحتوى لاحقًا",
-      listening: "سيُضاف المحتوى لاحقًا",
-      vocabulary: "سيُضاف المحتوى لاحقًا"
+      reading: "قريبًا",
+      listening: "قريبًا",
+      vocabulary: "قريبًا"
     }
   }
 };
@@ -1039,14 +142,9 @@ const skillConfig = {
 };
 
 const defaultDescriptions = {
-  reading:
-    "اقرأ نصوصًا متنوعة، وتعلّم كلمات وعبارات جديدة، واختبر مدى فهمك لما تقرأه.",
-
-  listening:
-    "استمع إلى مقاطع باللغة الإنجليزية، وتدرّب على فهم الكلمات والعبارات في سياقها.",
-
-  vocabulary:
-    "تعلّم كلمات وعبارات وتراكيب إنجليزية، وتعرّف على كيفية استخدامها في السياق."
+  reading: "نصوص قصيرة مع صور وأسئلة",
+  listening: "مقاطع صوتية تدرّب أذنك",
+  vocabulary: "كلمات بالنطق والأمثلة"
 };
 
 function updateSkill(skillKey, level) {
@@ -1063,14 +161,13 @@ function updateSkill(skillKey, level) {
     link.href = target;
     link.classList.remove("coming-soon");
     link.removeAttribute("aria-disabled");
-    link.innerHTML =
-      `${config.readyText} <span aria-hidden="true">←</span>`;
+    link.innerHTML = "";
     link.tabIndex = 0;
   } else {
     link.removeAttribute("href");
     link.classList.add("coming-soon");
     link.setAttribute("aria-disabled", "true");
-    link.textContent = config.placeholderText;
+    link.textContent = "";
     link.tabIndex = -1;
   }
 }
@@ -1086,13 +183,12 @@ function selectLevel(levelKey) {
     card.setAttribute("aria-pressed", String(isSelected));
 
     const status = card.querySelector(".level-status");
-    status.textContent = isSelected
-      ? "المستوى المختار"
-      : "اختيار المستوى";
+    if (status) status.textContent = isSelected ? "المستوى المختار" : "";
   });
 
   document.getElementById("selectedLevelLabel").textContent =
-    `${level.name} · ${level.english}`;
+    `المهارات · ${level.english}`;
+  document.body.dataset.level = levelKey;
 
   updateSkill("reading", level);
   updateSkill("listening", level);

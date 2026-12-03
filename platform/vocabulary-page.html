@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Engliza Academy | Vocabulary</title>
-
 <style>
 
 /* =========================================================
@@ -1366,206 +1365,82 @@ body.topic-mode #topicView{display:block;min-height:calc(100vh - 40px)}
 @media(max-width:650px){.mascot-circle{width:68px;height:68px;flex-basis:68px}.hero{border-radius:22px}.topic-card{min-height:170px}}
 
 </style>
-</head>
-
-<body>
-
+<link href="engliza-skills.css?v=1" rel="stylesheet"/>
+<script src="js/word-icons.js?v=1"></script></head>
+<body class="v5 sk5 lvl-beg sk-vocab sk-vocab-beg">
 <div class="page">
-
-
 <!-- =====================================================
      TOP BAR
 ===================================================== -->
-
-<div class="top-bar">
-
-    <!-- إيرلو — الجهة اليسرى -->
-    <div class="mascot-circle">
-
-        <img
-            class="top-mascot"
-            src="../okay.owl.PNG"
-            alt="Eirlo">
-
-    </div>
-
-
-    <!-- الرجوع — الجهة اليمنى -->
-    <a
-        class="top-back-btn"
-        href="skills-practice.html">
-
-        رجوع
-
-    </a>
-
-</div>
-
-
+<div class="top-bar topbar5"><a aria-label="رجوع" class="back5" href="skills-practice.html"><svg aria-hidden="true" viewbox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg></a><span class="crumb5">Vocabulary · Beginner</span><span class="spacer5"></span></div>
 <!-- =====================================================
      HERO
 ====================================================== -->
-
-<section class="hero">
-
-  <div class="hero-content">
-
-    <div class="academy-label">
-      <span class="academy-dot"></span>
-      ENGLIZA ACADEMY
-    </div>
-
-    <h1>المفردات</h1>
-
-    <p>
-      وسّع حصيلتك من الكلمات الإنجليزية،
-      واستمع إلى نطقها وتعلّم استخدامها داخل جمل بسيطة.
-    </p>
-
-  </div>
-
-</section>
-
-
+<section class="hero hero5"><div class="hero5-txt"><div class="hero5-kicker">المفردات</div><h1>Vocabulary</h1><p class="hero5-sub">32 موضوع · نطق وأمثلة</p></div></section>
 <!-- =====================================================
      PATH
 ===================================================== -->
-
 <section class="path-card">
-
-  <div class="path-top">
-
-    <div class="path-title">
+<div class="path-top">
+<div class="path-title">
       مسار المفردات — المستوى المبتدئ
     </div>
-
-    <div class="path-count" id="progressText">
+<div class="path-count" id="progressText">
       30 وحدة
     </div>
-
-  </div>
-
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="progressFill"></div>
+</div>
 </section>
-
-
 <!-- =====================================================
      TOPICS VIEW
 ===================================================== -->
-
 <main id="topicsView">
-
-  <div class="search-card">
-
-    <input
-      id="searchInput"
-      class="search-input"
-      type="search"
-      placeholder="ابحث عن كلمة أو موضوع..."
-      autocomplete="off"
-    >
-
-  </div>
-
-  <div id="topicsContainer"></div>
-
+<div class="search-card">
+<input autocomplete="off" class="search-input" id="searchInput" placeholder="ابحث عن كلمة أو موضوع..." type="search"/>
+</div>
+<div id="topicsContainer"></div>
 </main>
-
-
 <!-- =====================================================
      SINGLE TOPIC VIEW
 ===================================================== -->
-
 <main id="topicView">
-
-  <div class="topic-view-card">
-
-    <div class="topic-view-header">
-
-      <div class="topic-view-header-top">
-
-        <button
-          class="back-button"
-          type="button"
-          onclick="closeTopic()"
-        >
+<div class="topic-view-card">
+<div class="topic-view-header">
+<div class="topic-view-header-top">
+<button class="back-button" onclick="closeTopic()" type="button">
           ← العودة إلى المفردات
         </button>
-
-        <div
-          class="topic-number"
-          id="topicNumber"
-        ></div>
-
-      </div>
-
-      <h2 id="topicTitle"></h2>
-
-      <p id="topicDescription"></p>
-
-    </div>
-
-
-    <div class="words-container">
-
-      <div class="words-intro">
+<div class="topic-number" id="topicNumber"></div>
+</div>
+<h2 id="topicTitle"></h2>
+<p id="topicDescription"></p>
+</div>
+<div class="words-container">
+<div class="words-intro">
         ركّز على الكلمة الجديدة، استمع إلى نطقها،
         ثم اقرأ الأمثلة وحاول ملاحظة كيف تُستخدم داخل الجملة.
       </div>
-
-      <div
-        class="words-grid"
-        id="wordsGrid"
-      ></div>
-
-    </div>
-
-
-    <div class="topic-navigation">
-
-      <button
-        id="previousButton"
-        class="nav-button"
-        type="button"
-        onclick="openPreviousTopic()"
-      >
+<div class="words-grid" id="wordsGrid"></div>
+</div>
+<div class="topic-navigation">
+<button class="nav-button" id="previousButton" onclick="openPreviousTopic()" type="button">
         → السابق
       </button>
-
-      <button
-        class="nav-button primary"
-        type="button"
-        onclick="closeTopic()"
-      >
+<button class="nav-button primary" onclick="closeTopic()" type="button">
         كل الوحدات
       </button>
-
-      <button
-        id="nextButton"
-        class="nav-button"
-        type="button"
-        onclick="openNextTopic()"
-      >
+<button class="nav-button" id="nextButton" onclick="openNextTopic()" type="button">
         التالي ←
       </button>
-
-    </div>
-
-  </div>
-
+</div>
+</div>
 </main>
-
-
 <div class="footer">
   Engliza Academy · Beginner Vocabulary
 </div>
-
 </div>
-
-
 <script>
 
 /* =========================================================
@@ -2570,7 +2445,7 @@ const topics = [
       word("shape","شكل","🔷",[
         ["This is a shape.","هذا شكل."],
         ["The shape is big.","الشكل كبير."],
-        ["Is the shape new?","هل الشكل جديد؟"]
+        ["What shape is it?","ما شكله؟"]
       ])
 
     ]
@@ -3376,7 +3251,7 @@ const topics = [
 
       word("afternoon","بعد الظهر","☀️",[
         ["The afternoon is hot.","بعد الظهر حار."],
-        ["My afternoon is good.","وقت بعد الظهر لدي جيد."],
+        ["Good afternoon!","مساء الخير!"],
         ["Is it afternoon?","هل الوقت بعد الظهر؟"]
       ]),
 
@@ -3405,9 +3280,9 @@ const topics = [
       ]),
 
       word("date","تاريخ / موعد","📅",[
-        ["The date is today.","التاريخ هو اليوم."],
+        ["What is the date today?","ما تاريخ اليوم؟"],
         ["This date is important.","هذا التاريخ مهم."],
-        ["Is the date today?","هل التاريخ اليوم؟"]
+        ["Is the date on the calendar?","هل التاريخ موجود في التقويم؟"]
       ]),
 
       word("calendar","تقويم","📅",[
@@ -3476,7 +3351,7 @@ const topics = [
       word("welcome","مرحبًا / أهلًا وسهلًا","👋",[
         ["Welcome to my house.","مرحبًا بك في بيتي."],
         ["You are welcome here.","أنت مرحب بك هنا."],
-        ["Is he welcome here?","هل هو مرحب به هنا؟"]
+        ["Welcome back!","أهلًا بعودتك!"]
       ])
 
     ]
@@ -3539,7 +3414,7 @@ const topics = [
       word("fine","بخير / جيد","🙂",[
         ["I am fine.","أنا بخير."],
         ["He is fine.","هو بخير."],
-        ["Are you fine?","هل أنت بخير؟"]
+        ["I am fine, thank you.","أنا بخير، شكرًا."]
       ])
 
     ]
@@ -3828,12 +3703,12 @@ const topics = [
       word("name","اسم","🏷️",[
         ["My name is Ali.","اسمي علي."],
         ["Her name is Sara.","اسمها سارة."],
-        ["Is your name here?","هل اسمك هنا؟"]
+        ["What is your name?","ما اسمك؟"]
       ]),
 
       word("number","رقم","🔢",[
         ["This is a number.","هذا رقم."],
-        ["The number is big.","الرقم كبير."],
+        ["What is your phone number?","ما رقم هاتفك؟"],
         ["Is this your number?","هل هذا رقمك؟"]
       ]),
 
@@ -3868,15 +3743,15 @@ const topics = [
       ]),
 
       word("thing","شيء","📦",[
-        ["This is a thing.","هذا شيء."],
+        ["What is this thing?","ما هذا الشيء؟"],
         ["The thing is new.","الشيء جديد."],
-        ["Is this your thing?","هل هذا الشيء لك؟"]
+        ["Is this thing yours?","هل هذا الشيء لك؟"]
       ]),
 
-      word("place","مكان","📍",[
-        ["This is a nice place.","هذا مكان جميل."],
-        ["The place is quiet.","المكان هادئ."],
-        ["Is this place near?","هل هذا المكان قريب؟"]
+      word("key","مفتاح","🔑",[
+        ["This is my key.","هذا مفتاحي."],
+        ["The key is on the table.","المفتاح على الطاولة."],
+        ["Is this your key?","هل هذا مفتاحك؟"]
       ]),
 
       word("world","العالم","🌍",[
@@ -4315,14 +4190,7 @@ function renderWordCard(item,index){
       <div class="word-top">
 
         <div class="word-image">
-
-          <img
-            src="${imageURL}"
-            alt="${escapeHTML(item.meaning)}"
-            loading="lazy"
-            onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=&quot;word-image-fallback&quot;>${escapeHTML(item.emoji)}</span>';"
-          >
-
+          ${window.wordIconFor ? window.wordIconFor(item) : escapeHTML(item.emoji)}
         </div>
 
 
@@ -4642,6 +4510,5 @@ renderTopics();
 updateProgress(-1);
 
 </script>
-
 </body>
 </html>
