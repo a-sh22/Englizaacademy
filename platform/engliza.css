@@ -347,11 +347,21 @@ button.card { text-align: start; width: 100%; }
 .question-card .word-btn { width: auto; background: var(--surface); border: 1px solid var(--line); color: var(--ink); box-shadow: none; }
 .question-card .word-btn:hover { transform: none; border-color: var(--violet); }
 .question-title { background: none; padding: 0; border: none; }
-.final-card { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
-.final-card h2 { color: var(--ink) !important; }
-.final-card p, .final-card .final-text { color: var(--muted) !important; }
-.final-card::before, .final-card::after { display: none !important; }
-.final-trophy { display: none; }
+/* ---------- End-of-lesson celebration ---------- */
+.final-card, .finish-card, .level-final-card, .final-unit-card {
+  background: radial-gradient(circle at 15% 0%, rgba(233,185,73,.28), transparent 45%), radial-gradient(circle at 100% 100%, rgba(108,76,224,.45), transparent 55%), #171A3A !important;
+  color: #fff !important; border: none !important; box-shadow: 0 18px 40px rgba(23,26,58,.25) !important;
+  border-radius: 26px !important; padding: 30px 22px !important; text-align: center !important;
+}
+.final-card h2, .finish-card h2, .level-final-card h2, .final-unit-card h2 { color: #F6D98A !important; font-size: 28px !important; }
+.final-card p, .finish-card p, .level-final-card p, .final-unit-card p, .final-card .final-text, .finish-card .final-text, .level-final-card .final-text, .final-unit-card .final-text, .final-card .success-text, .finish-card .success-text, .level-final-card .success-text, .final-unit-card .success-text { color: #E4E5F5 !important; }
+.final-card .next-lesson-name, .finish-card .next-lesson-name, .level-final-card .next-lesson-name, .final-unit-card .next-lesson-name { color: #fff !important; font-weight: 800; }
+.final-card .next-lesson-btn, .finish-card .next-lesson-btn, .level-final-card .next-lesson-btn, .final-unit-card .next-lesson-btn, .final-card .next-unit-btn, .finish-card .next-unit-btn, .level-final-card .next-unit-btn, .final-unit-card .next-unit-btn, .final-card .finish-btn, .finish-card .finish-btn, .level-final-card .finish-btn, .final-unit-card .finish-btn, .final-card button, .finish-card button, .level-final-card button, .final-unit-card button, .final-card a.btn, .finish-card a.btn, .level-final-card a.btn, .final-unit-card a.btn {
+  background: #E9B949 !important; color: #171A3A !important; border: none !important; box-shadow: 0 4px 0 #B8860B !important; font-weight: 800 !important;
+}
+.final-trophy { font-size: 54px; line-height: 1; margin-bottom: 8px; }
+.final-trophy:empty::before { content: "🏆"; }
+.final-divider span:empty::before { content: "★"; color: #E9B949; }
 
 /* ---------- Reviews ---------- */
 .intro-card img, .intro-card .tip-owl { display: none !important; }
@@ -445,3 +455,143 @@ button.card { text-align: start; width: 100%; }
 /* ---------- Coming-soon units ---------- */
 .unit.is-soon { opacity: .75; }
 .unit.is-soon .start-btn { cursor: default; color: var(--muted); background: var(--paper); border-style: dashed; }
+
+.final-card *, .finish-card *, .level-final-card *, .final-unit-card * { color: inherit; }
+.final-card h2, .finish-card h2, .level-final-card h2, .final-unit-card h2, .final-small-title, .next-unit-name { color: #F6D98A !important; }
+.final-main-message, .encouragement, .final-unit-text, .final-content p { color: #E4E5F5 !important; }
+
+/* readability fixes */
+.progress-box, .progress-box .progress-text { color: var(--ink) !important; }
+.intro-card, .intro-card p, .intro-card h2, .intro-card li { color: var(--ink) !important; }
+.intro-card b, .intro-card strong { color: var(--violet-dark) !important; }
+.vocab-toggle, .vocab-toggle h3, .vocab-toggle small, .vocab-toggle span { color: var(--ink) !important; }
+.vocab-toggle .vocab-action-label { color: var(--violet) !important; }
+.vocab-toggle { background: var(--surface) !important; }
+.skill-count { color: var(--muted) !important; }
+
+/* =========================================================
+   v3 — level colours & more life
+   ========================================================= */
+:root { --lv: #6C4CE0; --lv-soft: #EEEAFD; --lv-dark: #4433B0; }
+body.lvl-beg { --lv: #12A383; --lv-soft: #E2F6F0; --lv-dark: #0B6E58; }
+body.lvl-pre { --lv: #3B7BEA; --lv-soft: #E6EEFC; --lv-dark: #1F4FA8; }
+body.lvl-int { --lv: #6C4CE0; --lv-soft: #EEEAFD; --lv-dark: #4433B0; }
+body.lvl-adv { --lv: #D99A1E; --lv-soft: #FDF3DC; --lv-dark: #8A6510; }
+.page-head, .hero { isolation: isolate; }
+.page-head::before, .page-head::after, .hero::before, .hero::after {
+  content: "" !important; display: block !important; position: absolute; border-radius: 50%; background: var(--lv); z-index: -1; pointer-events: none;
+}
+.page-head::before, .hero::before { width: 190px; height: 190px; top: -80px; left: -60px; opacity: .28; }
+.page-head::after, .hero::after { width: 120px; height: 120px; bottom: -60px; left: 110px; opacity: .2; }
+.page-head .chip { background: var(--lv); color: #fff; }
+
+/* unit page: lesson cards */
+.lesson-list { background: none; border: none; border-radius: 0; gap: 8px; overflow: visible; }
+.lesson-row { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; border-bottom: 1px solid var(--line); padding: 12px 14px; }
+.lesson-row:last-child { border-bottom: 1px solid var(--line); }
+.lesson-idx { width: 42px; height: 42px; border-radius: 12px; }
+.lesson-row[data-type="video"] .lesson-idx { background: #E6EEFC; color: #1F4FA8; }
+.lesson-row[data-type="practice"] .lesson-idx { background: #FDF3DC; color: #8A6510; }
+.lesson-row[data-type="reading"] .lesson-idx { background: #E4F3EA; color: #1E7A46; }
+.lesson-row[data-type="review"] .lesson-idx { background: var(--lv-soft); color: var(--lv-dark); }
+.lesson-num { font-size: 11px; font-weight: 800; color: var(--lv-dark); margin-inline-end: 6px; direction: ltr; }
+.lesson-row.is-done .lesson-idx { background: var(--lv) !important; color: #fff !important; font-size: 0; }
+.lesson-row.is-done .lesson-idx svg { display: none; }
+.lesson-row.is-done .lesson-idx::after { content: "✓"; font-size: 17px; font-weight: 800; }
+.lesson-row.is-current { border: 2px solid var(--lv); box-shadow: 0 3px 0 var(--lv-soft); background: #fff; }
+.lesson-row.is-current .lesson-idx { background: var(--lv) !important; color: #fff !important; }
+.lesson-row.is-current .lesson-ar::before { color: var(--lv-dark); }
+.type-legend { display: flex; gap: 12px; font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.type-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.type-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.page-head .progress > span { background: var(--e-gold); }
+
+/* level page: unit cards */
+.unit-number { background: var(--lv-soft); color: var(--lv-dark); }
+.unit { border-radius: 20px; }
+.unit .start-btn { background: var(--lv) !important; color: #fff !important; border: none !important; box-shadow: 0 3px 0 var(--lv-dark); font-weight: 700; }
+.unit.is-soon .start-btn { background: var(--paper) !important; color: var(--muted) !important; box-shadow: none; border: 1px dashed var(--line) !important; }
+
+/* levels hub */
+.levels { display: flex; flex-direction: column; gap: 12px; }
+.level { position: relative; border-radius: 22px !important; padding: 16px !important; }
+.level-tile { width: 56px; height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; float: right; margin-inline-start: 12px; }
+.level-tile small { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.level-tile b { font-size: 22px; font-weight: 800; }
+#beginnerLevel { --lv: #12A383; --lv-soft: #E2F6F0; --lv-dark: #0B6E58; }
+#preLevel { --lv: #3B7BEA; --lv-soft: #E6EEFC; --lv-dark: #1F4FA8; }
+#intermediateLevel { --lv: #6C4CE0; --lv-soft: #EEEAFD; --lv-dark: #4433B0; }
+#advancedLevel { --lv: #D99A1E; --lv-soft: #FDF3DC; --lv-dark: #8A6510; }
+.level .level-tile { background: var(--lv-soft); color: var(--lv-dark); }
+.level h2 { color: var(--ink) !important; font-size: 18px !important; }
+.level .btn { background: var(--lv) !important; color: #fff !important; box-shadow: 0 3px 0 var(--lv-dark) !important; border: none !important; }
+.level.current { border: 2px solid var(--lv) !important; }
+.level.locked { opacity: .72; }
+.level.locked .btn { background: var(--paper) !important; color: var(--muted) !important; box-shadow: none !important; }
+.current-badge { background: var(--lv) !important; color: #fff !important; border: none !important; }
+.completed-badge { background: var(--lv-soft) !important; color: var(--lv-dark) !important; border: none !important; }
+
+/* home: streak, coins, intro bar */
+.home-head .status-item { color: #fff; }
+.home-head #coinBox { color: var(--e-gold-text); }
+.status-item .unit-label { font-size: 12px; font-weight: 600; color: #C3C6E2; direction: ltr; }
+.intro-bar { display: flex; align-items: center; gap: 12px; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; min-height: 56px; margin-bottom: 16px; cursor: pointer; text-align: start; }
+.intro-bar .ib-icon { width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--e-navy); color: var(--e-gold); display: flex; align-items: center; justify-content: center; }
+.intro-bar .ib-text { flex: 1; font-size: 14px; font-weight: 600; color: var(--ink); }
+.intro-bar .ib-action { font-size: 13px; font-weight: 700; color: var(--violet); }
+.level-en { font-size: 12px; font-weight: 700; color: var(--lv-dark); letter-spacing: .04em; text-align: right; }
+#streakBox, #coinBox { direction: ltr; }
+
+/* =========================================================
+   v4 — Unit page as a path
+   ========================================================= */
+.head-goal { position: relative; z-index: 1; background: rgba(255,255,255,.09); border-radius: 14px; padding: 9px 12px; margin: 12px 0 2px; font-size: 13.5px; color: #fff; line-height: 1.7; }
+.lesson-list.is-path { position: relative; background: none; border: none; gap: 4px; overflow: visible; margin-top: 18px; }
+.lesson-list.is-path::before { content: ""; position: absolute; right: 26px; top: 24px; bottom: 34px; width: 5px; border-radius: 3px; background: repeating-linear-gradient(var(--lv) 0 10px, transparent 10px 18px); opacity: .45; }
+.is-path .lesson-row { position: relative; background: none !important; border: none !important; box-shadow: none !important; padding: 6px 0; min-height: 0; gap: 12px; }
+.is-path .lesson-row > svg { display: none; }
+.is-path .lesson-idx { width: 56px; height: 56px; border-radius: 50% !important; font-size: 25px !important; color: inherit !important; background: #fff !important; border: 3px solid #DCD8CF; box-shadow: 0 4px 0 #DCD8CF; position: relative; z-index: 1; }
+.is-path .lesson-idx::after { content: none !important; }
+.is-path .lesson-num { display: none; }
+.is-path .lesson-en { font-size: 16px; font-weight: 700; color: var(--e-ink, #171A3A); }
+.is-path .lesson-ar { font-size: 13px; }
+.is-path .lesson-ar::before { content: none !important; }
+.is-path .lesson-row.is-done .lesson-idx { background: var(--lv) !important; border-color: var(--lv); box-shadow: 0 4px 0 var(--lv-dark); }
+.is-path .lesson-row.is-done .lesson-idx::before { content: "⭐"; position: absolute; top: -9px; left: -7px; font-size: 16px; }
+.is-path .lesson-row.is-current .lesson-idx { width: 68px; height: 68px; margin-right: -6px; font-size: 31px !important; background: #fff !important; border-color: var(--e-gold, #E9B949); box-shadow: 0 0 0 6px rgba(233,185,73,.28), 0 5px 0 #B8860B; }
+.is-path .lesson-row.is-current .lesson-idx::before { content: none; }
+.is-path .lesson-row.is-current .lesson-txt::after { content: "أنت هنا"; display: inline-block; align-self: flex-start; width: max-content; margin-top: 4px; background: var(--e-gold, #E9B949); color: #171A3A; font-size: 11.5px; font-weight: 800; padding: 2px 10px; border-radius: 99px; }
+.is-path .lesson-row.is-boss { margin-top: 6px; }
+.is-path .lesson-row.is-boss .lesson-idx { border-radius: 18px !important; background: var(--e-navy, #171A3A) !important; border-color: var(--e-gold, #E9B949); box-shadow: 0 4px 0 #B8860B; }
+.is-path .lesson-row.is-boss .lesson-en { color: var(--e-navy, #171A3A); }
+.is-path .lesson-row:hover .lesson-idx { transform: translateY(-1px); }
+
+/* =========================================================
+   v4 — Levels page as a road
+   ========================================================= */
+.levels { gap: 46px !important; margin-top: 22px; }
+.levels .level { display: flex !important; align-items: flex-start; gap: 14px; background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; overflow: visible !important; }
+.levels .level:nth-child(even) { flex-direction: row-reverse; }
+.levels .level .level-tile { float: none; flex: none; width: 96px; height: 96px; margin: 0; border-radius: 50%; background: var(--lv) !important; border: 5px solid #fff; box-shadow: 0 6px 0 var(--lv-dark); position: relative; z-index: 1; }
+.lv-emoji { font-size: 44px; line-height: 1; }
+.levels .level:not(.current):not(.completed) .level-tile { background: #DDD9EE !important; box-shadow: 0 6px 0 #C4BFDA; }
+.levels .level.current .level-tile { box-shadow: 0 0 0 8px color-mix(in srgb, var(--lv) 25%, transparent), 0 6px 0 var(--lv-dark); }
+.levels .level.completed .level-tile::after { content: "✓"; position: absolute; top: -4px; left: -4px; width: 30px; height: 30px; border-radius: 50%; background: var(--e-gold, #E9B949); color: #171A3A; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; }
+.level-body { flex: 1; min-width: 0; padding-top: 6px; }
+.levels .level:nth-child(even) .level-body { text-align: left; }
+.levels .level:nth-child(even) .level-body > * { text-align: right; }
+.levels .level .level-en { font-size: 11.5px; letter-spacing: .06em; color: var(--lv-dark); }
+.levels .level h2 { font-size: 18px !important; margin: 2px 0 4px !important; }
+.levels .level p { font-size: 13.5px !important; line-height: 1.7 !important; margin: 0 0 8px !important; color: var(--muted, #5E6175) !important; }
+.levels .level .current-badge, .levels .level .completed-badge { position: static !important; display: inline-block; font-size: 11.5px !important; font-weight: 800 !important; padding: 2px 10px !important; border-radius: 99px !important; margin-bottom: 4px; }
+.levels .level .current-badge { background: var(--e-gold, #E9B949) !important; color: #171A3A !important; }
+.lv-prog-wrap { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.lv-progress { flex: 1; height: 8px; border-radius: 8px; background: var(--lv-soft); overflow: hidden; }
+.lv-progress i { display: block; height: 100%; width: 0; background: var(--lv); border-radius: 8px; }
+.lv-count { font-size: 12px; font-weight: 800; color: var(--lv-dark); direction: ltr; }
+.lv-count:empty { display: none; }
+.levels .level .btn { width: auto !important; padding: 9px 18px !important; border-radius: 14px !important; font-size: 14px !important; }
+/* the road between levels */
+.levels .level:not(:last-child)::after { content: "" !important; display: block !important; position: absolute; top: 96px; bottom: -46px; right: 46px; left: 46px; border: 0 dashed #CFCBE0; border-right-width: 5px; border-bottom-width: 5px; border-bottom-right-radius: 46px; z-index: 0; pointer-events: none; background: none !important; }
+.levels .level:nth-child(even):not(:last-child)::after { border-right-width: 0; border-left-width: 5px; border-bottom-right-radius: 0; border-bottom-left-radius: 46px; }
+.levels .level::before { display: none !important; }

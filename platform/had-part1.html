@@ -7,17 +7,1036 @@
 <title>
 Had | الجزء الأول | Engliza Academy
 </title>
-<link href="engliza.css" rel="stylesheet"/>
+<style>
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+
+}
+
+body{
+
+background:linear-gradient(
+135deg,
+#eef4ff,
+#f7f3ff
+);
+
+padding:30px 20px;
+
+}
+
+.container{
+
+max-width:1050px;
+margin:auto;
+
+}
+
+
+/* ==========================
+   الأعلى
+========================== */
+
+.top-bar{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:40px;
+
+}
+
+.back-btn{
+
+background:white;
+padding:14px 25px;
+border-radius:18px;
+text-decoration:none;
+color:#1f3c88;
+font-size:18px;
+font-weight:bold;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.3s;
+
+}
+
+.back-btn:hover{
+
+transform:translateY(-4px);
+
+}
+
+.owl-circle img{
+
+width:80px;
+height:80px;
+border-radius:50%;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+
+/* ==========================
+   عنوان الدرس
+========================== */
+
+.title{
+
+text-align:center;
+font-size:52px;
+color:#1f3c88;
+margin-bottom:18px;
+
+}
+
+.subtitle{
+
+text-align:center;
+font-size:22px;
+font-weight:600;
+line-height:2;
+color:#555;
+margin-bottom:55px;
+
+}
+
+
+/* ==========================
+   البطاقات العامة
+========================== */
+
+.card{
+
+background:white;
+padding:40px;
+border-radius:35px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+margin-bottom:30px;
+transition:.35s;
+animation:fadeUp .6s ease;
+
+}
+
+.card:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 22px 50px rgba(0,0,0,.12);
+
+}
+
+
+/* ==========================
+   بطاقة الفيديو
+========================== */
+
+.video-box{
+
+background:white;
+padding:0;
+border-radius:35px;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+margin-bottom:35px;
+overflow:hidden;
+
+}
+
+.video-box video{
+
+width:100%;
+display:block;
+aspect-ratio:16/9;
+object-fit:cover;
+border-radius:0;
+
+}
+
+
+/* ==========================
+   بطاقة البومة
+========================== */
+
+.message-card{
+
+display:flex;
+align-items:center;
+justify-content:flex-start;
+gap:25px;
+
+}
+
+.message-card img{
+
+width:130px;
+flex-shrink:0;
+display:block;
+
+}
+
+.message-content{
+
+flex:1;
+
+}
+
+.message-content h2{
+
+font-size:32px;
+color:#1f3c88;
+margin-bottom:12px;
+
+}
+
+.message-content p{
+
+font-size:22px;
+line-height:1.9;
+font-weight:600;
+color:#444;
+margin:0;
+
+}
+
+
+/* ==========================
+   بطاقة تدرب الآن
+========================== */
+
+.practice-card{
+
+display:flex;
+align-items:center;
+gap:20px;
+
+background:white;
+
+padding:24px 30px;
+
+border-radius:30px;
+
+border:2px solid #ddd4ff;
+
+box-shadow:0 12px 30px rgba(111,67,255,.08);
+
+margin-bottom:35px;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.practice-card::before{
+
+content:"";
+
+position:absolute;
+
+width:120px;
+height:120px;
+
+border-radius:50%;
+
+background:rgba(111,67,255,.05);
+
+left:-45px;
+top:-65px;
+
+}
+
+.practice-icon{
+
+width:62px;
+height:62px;
+
+border-radius:20px;
+
+background:#f5f1ff;
+
+border:2px solid #ddd4ff;
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+font-size:30px;
+
+flex-shrink:0;
+
+position:relative;
+z-index:1;
+
+}
+
+.practice-content{
+
+position:relative;
+z-index:1;
+
+}
+
+.practice-content h2{
+
+font-size:30px;
+
+color:#1f3c88;
+
+margin-bottom:5px;
+
+}
+
+.practice-content p{
+
+font-size:18px;
+
+line-height:1.8;
+
+color:#666;
+
+font-weight:600;
+
+}
+
+
+/* ==========================
+   بطاقات الأسئلة
+========================== */
+
+.question-card{
+
+background:white;
+
+padding:40px;
+
+border-radius:35px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+margin-bottom:30px;
+
+transition:.35s;
+
+animation:fadeUp .6s ease;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.question-card::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+right:0;
+left:0;
+
+height:7px;
+
+background:linear-gradient(
+90deg,
+#ffd45a,
+#e7ae25
+);
+
+}
+
+.question-card:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 22px 50px rgba(0,0,0,.12);
+
+}
+
+
+/* ==========================
+   رقم السؤال
+========================== */
+
+.question-number{
+
+width:56px;
+height:56px;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+background:#fffaf0;
+
+border:2px solid #ffe082;
+
+color:#c28b16;
+
+font-size:21px;
+
+font-weight:bold;
+
+margin-bottom:22px;
+
+}
+
+
+/* ==========================
+   عنوان السؤال
+========================== */
+
+.question-title{
+
+font-size:24px;
+font-weight:bold;
+line-height:2;
+color:#1f3c88;
+margin-bottom:25px;
+
+}
+
+.help-text{
+
+font-size:30px;
+font-weight:700;
+line-height:1.8;
+color:#222;
+text-align:center;
+margin:35px 0;
+
+}
+
+
+/* ==========================
+   مربع الكتابة
+========================== */
+
+.write-box{
+
+width:100%;
+padding:20px;
+border-radius:22px;
+border:2px solid #dce4ff;
+font-size:20px;
+outline:none;
+transition:.3s;
+margin-bottom:28px;
+background:white;
+
+}
+
+.write-box:focus{
+
+border-color:#6f43ff;
+
+box-shadow:0 0 0 6px rgba(111,67,255,.12);
+
+}
+
+
+/* ==========================
+   النتائج
+========================== */
+
+.answer-result,
+.result-text{
+
+margin-top:25px;
+font-size:20px;
+font-weight:bold;
+line-height:2;
+animation:fadeResult .4s ease;
+
+}
+
+
+/* ==========================
+   الاختيارات
+========================== */
+
+.choice-container{
+
+display:flex;
+gap:18px;
+margin:30px 0 20px;
+
+}
+
+.choice-btn{
+
+flex:1;
+padding:24px;
+background:white;
+border:2px solid #dce4ff;
+border-radius:22px;
+font-size:20px;
+font-weight:bold;
+color:#1f3c88;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.choice-btn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 18px 40px rgba(0,0,0,.14);
+
+}
+
+.choice-btn:disabled{
+
+cursor:default;
+opacity:.95;
+
+}
+
+
+/* ==========================
+   الأزرار
+========================== */
+
+.question-card button{
+
+background:#f5f7ff;
+color:#1f3c88;
+border:2px solid #dce4ff;
+padding:18px 28px;
+border-radius:22px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,.10);
+
+}
+
+.question-card button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 18px 40px rgba(0,0,0,.15);
+
+}
+
+.question-card button:active{
+
+transform:scale(.97);
+
+}
+
+
+/* ==========================
+   ألوان التصحيح
+========================== */
+
+.correct-input{
+
+background:#e8fff0;
+border:2px solid #b8ebc8;
+color:#0f8b4c;
+
+}
+
+.wrong-input{
+
+background:#ffe8e8;
+border:2px solid #ffb8b8;
+color:#c62828;
+
+}
+
+.correct{
+
+background:#e8fff0 !important;
+border:2px solid #b8ebc8 !important;
+color:#0f8b4c !important;
+
+}
+
+.wrong{
+
+background:#ffe8e8 !important;
+border:2px solid #ffb8b8 !important;
+color:#c62828 !important;
+
+}
+
+.success-text{
+
+color:#0f8b4c;
+
+}
+
+.error-text{
+
+color:#c62828;
+
+}
+
+
+/* ==========================
+   ترتيب الكلمات
+========================== */
+
+.word-container{
+
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin:30px 0;
+
+}
+
+.word-btn{
+
+background:#f4f7ff;
+border:2px solid #dce4ff;
+border-radius:18px;
+padding:16px 24px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.word-btn:hover{
+
+transform:translateY(-4px);
+
+}
+
+.answer-box{
+
+min-height:100px;
+background:#fafbff;
+border:2px dashed #b9c8ff;
+border-radius:25px;
+padding:20px;
+margin-bottom:25px;
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+direction:ltr;
+align-items:center;
+
+}
+
+.selected-word{
+
+background:linear-gradient(
+90deg,
+#3768ff,
+#6f43ff
+);
+
+color:white;
+padding:16px 22px;
+border-radius:18px;
+font-size:18px;
+font-weight:bold;
+box-shadow:0 10px 25px rgba(0,0,0,.12);
+user-select:none;
+
+}
+
+
+/* ==========================
+   النجوم المتطايرة
+========================== */
+
+.confetti{
+
+position:relative;
+height:0;
+
+}
+
+.star{
+
+position:absolute;
+font-size:22px;
+opacity:0;
+animation:flyStars 1.4s ease-out forwards;
+
+}
+
+.star:nth-child(1){
+
+left:10%;
+animation-delay:0s;
+
+}
+
+.star:nth-child(2){
+
+left:30%;
+animation-delay:.1s;
+
+}
+
+.star:nth-child(3){
+
+left:50%;
+animation-delay:.2s;
+
+}
+
+.star:nth-child(4){
+
+left:70%;
+animation-delay:.15s;
+
+}
+
+.star:nth-child(5){
+
+left:90%;
+animation-delay:.05s;
+
+}
+
+@keyframes flyStars{
+
+0%{
+
+opacity:0;
+transform:translateY(20px) scale(.4);
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+opacity:0;
+transform:translateY(-70px)
+rotate(360deg)
+scale(1.3);
+
+}
+
+}
+
+
+/* ==========================
+   الاهتزاز
+========================== */
+
+.shake{
+
+animation:shake .3s;
+
+}
+
+@keyframes shake{
+
+0%{transform:translateX(0);}
+25%{transform:translateX(-6px);}
+50%{transform:translateX(6px);}
+75%{transform:translateX(-6px);}
+100%{transform:translateX(0);}
+
+}
+
+
+/* ==========================
+   بطاقة النهاية
+========================== */
+
+.final-card{
+
+text-align:center;
+
+background:linear-gradient(
+135deg,
+#6f43ff,
+#8f6dff
+);
+
+}
+
+.final-card h2{
+
+font-size:40px;
+color:#ffe082;
+margin-bottom:20px;
+
+}
+
+.final-card p{
+
+font-size:22px;
+line-height:2;
+font-weight:600;
+color:white;
+margin-bottom:30px;
+
+}
+
+.next-lesson-btn{
+
+width:100%;
+padding:22px;
+border:none;
+border-radius:24px;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+
+background:white;
+
+color:#6f43ff;
+
+box-shadow:0 14px 35px rgba(0,0,0,.18);
+
+transition:.3s;
+
+}
+
+.next-lesson-btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 20px 45px rgba(0,0,0,.22);
+
+}
+
+
+/* ==========================
+   الحركات
+========================== */
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes fadeResult{
+
+from{
+
+opacity:0;
+transform:translateY(10px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+/* ==========================
+   الجوال
+========================== */
+
+@media(max-width:768px){
+
+.title{
+
+font-size:38px;
+
+}
+
+.subtitle{
+
+font-size:18px;
+
+}
+
+.question-card{
+
+padding:28px;
+
+}
+
+.message-card{
+
+display:flex;
+align-items:center;
+justify-content:flex-start;
+gap:16px;
+
+}
+
+.message-card img{
+
+width:95px;
+
+}
+
+.message-content h2{
+
+font-size:24px;
+
+}
+
+.message-content p{
+
+font-size:17px;
+line-height:1.8;
+
+}
+
+.choice-container{
+
+flex-direction:column;
+gap:14px;
+
+}
+
+.question-title{
+
+font-size:20px;
+
+}
+
+.help-text{
+
+font-size:24px;
+
+}
+
+.answer-result,
+.result-text{
+
+font-size:17px;
+
+}
+
+.word-btn{
+
+font-size:16px;
+
+padding:14px 18px;
+
+}
+
+.selected-word{
+
+font-size:16px;
+
+padding:14px 18px;
+
+}
+
+.answer-box{
+
+min-height:90px;
+
+}
+
+.final-card h2{
+
+font-size:30px;
+
+}
+
+.final-card p{
+
+font-size:18px;
+
+}
+
+.next-lesson-btn{
+
+width:100%;
+
+}
+
+.next-lesson-btn:active{
+
+transform:scale(.97);
+
+}
+
+.practice-card{
+
+padding:19px 20px;
+
+gap:15px;
+
+}
+
+.practice-icon{
+
+width:55px;
+height:55px;
+
+font-size:27px;
+
+}
+
+.practice-content h2{
+
+font-size:25px;
+
+}
+
+.practice-content p{
+
+font-size:16px;
+
+}
+
+}
+
+</style>
+<link href="engliza-lesson.css" rel="stylesheet"/>
 </head>
-<body data-resume-meta="Beginner · Unit 3" data-resume-title="Had · Part One">
+<body class="lvl-beg" data-resume-meta="Beginner · Unit 3" data-resume-title="Had · Part One">
 <div class="container">
 <!-- ==========================
         الأعلى
 ========================== -->
 <header class="page-head"><div class="top-bar">
-<a class="back-btn" href="unit3.html"><svg aria-hidden="true" class="ico" style="width:18px;height:18px" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>رجوع</a>
-<span class="crumb">Unit 3 · Lesson 4 of 11</span>
-</div><h1 class="title en" style="text-align:right">Had · Part One</h1><p class="subtitle">
+<a class="back-btn" href="unit3.html">
+
+⬅️ رجوع
+
+</a>
+<div class="owl-circle">
+<img src="../okay.owl.PNG"/>
+</div>
+</div><span class="lvl-chip">Unit 3 · Lesson 4 of 11</span><h1 class="title">
+
+📖 Had | Part One
+
+</h1><p class="subtitle">
 
 تعلّم كيف تستخدم Had للتحدث عن الأشياء التي كنت تملكها في الماضي.
 
@@ -25,8 +1044,6 @@ Had | الجزء الأول | Engliza Academy
 <!-- ==========================
       عنوان الدرس
 ========================== -->
-
-
 <!-- ==========================
       فيديو الدرس
 ========================== -->
@@ -41,11 +1058,29 @@ Had | الجزء الأول | Engliza Academy
 <!-- ==========================
       بطاقة البومة
 ========================== -->
-<p class="note-line"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M12 11v5"></path></svg>خذ وقتك في الحل، والأخطاء جزء من التعلّم.</p>
+<details class="tip-v3"><summary><span class="tip-v3-title">💪 استمر!</span><span class="tip-v3-hint">اضغط للعرض</span></summary><p>خذ وقتك، والأخطاء جزء من التعلّم.</p></details>
 <!-- ==========================
       بطاقة تدرب الآن
 ========================== -->
-<div class="section-label">PRACTICE</div>
+<div class="practice-card">
+<div class="practice-icon">
+
+📝
+
+</div>
+<div class="practice-content">
+<h2>
+
+🎯 تدرب الآن
+
+</h2>
+<p>
+
+اختبر فهمك من خلال الأسئلة التالية.
+
+</p>
+</div>
+</div>
 <!-- ==========================
       السؤال الأول
 ========================== -->
@@ -58,7 +1093,7 @@ Had | الجزء الأول | Engliza Academy
 <div class="question-box">
 <p class="question-title">
 
- اختر الإجابة الصحيحة
+🎯 اختر الإجابة الصحيحة
 
 </p>
 <p class="help-text">
@@ -94,7 +1129,7 @@ has
 <div class="question-box">
 <p class="question-title">
 
- اختر الإجابة الصحيحة
+🎯 اختر الإجابة الصحيحة
 
 </p>
 <p class="help-text">
@@ -130,7 +1165,7 @@ have
 <div class="question-box">
 <p class="question-title">
 
- اكتب الكلمة المناسبة
+✍️ اكتب الكلمة المناسبة
 
 </p>
 <p class="help-text">
@@ -147,7 +1182,7 @@ I ___ a bicycle.
 ]
 )">
 
-تحقق
+✨ أريد التحقق من إجابتي
 
 </button>
 <p class="answer-result" id="result1">
@@ -166,7 +1201,7 @@ I ___ a bicycle.
 <div class="question-box">
 <p class="question-title">
 
- رتب الكلمات لتكوين جملة صحيحة
+🧩 رتب الكلمات لتكوين جملة صحيحة
 
 </p>
 <div class="word-container" id="words1">
@@ -194,7 +1229,7 @@ a car
 'resultSort1'
 )">
 
-تحقق
+✨ أريد التحقق من إجابتي
 
 </button>
 <p class="result-text" id="resultSort1">
@@ -213,12 +1248,12 @@ a car
 <div class="question-box">
 <p class="question-title">
 
- اكتشف الخطأ وصححه
+🔎 اكتشف الخطأ وصححه
 
 </p>
 <p class="help-text">
 
- She has a cat yesterday.
+❌ She has a cat yesterday.
 
 </p>
 <input class="write-box" id="input2" placeholder="صحح الجملة"/>
@@ -230,7 +1265,7 @@ a car
 ]
 )">
 
-تحقق
+✨ أريد التحقق من إجابتي
 
 </button>
 <p class="answer-result" id="result2">
@@ -249,7 +1284,7 @@ a car
 <div class="question-box">
 <p class="question-title">
 
- ترجم الجملة إلى الإنجليزية
+🌍 ترجم الجملة إلى الإنجليزية
 
 </p>
 <p class="help-text">
@@ -266,7 +1301,7 @@ a car
 ]
 )">
 
-تحقق
+✨ أريد التحقق من إجابتي
 
 </button>
 <p class="answer-result" id="result3">
@@ -285,7 +1320,7 @@ a car
 <div class="question-box">
 <p class="question-title">
 
- اختر الإجابة الصحيحة
+🎯 اختر الإجابة الصحيحة
 
 </p>
 <p class="help-text">
@@ -321,7 +1356,7 @@ has
 <div class="question-box">
 <p class="question-title">
 
- اكتب الكلمة المناسبة
+✍️ اكتب الكلمة المناسبة
 
 </p>
 <p class="help-text">
@@ -338,7 +1373,7 @@ My grandfather ___ a small farm.
 ]
 )">
 
-تحقق
+✨ أريد التحقق من إجابتي
 
 </button>
 <p class="answer-result" id="result4">
@@ -357,7 +1392,7 @@ My grandfather ___ a small farm.
 <div class="question-box">
 <p class="question-title">
 
- رتب الكلمات لتكوين جملة صحيحة
+🧩 رتب الكلمات لتكوين جملة صحيحة
 
 </p>
 <div class="word-container" id="words2">
@@ -385,7 +1420,7 @@ Ahmed
 'resultSort2'
 )">
 
-تحقق
+✨ أريد التحقق من إجابتي
 
 </button>
 <p class="result-text" id="resultSort2">
@@ -404,12 +1439,12 @@ Ahmed
 <div class="question-box">
 <p class="question-title">
 
- اكتشف الخطأ وصححه
+🔎 اكتشف الخطأ وصححه
 
 </p>
 <p class="help-text">
 
- The old house has three rooms.
+❌ The old house has three rooms.
 
 </p>
 <input class="write-box" id="input5" placeholder="صحح الجملة"/>
@@ -421,7 +1456,7 @@ Ahmed
 ]
 )">
 
-تحقق
+✨ أريد التحقق من إجابتي
 
 </button>
 <p class="answer-result" id="result5">
@@ -440,7 +1475,7 @@ Ahmed
 <div class="question-box">
 <p class="question-title">
 
- ترجم الجملة إلى الإنجليزية
+🌍 ترجم الجملة إلى الإنجليزية
 
 </p>
 <p class="help-text">
@@ -457,7 +1492,7 @@ Ahmed
 ]
 )">
 
-تحقق
+✨ أريد التحقق من إجابتي
 
 </button>
 <p class="answer-result" id="result6">
@@ -468,7 +1503,11 @@ Ahmed
       بطاقة النهاية
 ========================== -->
 <div class="card final-card">
-<h2 class="en">Well done!</h2>
+<h2>
+
+🏆 <bdi>Nice work!</bdi>
+
+</h2>
 <p>
 
 لقد أنهيت الدرس الأول بنجاح.
@@ -480,7 +1519,7 @@ Ahmed
 </p>
 <button class="next-lesson-btn" onclick="goToNextLesson()">
 
-Next lesson
+🚀 الانتقال إلى الدرس التالي
 
 </button>
 </div>
