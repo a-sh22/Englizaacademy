@@ -388,7 +388,7 @@ startLearningBtn.addEventListener("click", async function() {
 
         const userData = userDocument.data();
 
-        if (userData.placementTestCompleted === true) {
+        if (userData.placementTestCompleted === true || userData.currentLevel) {
             window.location.href = "levels.html";
         } else {
             window.location.href = "welcome.html";

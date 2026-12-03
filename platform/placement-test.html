@@ -15,969 +15,101 @@ Engliza Academy | Placement Test
 
 </title>
 
-<style>
-
-*{
-
-margin:0;
-
-padding:0;
-
-box-sizing:border-box;
-
-font-family:Arial,sans-serif;
-
-}
-
-body{
-
-min-height:100vh;
-
-background:
-linear-gradient(
-135deg,
-#eef4ff,
-#f7f3ff
-);
-
-padding:40px 20px;
-
-display:flex;
-
-justify-content:center;
-
-}
-
-.container{
-
-width:100%;
-
-max-width:900px;
-
-}
-
-.header{
-
-text-align:center;
-
-margin-bottom:35px;
-
-}
-
-.logo{
-
-width:95px;
-
-height:95px;
-
-border-radius:50%;
-
-object-fit:cover;
-
-margin-bottom:18px;
-
-}
-
-.header h1{
-
-font-size:42px;
-
-color:#1f3c88;
-
-margin-bottom:12px;
-
-}
-
-.header p{
-
-font-size:20px;
-
-line-height:1.8;
-
-color:#666;
-
-}
-
-.progress-info{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-margin-bottom:12px;
-
-font-size:18px;
-
-font-weight:bold;
-
-color:#1f3c88;
-
-}
-
-.progress-bar{
-
-height:14px;
-
-background:#dde5ff;
-
-border-radius:50px;
-
-overflow:hidden;
-
-margin-bottom:35px;
-
-}
-
-.progress{
-
-width:0%;
-
-height:100%;
-
-background:
-linear-gradient(
-90deg,
-#3768ff,
-#6f43ff
-);
-
-transition:.35s;
-
-}
-
-.screen{
-
-display:none;
-
-}
-
-.screen.active{
-
-display:block;
-
-}
-
-.card{
-
-background:white;
-
-border-radius:32px;
-
-padding:45px;
-
-box-shadow:
-
-0 18px 40px
-
-rgba(0,0,0,.08);
-
-}
-
-.badge{
-
-display:inline-block;
-
-padding:10px 18px;
-
-background:#edf3ff;
-
-color:#3768ff;
-
-border-radius:40px;
-
-font-size:15px;
-
-font-weight:bold;
-
-margin-bottom:28px;
-
-}
-
-.title{
-
-font-size:34px;
-
-font-weight:bold;
-
-line-height:1.8;
-
-color:#1f3c88;
-
-margin-bottom:18px;
-
-}
-
-.text{
-
-font-size:20px;
-
-line-height:2;
-
-color:#555;
-
-margin-bottom:35px;
-
-}
-
-.question{
-
-font-size:32px;
-
-font-weight:bold;
-
-line-height:1.8;
-
-color:#1f3c88;
-
-margin-bottom:35px;
-
-}
-
-.reading-box{
-
-display:none;
-
-background:#f8fbff;
-
-border:2px solid #dfe8ff;
-
-padding:25px;
-
-border-radius:22px;
-
-margin-bottom:30px;
-
-}
-
-.reading-box p{
-
-font-size:20px;
-
-line-height:2;
-
-color:#444;
-
-}
-
-.listening-box{
-
-display:none;
-
-background:#f8fbff;
-
-border:2px solid #dfe8ff;
-
-padding:25px;
-
-border-radius:22px;
-
-margin-bottom:30px;
-
-text-align:center;
-
-}
-
-.listening-box h3{
-
-font-size:28px;
-
-color:#1f3c88;
-
-margin-bottom:10px;
-
-}
-
-.listening-box p{
-
-font-size:17px;
-
-color:#666;
-
-margin-bottom:18px;
-
-}
-
-#audioPlayer{
-
-width:100%;
-
-}
-
-.answers{
-
-display:grid;
-
-gap:18px;
-
-margin-bottom:35px;
-
-}
-
-.answer{
-
-display:flex;
-
-align-items:center;
-
-gap:15px;
-
-padding:18px;
-
-border:2px solid #dde5ff;
-
-border-radius:18px;
-
-cursor:pointer;
-
-transition:.25s;
-
-font-size:20px;
-
-font-weight:600;
-
-color:#444;
-
-}
-
-.answer:hover{
-
-border-color:#3768ff;
-
-background:#f7f9ff;
-
-}
-
-.answer.selected{
-
-background:#edf3ff;
-
-border-color:#3768ff;
-
-}
-
-.answer input{
-
-transform:scale(1.3);
-
-}
-
-.bottom{
-
-display:flex;
-
-justify-content:flex-end;
-
-margin-top:35px;
-
-}
-
-.btn{
-
-border:none;
-
-background:
-linear-gradient(
-90deg,
-#3768ff,
-#6f43ff
-);
-
-color:white;
-
-padding:18px 48px;
-
-border-radius:18px;
-
-font-size:21px;
-
-font-weight:bold;
-
-cursor:pointer;
-
-transition:.3s;
-
-}
-
-.btn:hover{
-
-transform:translateY(-3px);
-
-}
-
-.btn:disabled{
-
-opacity:.45;
-
-cursor:not-allowed;
-
-transform:none;
-
-}
-
-
-  .profile-question{
-
-display:flex;
-
-flex-direction:column;
-
-margin-bottom:28px;
-
-}
-
-.profile-question label{
-
-font-size:20px;
-
-font-weight:bold;
-
-color:#1f3c88;
-
-margin-bottom:10px;
-
-}
-
-.profile-question select{
-
-width:100%;
-
-padding:16px;
-
-border:2px solid #dde5ff;
-
-border-radius:16px;
-
-font-size:17px;
-
-background:white;
-
-color:#444;
-
-outline:none;
-
-transition:.3s;
-
-}
-
-.profile-question select:focus{
-
-border-color:#3768ff;
-
-box-shadow:
-
-0 0 0 4px rgba(55,104,255,.12);
-
-}
-
-  
-@media(max-width:768px){
-
-.card{
-
-padding:28px;
-
-}
-
-.header h1{
-
-font-size:34px;
-
-}
-
-.header p{
-
-font-size:17px;
-
-}
-
-.question{
-
-font-size:24px;
-
-}
-
-.answer{
-
-font-size:17px;
-
-}
-
-.btn{
-
-width:100%;
-
-}
-
-.bottom{
-
-justify-content:center;
-
-}
-
-}
-
-</style>
+<link rel="stylesheet" href="engliza-onboard.css?v=1">
 
 </head>
 
-<body>
+<body class="ob">
+<div class="ob-wrap">
 
-<div class="container">
+<header class="ob-hero">
+<h1>اختبار تحديد المستوى</h1>
+<p>أجب عن الأسئلة بهدوء، وسيحدد لك النظام أفضل نقطة تبدأ منها في رحلتك التعليمية.</p>
+</header>
 
-<div class="header">
-
-<img
-src="../owl.PNG"
-class="logo">
-
-<h1>
-
-اختبار تحديد المستوى
-
-</h1>
-
-<p>
-
-أجب عن الأسئلة بهدوء، وسيحدد لك النظام أفضل نقطة تبدأ منها في رحلتك التعليمية.
-
-</p>
-
+<div id="progressContainer" style="display:none">
+<div class="pt-top"><span id="questionCounter">السؤال 1 من 40</span><span id="progressPercent">0%</span></div>
+<div class="pt-bar"><div id="progress" class="progress"></div></div>
 </div>
 
-  <div id="progressContainer"> 
-    
-<div class="progress-info">
-
-<span id="questionCounter">
-
-السؤال 1 من 40
-
-</span>
-
-<span id="progressPercent">
-
-0%
-
-</span>
-
+<div id="profileScreen" class="screen active">
+<div class="pt-card">
+<span class="qtype" style="font-family:var(--font)">قبل أن نبدأ</span>
+<h2 class="title" style="margin-top:10px">عرّفنا عليك قليلًا</h2>
+<p class="text">هذه الأسئلة لا تحدد مستواك، وإنما تساعدنا على التعرف عليك وتحسين تجربتك التعليمية.</p>
+<div class="profile-question">
+<label>كيف تصف مستواك الحالي؟</label>
+<select id="selfLevel"><option value="">اختر إجابة</option><option value="firstTime">هذه أول مرة أتعلم الإنجليزية</option><option value="basic">أعرف بعض الكلمات والجمل البسيطة</option><option value="conversation">أستطيع إجراء محادثة بسيطة</option><option value="good">أستطيع التحدث بشكل جيد</option><option value="unknown">لست متأكدًا</option></select>
+<div class="chips" data-for="selfLevel"></div>
 </div>
-
-<div class="progress-bar">
-
-<div
-id="progress"
-class="progress">
-
-</div>
-
-</div>
-
-</div>
-  
-    
-  <!-- ========================= -->
-<!-- شاشة التعرف على الطالب -->
-<!-- ========================= -->
-
-<div
-id="profileScreen"
-class="screen active">
-
-<div class="card">
-
-<span class="badge">
-
-👋 قبل أن نبدأ
-
-</span>
-
-<h2 class="title">
-
-عرّفنا عليك قليلًا 🤓
-
-</h2>
-
-<p class="text">
-
-هذه الأسئلة لا تحدد مستواك، وإنما تساعدنا على التعرف عليك وتحسين تجربتك التعليمية.
-
-</p>
 
 <div class="profile-question">
-
-<label>
-
-كيف تصف مستواك الحالي؟
-
-</label>
-
-<select id="selfLevel">
-
-<option value="">
-اختر إجابة
-</option>
-
-<option value="firstTime">
-هذه أول مرة أتعلم الإنجليزية
-</option>
-
-<option value="basic">
-أعرف بعض الكلمات والجمل البسيطة
-</option>
-
-<option value="conversation">
-أستطيع إجراء محادثة بسيطة
-</option>
-
-<option value="good">
-أستطيع التحدث بشكل جيد
-</option>
-
-<option value="unknown">
-لست متأكدًا
-</option>
-
-</select>
-
+<label>ما أكثر مهارة ترغب في تطويرها؟</label>
+<select id="learningGoal"><option value="">اختر إجابة</option><option value="speaking">التحدث</option><option value="listening">الاستماع</option><option value="reading">القراءة</option><option value="writing">الكتابة</option><option value="all">جميع المهارات</option></select>
+<div class="chips" data-for="learningGoal"></div>
 </div>
 
-
-
 <div class="profile-question">
-
-<label>
-
-ما أكثر مهارة ترغب في تطويرها؟
-
-</label>
-
-<select id="learningGoal">
-
-<option value="">
-اختر إجابة
-</option>
-
-<option value="speaking">
-التحدث
-</option>
-
-<option value="listening">
-الاستماع
-</option>
-
-<option value="reading">
-القراءة
-</option>
-
-<option value="writing">
-الكتابة
-</option>
-
-<option value="all">
-جميع المهارات
-</option>
-
-</select>
-
+<label>ما أكبر صعوبة تواجهها؟</label>
+<select id="difficulty"><option value="">اختر إجابة</option><option value="movies">فهم الأفلام</option><option value="conversation">فهم المتحدثين</option><option value="speaking">التحدث</option><option value="writing">الكتابة</option><option value="vocabulary">حفظ الكلمات</option></select>
+<div class="chips" data-for="difficulty"></div>
 </div>
 
-
-
 <div class="profile-question">
-
-<label>
-
-ما أكبر صعوبة تواجهها؟
-
-</label>
-
-<select id="difficulty">
-
-<option value="">
-اختر إجابة
-</option>
-
-<option value="movies">
-فهم الأفلام
-</option>
-
-<option value="conversation">
-فهم المتحدثين
-</option>
-
-<option value="speaking">
-التحدث
-</option>
-
-<option value="writing">
-الكتابة
-</option>
-
-<option value="vocabulary">
-حفظ الكلمات
-</option>
-
-</select>
-
-</div>
-
-
-
-<div class="profile-question">
-
-<label>
-
-كم مرة تستخدم الإنجليزية؟
-
-</label>
-
-<select id="usage">
-
-<option value="">
-اختر إجابة
-</option>
-
-<option value="daily">
-يوميًا
-</option>
-
-<option value="weekly">
-عدة مرات أسبوعيًا
-</option>
-
-<option value="sometimes">
-أحيانًا
-</option>
-
-<option value="rarely">
-نادرًا
-</option>
-
-<option value="never">
-تقريبًا لا أستخدمها
-</option>
-
-</select>
-
+<label>كم مرة تستخدم الإنجليزية؟</label>
+<select id="usage"><option value="">اختر إجابة</option><option value="daily">يوميًا</option><option value="weekly">عدة مرات أسبوعيًا</option><option value="sometimes">أحيانًا</option><option value="rarely">نادرًا</option><option value="never">تقريبًا لا أستخدمها</option></select>
+<div class="chips" data-for="usage"></div>
 </div>
 
 <div class="bottom">
+<button id="startTestBtn" class="ob-btn">ابدأ الاختبار</button>
+<p id="profileErr" class="pt-err">يرجى الإجابة عن جميع الأسئلة أولًا.</p>
+</div>
+</div>
+</div>
 
-<button
-id="startTestBtn"
-class="btn">
+<div id="testScreen" class="screen">
+<div class="pt-card">
+<span id="questionType" class="qtype">Grammar</span>
+<div id="readingBox" class="reading-box"><p id="readingText"></p></div>
+<div id="listeningBox" class="listening-box">
+<div class="lb-row">
+<button id="playAudioBtn" class="play" aria-label="تشغيل المقطع"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+<div class="lb-txt"><h3>استمع للمقطع</h3><p id="playHint">يمكن تشغيل المقطع مرتين فقط.</p></div>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<audio id="audioPlayer"></audio>
+</div>
+<h2 id="questionText" class="question"></h2>
+<div id="answers" class="answers"></div>
+</div>
+<div style="margin-top:14px"><button id="nextBtn" class="ob-btn dark" disabled>التالي</button></div>
+</div>
 
-ابدأ الاختبار 🚀
+<div id="loadingScreen" class="screen">
+<div class="pt-card center">
+<div class="spin"></div>
+<h2 class="title">جاري تحديد مستواك...</h2>
+<p class="text">يرجى الانتظار قليلًا، نقوم الآن بتحليل إجاباتك واختيار المستوى الأنسب لك.</p>
+</div>
+</div>
 
-</button>
-
+<div id="resultScreen" class="screen">
+<div class="pt-card center">
+<h2 class="title">تم تحديد مستواك</h2>
+<div class="res-hero">
+<small>مستواك في إنجليزا</small>
+<div id="resultLevel">المستوى المبتدئ</div>
+<span id="resultCode" class="res-code">A1</span>
+</div>
+<p id="resultDescription" class="text">سيظهر هنا وصف المستوى المناسب لك.</p>
+<div class="bottom"><button id="goToLevelsBtn" class="ob-btn">ابدأ رحلتك التعليمية</button></div>
+</div>
 </div>
 
 </div>
 
-</div>
-
-
-
-<!-- ========================= -->
-<!-- شاشة الاختبار -->
-<!-- ========================= -->
-
-<div
-id="testScreen"
-class="screen">
-
-<div class="card">
-
-<span
-id="questionType"
-class="badge">
-
-Grammar
-
-</span>
-
-
-
-<div
-id="readingBox"
-class="reading-box">
-
-<p id="readingText">
-
-</p>
-
-</div>
-
-
-
-<div
-id="listeningBox"
-class="listening-box">
-
-<h3>
-
-🎧 استمع للمقطع
-
-</h3>
-
-<p>
-
-يمكن تشغيل المقطع مرتين فقط.
-
-</p>
-
-<button
-id="playAudioBtn"
-class="btn">
-
-▶️ تشغيل المقطع (2/2)
-
-</button>
-
-<audio
-id="audioPlayer">
-
-</audio>
-
-</div>
-
-
-
-<h2
-id="questionText"
-class="question">
-
-</h2>
-
-
-
-<div
-id="answers"
-class="answers">
-
-</div>
-
-
-
-<div class="bottom">
-
-<button
-id="nextBtn"
-class="btn"
-disabled>
-
-التالي →
-
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- ========================= -->
-<!-- شاشة حساب النتيجة -->
-<!-- ========================= -->
-
-<div
-id="loadingScreen"
-class="screen">
-
-<div class="card"
-style="text-align:center;">
-
-<span class="badge">
-
-⏳
-
-</span>
-
-<h2 class="title">
-
-جاري تحديد مستواك...
-
-</h2>
-
-<p class="text">
-
-يرجى الانتظار قليلًا، نقوم الآن بتحليل إجاباتك واختيار المستوى الأنسب لك.
-
-</p>
-
-</div>
-
-</div>
-
-
-
-<!-- ========================= -->
-<!-- شاشة النتيجة -->
-<!-- ========================= -->
-
-<div
-id="resultScreen"
-class="screen">
-
-<div class="card"
-style="text-align:center;">
-
-<span class="badge">
-
-🎉
-
-</span>
-
-<h2 class="title">
-
-تم تحديد مستواك
-
-</h2>
-
-<h1
-id="resultLevel"
-style="
-font-size:48px;
-color:#3768ff;
-margin:25px 0;
-">
-
-المستوى المبتدئ
-
-</h1>
-
-<p
-id="resultDescription"
-class="text">
-
-سيظهر هنا وصف المستوى المناسب لك.
-
-</p>
-
-<div class="bottom">
-
-<button
-id="goToLevelsBtn"
-class="btn">
-
-🚀 ابدأ رحلتك التعليمية
-
-</button>
-
-</div>
-
-</div>
-
-</div>
-
- </div>
-
-  <script type="module">
+<script type="module">
 
 import {
 initializeApp
@@ -991,7 +123,8 @@ onAuthStateChanged
 import {
 getFirestore,
 doc,
-updateDoc
+updateDoc,
+getDoc
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 
 const firebaseConfig={
@@ -1083,6 +216,15 @@ document.getElementById("audioPlayer");
 const playAudioBtn =
 document.getElementById("playAudioBtn");
 
+
+const playHint=document.getElementById("playHint");
+function setPlayLabel(){
+const left=2-audioPlayCount;
+playHint.textContent= left>=2 ? "يمكن تشغيل المقطع مرتين فقط." : left===1 ? "باقي لك تشغيل واحد." : "تم استخدام محاولتي الاستماع.";
+}
+audioPlayer.addEventListener("play",function(){listeningBox.classList.add("playing");playHint.textContent="جاري التشغيل…";});
+audioPlayer.addEventListener("pause",function(){listeningBox.classList.remove("playing");});
+audioPlayer.addEventListener("ended",function(){listeningBox.classList.remove("playing");});
 audioPlayer.addEventListener(
 
 "ended",
@@ -1093,9 +235,7 @@ if(audioPlayCount<2){
 
 playAudioBtn.disabled=false;
 
-playAudioBtn.textContent=
-
-`▶️ تشغيل المقطع (${2-audioPlayCount}/2)`;
+setPlayLabel();
 
 }
 
@@ -1103,9 +243,7 @@ else{
 
 playAudioBtn.disabled=true;
 
-playAudioBtn.textContent=
-
-"✅ تم استخدام محاولتي الاستماع";
+setPlayLabel();
 
 }
 
@@ -1252,13 +390,13 @@ choices:["Every morning", "After school every day", "On Fridays", "On Mondays"],
 },
 {
 level:"A1", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/a1-meet-daniel.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/A1.mp3",
 question:"How old is Daniel?",
 choices:["Ten", "Eleven", "Twelve", "Thirteen"], correct:2
 },
 {
 level:"A1", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/a1-meet-daniel.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/A1.mp3",
 question:"Which subject does Daniel like best?",
 choices:["Maths", "Science", "English", "History"], correct:1
 },
@@ -1297,13 +435,13 @@ choices:["He dislikes exercise now.", "He always arrives late.", "The weather ma
 },
 {
 level:"A2", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/a2-adams-new-routine.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/A2.mp3",
 question:"What time should students arrive?",
 choices:["7:45 a.m.", "8:00 a.m.", "8:15 a.m.", "8:30 a.m."], correct:1
 },
 {
 level:"A2", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/a2-adams-new-routine.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/A2.mp3",
 question:"What will the school provide?",
 choices:["Lunch", "Water", "Jackets", "Entrance tickets"], correct:3
 },
@@ -1342,13 +480,13 @@ choices:["She stopped working remotely.", "She decided that breaks reduced produ
 },
 {
 level:"B1", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/b1-learning-new-vocabulary.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/B1.mp3",
 question:"What helped the speaker remember vocabulary better?",
 choices:["Memorising longer lists", "Avoiding written exercises", "Using new words in context", "Reading dictionaries only"], correct:2
 },
 {
 level:"B1", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/b1-learning-new-vocabulary.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/B1.mp3",
 question:"What is the speaker’s current view of flashcards?",
 choices:["They are useful alongside other methods.", "They are completely ineffective.", "They should replace reading.", "They are only for beginners."], correct:0
 },
@@ -1387,13 +525,13 @@ choices:["They prefer longer working hours.", "Informal conversations can genera
 },
 {
 level:"B2", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/b2-the-congestion-charge.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/B2.mp3",
 question:"What was one initial concern about the congestion charge?",
 choices:["Public transport would become unavailable.", "Local businesses might lose customers.", "Remote working would be prohibited.", "Traffic would increase immediately."], correct:1
 },
 {
 level:"B2", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/b2-the-congestion-charge.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/B2.mp3",
 question:"Why did researchers avoid attributing the entire change to the congestion charge?",
 choices:["They found that traffic had increased.", "The charge had been cancelled.", "Other changes could also have affected traffic.", "Businesses refused to provide information."], correct:2
 },
@@ -1432,13 +570,13 @@ choices:["They guarantee exposure to opposing views.", "They may reinforce users
 },
 {
 level:"C1", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/c1-evaluating-a-programme.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/C1.mp3",
 question:"What is the principal limitation of the evaluation?",
 choices:["Participants refused to provide feedback.", "Productivity declined during the programme.", "The evidence does not establish that the programme caused the improvements.", "The organisation did not measure confidence."], correct:2
 },
 {
 level:"C1", type:"Listening",
-audio:"https://videos.englizaacademy.com/Listening%20clips/c1-evaluating-a-programme.mp3.mp3",
+audio:"https://videos.englizaacademy.com/Tttt/C1.mp3",
 question:"Which conclusion is best supported by the speaker?",
 choices:["The programme has been proven effective.", "The findings are promising but require further investigation.", "Self-reported feedback is always worthless.", "The programme should immediately be discontinued."], correct:1
 }
@@ -1519,7 +657,7 @@ audioPlayCount=0;
 
 playAudioBtn.disabled=false;
 
-playAudioBtn.textContent="▶️ تشغيل المقطع (2/2)";
+setPlayLabel();
 
 }
 
@@ -1618,11 +756,7 @@ usage.value===""
 
 ){
 
-alert(
-
-"يرجى الإجابة عن جميع الأسئلة أولًا."
-
-);
+document.getElementById("profileErr").classList.add("show");
 
 return;
 
@@ -1631,6 +765,9 @@ return;
 
 
 profileScreen.classList.remove("active");
+progressContainer.style.display="";
+document.body.classList.add("testing");
+window.scrollTo(0,0);
 
 testScreen.classList.add("active");
 
@@ -1897,10 +1034,10 @@ loadingScreen.classList.remove("active");
 resultScreen.classList.add("active");
 
 document.getElementById("progressContainer").style.display = "none";
+document.body.classList.remove("testing");
   
-resultLevel.textContent=
-
-levelName;
+resultLevel.textContent=levelName.replace(/^[^\u0600-\u06FF]+/,"").trim();
+document.getElementById("resultCode").textContent=placementResult;
 
 resultDescription.textContent=
 
@@ -1928,7 +1065,7 @@ goToLevelsBtn.addEventListener(
 
 function(){
 
-window.location.href="levels.html";
+window.location.href="home.html";
 
 }
 
@@ -1958,8 +1095,15 @@ return;
 
 currentUser=user;
 
+try{
+const snap=await getDoc(doc(db,"users",user.uid));
+const d=snap.exists()?snap.data():{};
+if((d.placementTestCompleted===true||d.currentLevel) && !resultScreen.classList.contains("active")){
+window.location.replace("home.html");
 }
+}catch(e){console.error(e);}
 
+}
 );
 
 
@@ -2011,6 +1155,24 @@ selfLevel:selfLevel.value
 }
 
     
+
+// chips for profile questions (keep selects as the source of values)
+document.querySelectorAll(".chips[data-for]").forEach(function(box){
+const sel=document.getElementById(box.dataset.for);
+[...sel.options].forEach(function(o){
+if(!o.value) return;
+const b=document.createElement("button");
+b.type="button"; b.className="chip"; b.textContent=o.textContent.trim();
+b.addEventListener("click",function(){
+sel.value=o.value;
+box.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+b.classList.add("on");
+document.getElementById("profileErr").classList.remove("show");
+});
+box.appendChild(b);
+});
+});
+nextBtn.addEventListener("click",function(){window.scrollTo({top:0});});
 </script>
 
 </body>
