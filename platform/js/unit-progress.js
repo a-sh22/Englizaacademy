@@ -25,10 +25,10 @@ onAuthStateChanged(auth, async (user) => {
             const next = Array.from(rows).find((r) => !r.classList.contains("is-done"));
             if (next) next.classList.add("is-current");
         }
-        const bar = document.getElementById("unitProgress");
+        const ring = document.getElementById("unitRing");
         const label = document.getElementById("unitProgressLabel");
-        if (bar && rows.length) bar.style.width = Math.round(done / rows.length * 100) + "%";
-        if (label) label.textContent = done + " / " + rows.length;
+        if (ring && rows.length && done) ring.style.strokeDasharray = Math.round(done / rows.length * 100) + " 100";
+        if (label) label.textContent = done;
     } catch (e) {
         console.error("unit progress error:", e);
     }

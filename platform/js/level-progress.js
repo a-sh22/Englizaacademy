@@ -141,21 +141,35 @@ const LEVELS = {
 };
 const IDS = { beginner: "beginnerLevel", pre: "preLevel", intermediate: "intermediateLevel" };
 
+const NAMES = { beginner: "Beginner", preIntermediate: "Pre-Intermediate", intermediate: "Intermediate", upper: "Advanced", advanced: "Advanced" };
+
 onAuthStateChanged(auth, async (user) => {
     if (!user) return;
     try {
         const snap = await getDoc(doc(db, "users", user.uid));
         if (!snap.exists()) return;
-        const opened = new Set(snap.data().opened || []);
+        const data = snap.data();
+        const opened = new Set(data.opened || []);
+        let all = 0, done = 0;
         Object.entries(LEVELS).forEach(([key, list]) => {
+            const n = list.filter((p) => opened.has(p)).length;
+            all += list.length; done += n;
             const card = document.getElementById(IDS[key]);
             if (!card) return;
-            const done = list.filter((p) => opened.has(p)).length;
-            const bar = card.querySelector(".lv-progress i");
-            const label = card.querySelector(".lv-count");
-            if (bar) bar.style.width = Math.round(done / list.length * 100) + "%";
-            if (label) label.textContent = done + " / " + list.length;
+            const bar = card.querySelector(".mini5 i");
+            const label = card.querySelector(".lv-done");
+            if (bar) bar.style.width = Math.round(n / list.length * 100) + "%";
+            if (label) label.textContent = n;
         });
+        const pct = all ? Math.round(done / all * 100) : 0;
+        const ring = document.getElementById("allRing");
+        const pctEl = document.getElementById("allPct");
+        const heroLevel = document.getElementById("heroLevel");
+        const heroSub = document.getElementById("heroSub");
+        if (ring && pct) ring.style.strokeDasharray = pct + " 100";
+        if (pctEl) pctEl.textContent = pct + "%";
+        if (heroLevel) heroLevel.textContent = NAMES[data.currentLevel] || "Beginner";
+        if (heroSub) heroSub.textContent = "مستواك الحالي · " + done + " من " + all + " درس";
     } catch (e) {
         console.error("level progress error:", e);
     }
