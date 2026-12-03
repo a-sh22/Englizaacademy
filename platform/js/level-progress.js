@@ -161,6 +161,20 @@ onAuthStateChanged(auth, async (user) => {
             if (bar) bar.style.width = Math.round(n / list.length * 100) + "%";
             if (label) label.textContent = n;
         });
+        // مستوى قبل المستوى الحالي وما فتح الطالب دروسه = تجاوزه باختبار تحديد المستوى
+        const ORDER = ["beginner", "pre", "intermediate"];
+        const RANK = { beginner: 0, preIntermediate: 1, intermediate: 2, upper: 3, advanced: 3 };
+        const curRank = RANK[data.currentLevel] ?? 0;
+        ORDER.forEach((key, i) => {
+            if (i >= curRank) return;
+            const list = LEVELS[key];
+            if (list.some((p) => opened.has(p))) return;
+            const card = document.getElementById(IDS[key]);
+            if (!card) return;
+            const badge = card.querySelector(".completed-badge");
+            if (badge) badge.textContent = "تجاوزته";
+            card.querySelectorAll(".mini5, .meta5").forEach((el) => { el.style.display = "none"; });
+        });
         const pct = all ? Math.round(done / all * 100) : 0;
         const ring = document.getElementById("allRing");
         const pctEl = document.getElementById("allPct");
