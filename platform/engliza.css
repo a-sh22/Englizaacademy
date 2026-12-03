@@ -366,14 +366,41 @@ button.card { text-align: start; width: 100%; }
 .progress-fill { background: var(--amber) !important; }
 .next-btn, .nav-btn.primary, .primary { background: var(--violet) !important; color: #fff !important; border: none !important; box-shadow: none !important; }
 
-/* ---------- Reading practice heroes ---------- */
-.hero { background: none !important; box-shadow: none !important; border: none !important; padding-inline: 0 !important; color: var(--ink) !important; text-align: right !important; }
-.hero::before, .hero::after { display: none !important; }
-.hero h1, .hero h2 { color: var(--ink) !important; }
-.hero h1 span, .hero h1 strong { color: var(--violet) !important; }
-.hero p, .hero .hero-description { color: var(--muted) !important; }
+/* ---------- Navy page head ("alive" identity) ---------- */
+:root { --e-navy: #171A3A; --e-navy-2: #262A52; --e-navy-3: #2C2F5C; --e-on-navy: #FFFFFF; --e-on-navy-muted: #B9BCD9; --e-gold: #E9B949; --e-gold-text: #F6D98A; --e-gold-soft: #FDF3DC; }
+.page-head, .hero {
+  background: var(--e-navy) !important; color: var(--e-on-navy) !important; border: none !important; box-shadow: none !important;
+  border-radius: 24px !important; padding: 18px !important; margin: 0 0 16px !important; text-align: right !important;
+  display: block; position: relative; overflow: hidden;
+}
+.page-head::before, .page-head::after, .hero::before, .hero::after { display: none !important; }
+.page-head .top-bar, .hero .top-bar { margin-bottom: 16px; }
+.page-head .back-btn { background: var(--e-navy-2); border: none; color: #fff; }
+.page-head .back-btn:hover { background: var(--e-navy-3); }
+.page-head .crumb, .page-head .academy-label { color: var(--e-gold-text); }
+.page-head .chip, .hero .chip { background: var(--e-gold); color: var(--e-navy); }
+.page-head .title, .page-head h1, .hero h1, .hero h2, .hero .hero-title { color: #fff !important; margin-bottom: 6px; }
+.page-head .title span, .hero h1 span, .hero h1 strong { color: var(--e-gold-text) !important; }
+.page-head .subtitle, .page-head p, .hero p, .hero .hero-description { color: var(--e-on-navy-muted) !important; margin-bottom: 0; }
+.page-head .subtitle b, .page-head p b { color: #fff !important; }
 .hero img { display: none !important; }
-.hero-label, .hero-badge, .hero-pill { background: var(--violet-soft) !important; color: var(--violet-dark) !important; border: none !important; }
+.hero-label, .hero-badge, .hero-pill, .hero-brand { background: none !important; color: var(--e-gold-text) !important; border: none !important; }
+.head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.head-owl { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; background: var(--e-navy-2); border: 2px solid var(--e-gold); }
+.page-head .progress { background: var(--e-navy-3); margin-top: 14px; }
+.head-progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--e-on-navy-muted); margin-top: 14px; }
+.head-progress-label b { color: var(--e-gold-text); }
+.page-head + .video-box, .page-head + .video-part { margin-top: 0; }
+.section-label { color: var(--violet); }
+.question-number { background: var(--e-navy) !important; color: var(--e-gold-text) !important; }
+
+/* ---------- Levels & skills hubs ---------- */
+.hero-button { background: var(--e-navy-2) !important; color: #fff !important; border: none !important; box-shadow: none !important; }
+.skill-button { background: var(--violet) !important; color: #fff !important; border: none !important; box-shadow: none !important; }
+.level, .skill-card, .level-card { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
+.level-card.selected { border-color: var(--violet) !important; }
+.level::before, .level::after, .skill-card::before, .skill-card::after { display: none !important; }
+
 
 /* ---------- Unit page ---------- */
 .lesson-list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
@@ -385,9 +412,36 @@ button.card { text-align: start; width: 100%; }
 .lesson-en { font-size: 15px; font-weight: 600; unicode-bidi: plaintext; text-align: right; }
 .lesson-ar { font-size: 12px; color: var(--muted); }
 
-/* ---------- Levels & skills hubs ---------- */
-.hero-button { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
-.skill-button { background: var(--violet) !important; color: #fff !important; border: none !important; box-shadow: none !important; }
-.level, .skill-card, .level-card { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
-.level-card.selected { border-color: var(--violet) !important; }
-.level::before, .level::after, .skill-card::before, .skill-card::after { display: none !important; }
+/* ---------- Unit progress states ---------- */
+.lesson-row.is-done .lesson-idx { background: var(--e-gold-soft, #FDF3DC); color: #B07D10; font-size: 0; }
+.lesson-row.is-done .lesson-idx::after { content: "✓"; font-size: 15px; font-weight: 700; }
+.lesson-row.is-current { background: #FBFAFF; box-shadow: inset 0 0 0 2px var(--violet); }
+.lesson-row.is-current .lesson-idx { background: var(--violet); color: #fff; font-size: 13px; }
+.lesson-row.is-current .lesson-idx::after { content: none; }
+.lesson-row.is-current .lesson-ar::before { content: "آخر درس فتحته · "; color: var(--violet); font-weight: 600; }
+
+/* ---------- Home tiles ---------- */
+.card-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.tone-violet { background: #EEEAFD; color: #5B45D6; }
+.tone-gold { background: #FDF3DC; color: #B07D10; }
+.tone-green { background: #E4F3EA; color: #1E7A46; }
+.tone-rose { background: #FCEBEA; color: #B3403A; }
+.tone-blue { background: #E6EEFB; color: #2F5BB7; }
+.tone-ink { background: #ECEBF3; color: #171A3A; }
+.home-head { display: flex; flex-direction: column; gap: 16px; }
+.home-head .status-bar { margin: 0; }
+.home-head .status-item { background: var(--e-navy-2); border: none; color: var(--e-gold-text); }
+.home-head .brand-mark { background: var(--e-gold); color: var(--e-navy); }
+.home-head .greeting { margin: 0; }
+.home-head .greeting img { width: 72px; height: 72px; border: 2px solid var(--e-gold); background: var(--e-navy-2); }
+.home-head .greeting small { color: var(--e-on-navy-muted); }
+.home-head .greeting h1 { color: #fff; }
+.home-head .continue-card { background: #fff; color: var(--ink); margin: 0; }
+.home-head .continue-card small { color: #8A6510; background: var(--e-gold-soft); padding: 3px 10px; border-radius: 99px; align-self: flex-start; font-weight: 600; }
+.home-head .continue-card h2 { color: var(--ink); }
+.home-head .continue-card .crumb { color: var(--muted); }
+.home-head .continue-card .progress { background: var(--line-soft); }
+
+/* ---------- Coming-soon units ---------- */
+.unit.is-soon { opacity: .75; }
+.unit.is-soon .start-btn { cursor: default; color: var(--muted); background: var(--paper); border-style: dashed; }
