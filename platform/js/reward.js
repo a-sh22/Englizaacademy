@@ -331,6 +331,8 @@ export function createRewardUI(){
 
     #rewardTitle{
 
+        direction:ltr;
+
         font-size:34px;
 
         margin-bottom:18px;
@@ -485,7 +487,7 @@ export function createRewardUI(){
 
             <div id="rewardTitle">
 
-                🎉 أحسنت!
+                🎉 ${enPraise()}
 
             </div>
 
@@ -1799,8 +1801,7 @@ export async function finishLesson(
         // أو لم يتمكن النظام من إعطائها
         // ==================================================
 
-        window.location.href =
-            nextPage;
+        showDonePopup(nextPage);
 
 
     }
@@ -1818,8 +1819,7 @@ export async function finishLesson(
         // لا نخلي الصفحة معلقة
         // ==================================================
 
-        window.location.href =
-            nextPage;
+        showDonePopup(nextPage);
 
     }
 
@@ -1899,8 +1899,7 @@ export async function finishReview(
         }
 
 
-        window.location.href =
-            nextPage;
+        showDonePopup(nextPage);
 
 
     }
@@ -1913,8 +1912,7 @@ export async function finishReview(
         );
 
 
-        window.location.href =
-            nextPage;
+        showDonePopup(nextPage);
 
     }
 
@@ -1932,3 +1930,42 @@ window.finishLesson =
 
 window.finishReview =
     finishReview;
+
+// ==========================================================
+// نافذة الإنهاء (حتى لو أخذ الطالب المكافأة من قبل)
+// لا ينتقل الطالب إلا بعد ما يضغط "متابعة"
+// ==========================================================
+
+const EN_PRAISE = ["Good Job!", "Excellent!", "Well done!", "Great work!", "Awesome!", "Amazing!", "Fantastic!", "Nice work!"];
+function enPraise(){ return EN_PRAISE[Math.floor(Math.random() * EN_PRAISE.length)]; }
+
+export function showDonePopup(nextPage, message){
+
+    createRewardUI();
+
+    const overlay = document.getElementById("rewardOverlay");
+    const title = document.getElementById("rewardTitle");
+    const plus = document.getElementById("rewardCoins");
+    const balance = document.getElementById("rewardBalance");
+    const text = document.getElementById("rewardText");
+    const btn = document.getElementById("rewardBtn");
+
+    if(!overlay || !btn){
+        window.location.href = nextPage;
+        return;
+    }
+
+    if(title) title.textContent = "🎉 " + enPraise();
+    if(plus) plus.textContent = "✓";
+    if(balance && balance.parentElement) balance.parentElement.style.display = "none";
+    if(text) text.innerHTML = message || "أنهيت هذا الدرس بنجاح ✨<br>مكافأتك محسوبة لك من قبل.";
+
+    overlay.style.display = "flex";
+    btn.disabled = false;
+
+    btn.onclick = function(){
+        overlay.style.display = "none";
+        window.location.href = nextPage;
+    };
+
+}
