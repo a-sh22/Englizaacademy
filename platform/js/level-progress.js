@@ -137,11 +137,53 @@ const LEVELS = {
   "Present-Perfect-Continuous2.html",
   "present-perfect-continuous-practice.html",
   "with.html"
+ ],
+ "upper": [
+  "b2-past-perfect.html",
+  "b2-past-perfect-continuous.html",
+  "b2-u1-practice.html",
+  "b2-used-to.html",
+  "b2-phrasal-verbs-1.html",
+  "b2-future-continuous-perfect.html",
+  "b2-u2-practice-future.html",
+  "b2-passive-1.html",
+  "b2-passive-2.html",
+  "b2-u2-practice-passive.html",
+  "b2-collocations.html",
+  "b2-reported-speech-1.html",
+  "b2-reported-speech-2.html",
+  "b2-u3-practice-reported.html",
+  "b2-third-conditional.html",
+  "b2-wish-if-only.html",
+  "b2-u3-practice-conditionals.html",
+  "b2-past-deduction.html",
+  "b2-linking-words.html",
+  "b2-work-study-vocabulary.html",
+  "b2-phrasal-verbs-2.html",
+  "b2-formal-email.html"
+ ],
+ "advanced": [
+  "c1-cleft-sentences.html",
+  "c1-inversion.html",
+  "c1-u1-practice.html",
+  "c1-idioms-1.html",
+  "c1-reporting-passive.html",
+  "c1-have-something-done.html",
+  "c1-u2-practice.html",
+  "c1-formal-informal.html",
+  "c1-should-have-needn-t-have.html",
+  "c1-participle-clauses.html",
+  "c1-u3-practice.html",
+  "c1-idioms-2.html",
+  "c1-hedging.html",
+  "c1-discourse-markers.html",
+  "c1-opinion-essay.html",
+  "c1-discussion.html"
  ]
 };
-const IDS = { beginner: "beginnerLevel", pre: "preLevel", intermediate: "intermediateLevel" };
+const IDS = { beginner: "beginnerLevel", pre: "preLevel", intermediate: "intermediateLevel", upper: "upperLevel", advanced: "advancedLevel" };
 
-const NAMES = { beginner: "Beginner", preIntermediate: "Pre-Intermediate", intermediate: "Intermediate", upper: "Advanced", advanced: "Advanced" };
+const NAMES = { beginner: "Beginner", preIntermediate: "Pre-Intermediate", intermediate: "Intermediate", upper: "Upper-Intermediate", advanced: "Advanced" };
 
 onAuthStateChanged(auth, async (user) => {
     if (!user) return;
@@ -162,8 +204,8 @@ onAuthStateChanged(auth, async (user) => {
             if (label) label.textContent = n;
         });
         // مستوى قبل المستوى الحالي وما فتح الطالب دروسه = تجاوزه باختبار تحديد المستوى
-        const ORDER = ["beginner", "pre", "intermediate"];
-        const RANK = { beginner: 0, preIntermediate: 1, intermediate: 2, upper: 3, advanced: 3 };
+        const ORDER = ["beginner", "pre", "intermediate", "upper", "advanced"];
+        const RANK = { beginner: 0, preIntermediate: 1, intermediate: 2, upper: 3, advanced: 4 };
         const curRank = RANK[data.currentLevel] ?? 0;
         ORDER.forEach((key, i) => {
             if (i >= curRank) return;
