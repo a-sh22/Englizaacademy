@@ -440,6 +440,7 @@
 body{background:#F7F5F0 !important;color:#16172B}
 </style>
 <link href="engliza.css?v=6" rel="stylesheet"/>
+<style>.row5.lv-4{--lv:#D2456E;--lv-soft:#FBE7EE;--lv-dark:#8E2547}.row5.lv-5{--lv:#D99A1E;--lv-soft:#FDF3DC;--lv-dark:#8A6510}</style>
 </head>
 <body class="v5" data-resume-meta="" data-resume-title="ENGLISH LEVELS">
 <main class="container">
@@ -480,17 +481,10 @@ body{background:#F7F5F0 !important;color:#16172B}
         </p></span><span class="st5"><svg aria-hidden="true" viewbox="0 0 24 24"><polyline points="5 12 10 17 19 7"></polyline></svg></span><span class="cont5">كمّل</span><button class="lvbtn" id="intermediateBtn" type="button">
           ابدأ التعلم
         </button></article>
+<!-- UPPER-INTERMEDIATE -->
+<article class="level row5 lvrow lv-4" id="upperLevel"><span class="tile5 num">4</span><span class="txt5"><span class="current-badge pill5 pill-cur" id="upperBadge" style="display:none">مستواك الحالي</span><span class="completed-badge pill5 pill-done" id="upperCompleted" style="display:none"> مكتمل</span><span class="en5">Upper-Intermediate</span><h2 class="ar5">المستوى فوق المتوسط</h2><span class="mini5"><i></i></span><span class="meta5"><span class="en lv-done">0</span> من <span class="en">22</span> درس</span><p class="lv-desc" hidden="">عبّر عن نفسك بدقة أكبر، وافهم الأخبار والنقاشات والكتابة الرسمية.</p></span><span class="st5"><svg aria-hidden="true" viewbox="0 0 24 24"><polyline points="5 12 10 17 19 7"></polyline></svg></span><span class="cont5">كمّل</span><button class="lvbtn" id="upperBtn" type="button">ابدأ التعلم</button></article>
 <!-- ADVANCED -->
-<article class="level row5 lvrow lv-4" id="advancedLevel"><span class="tile5 num">4</span><span class="txt5"><span class="current-badge pill5 pill-cur" id="advancedBadge" style="display:none">
-          مستواك الحالي
-        </span><span class="completed-badge pill5 pill-done" id="advancedCompleted" style="display:none"> مكتمل
-        </span><span class="en5">Advanced</span><h2 class="ar5">المستوى المتقدم</h2><span class="meta5">قريبًا</span><p class="lv-desc" hidden="">
-          المرحلة الأخيرة في رحلتك التعليمية،
-          لتعزيز إتقانك للغة الإنجليزية واستخدامها
-          بثقة في المواقف المتنوعة.
-        </p></span><span class="st5"><svg aria-hidden="true" viewbox="0 0 24 24"><polyline points="5 12 10 17 19 7"></polyline></svg></span><span class="cont5">كمّل</span><button class="lvbtn" id="advancedBtn" type="button">
-          ابدأ التعلم
-        </button></article>
+<article class="level row5 lvrow lv-5" id="advancedLevel"><span class="tile5 num">5</span><span class="txt5"><span class="current-badge pill5 pill-cur" id="advancedBadge" style="display:none">مستواك الحالي</span><span class="completed-badge pill5 pill-done" id="advancedCompleted" style="display:none"> مكتمل</span><span class="en5">Advanced</span><h2 class="ar5">المستوى المتقدم</h2><span class="mini5"><i></i></span><span class="meta5"><span class="en lv-done">0</span> من <span class="en">16</span> درس</span><p class="lv-desc" hidden="">المرحلة الأخيرة: تكلّم واكتب وناقش بأسلوب المتحدث المتقدم.</p></span><span class="st5"><svg aria-hidden="true" viewbox="0 0 24 24"><polyline points="5 12 10 17 19 7"></polyline></svg></span><span class="cont5">كمّل</span><button class="lvbtn" id="advancedBtn" type="button">ابدأ التعلم</button></article>
 </section>
 <!-- ACHIEVEMENT NOTE -->
 <details class="how5" style="margin-top:16px"><summary>رحلة الإنجاز<span>عرض</span></summary><ul><li>كلما أنهيت مستوى، يُفتح المستوى التالي تلقائيًا،
@@ -499,328 +493,47 @@ body{background:#F7F5F0 !important;color:#16172B}
 </main>
 <!-- FIREBASE -->
 <script type="module">
-    import {
-      initializeApp
-    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
-
-    import {
-      getAuth,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
-
-    import {
-      getFirestore,
-      doc,
-      getDoc
-    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
-
-
-    /* FIREBASE CONFIG */
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyD-t1qrChOYuMIGO8O3JFVgRZolstvZUrk",
-      authDomain: "engliza-academy.firebaseapp.com",
-      projectId: "engliza-academy",
-      storageBucket: "engliza-academy.firebasestorage.app",
-      messagingSenderId: "389916153039",
-      appId: "1:389916153039:web:95b8a3056b1718cfd353ba",
-      measurementId: "G-7S608ZTN0W"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-
-    /* LEVEL ELEMENTS */
-
-    const beginnerLevel =
-      document.getElementById("beginnerLevel");
-
-    const preLevel =
-      document.getElementById("preLevel");
-
-    const intermediateLevel =
-      document.getElementById("intermediateLevel");
-
-    const advancedLevel =
-      document.getElementById("advancedLevel");
-
-
-    /* LEVEL BUTTONS */
-
-    const beginnerBtn =
-      document.getElementById("beginnerBtn");
-
-    const preBtn =
-      document.getElementById("preBtn");
-
-    const intermediateBtn =
-      document.getElementById("intermediateBtn");
-
-    const advancedBtn =
-      document.getElementById("advancedBtn");
-
-
-    /* CURRENT LEVEL BADGES */
-
-    const beginnerBadge =
-      document.getElementById("beginnerBadge");
-
-    const preBadge =
-      document.getElementById("preBadge");
-
-    const intermediateBadge =
-      document.getElementById("intermediateBadge");
-
-    const advancedBadge =
-      document.getElementById("advancedBadge");
-
-
-    /* COMPLETED BADGES */
-
-    const beginnerCompleted =
-      document.getElementById("beginnerCompleted");
-
-    const preCompleted =
-      document.getElementById("preCompleted");
-
-    const intermediateCompleted =
-      document.getElementById("intermediateCompleted");
-
-    const advancedCompleted =
-      document.getElementById("advancedCompleted");
-
-
-    /* LEVEL FUNCTIONS */
-
-    function resetLevel(level) {
-      level.classList.remove("current", "completed", "locked");
-    }
-
-    function unlockLevel(level, button) {
-      level.classList.remove("locked");
-      button.disabled = false;
-      button.textContent = "ابدأ التعلم";
-    }
-
-    function makeCurrent(level, badge) {
-      level.classList.add("current");
-      badge.style.display = "inline-block";
-    }
-
-    function makeCompleted(level, badge) {
-      level.classList.add("completed");
-      badge.style.display = "inline-block";
-    }
-
-
-    /* LOAD LEVELS */
-
-    async function loadLevels(user) {
-      const snapshot = await getDoc(
-        doc(db, "users", user.uid)
-      );
-
-      if (!snapshot.exists()) {
-        alert("تعذر العثور على بيانات المستخدم.");
-        return;
-      }
-
-      const data = snapshot.data();
-      const currentLevel = data.currentLevel;
-
-      if (data.placementTestCompleted === false) {
-        window.location.href = "welcome.html";
-        return;
-      }
-
-      /* RESET LEVEL CARDS */
-
-      [
-        beginnerLevel,
-        preLevel,
-        intermediateLevel,
-        advancedLevel
-      ].forEach(resetLevel);
-
-
-      /* HIDE ALL BADGES */
-
-      [
-        beginnerBadge,
-        preBadge,
-        intermediateBadge,
-        advancedBadge,
-        beginnerCompleted,
-        preCompleted,
-        intermediateCompleted,
-        advancedCompleted
-      ].forEach(badge => {
-        badge.style.display = "none";
-      });
-
-
-      /* RESET BUTTONS */
-
-      [
-        beginnerBtn,
-        preBtn,
-        intermediateBtn,
-        advancedBtn
-      ].forEach(button => {
-        button.disabled = false;
-        button.textContent = "ابدأ التعلم";
-      });
-
-
-      /* CURRENT LEVEL */
-
-      switch (currentLevel) {
-
-        case "beginner":
-
-          unlockLevel(beginnerLevel, beginnerBtn);
-
-          makeCurrent(
-            beginnerLevel,
-            beginnerBadge
-          );
-
-          break;
-
-
-        case "preIntermediate":
-
-          unlockLevel(beginnerLevel, beginnerBtn);
-          unlockLevel(preLevel, preBtn);
-
-          makeCompleted(
-            beginnerLevel,
-            beginnerCompleted
-          );
-
-          makeCurrent(
-            preLevel,
-            preBadge
-          );
-
-          break;
-
-
-        case "intermediate":
-
-          unlockLevel(beginnerLevel, beginnerBtn);
-          unlockLevel(preLevel, preBtn);
-          unlockLevel(intermediateLevel, intermediateBtn);
-
-          makeCompleted(
-            beginnerLevel,
-            beginnerCompleted
-          );
-
-          makeCompleted(
-            preLevel,
-            preCompleted
-          );
-
-          makeCurrent(
-            intermediateLevel,
-            intermediateBadge
-          );
-
-          break;
-
-
-        /*
-          دعم الطلاب الذين كانت بياناتهم تشير إلى
-          مستوى فوق المتوسط قبل حذف بطاقته من الواجهة.
-          ينتقلون إلى المتقدم دون فقدان تقدمهم.
-        */
-
-        case "upper":
-        case "advanced":
-
-          unlockLevel(beginnerLevel, beginnerBtn);
-          unlockLevel(preLevel, preBtn);
-          unlockLevel(intermediateLevel, intermediateBtn);
-          unlockLevel(advancedLevel, advancedBtn);
-
-          makeCompleted(
-            beginnerLevel,
-            beginnerCompleted
-          );
-
-          makeCompleted(
-            preLevel,
-            preCompleted
-          );
-
-          makeCompleted(
-            intermediateLevel,
-            intermediateCompleted
-          );
-
-          makeCurrent(
-            advancedLevel,
-            advancedBadge
-          );
-
-          break;
-
-
-        default:
-
-          unlockLevel(beginnerLevel, beginnerBtn);
-
-          makeCurrent(
-            beginnerLevel,
-            beginnerBadge
-          );
-
-      }
-    }
-
-
-    /* AUTHENTICATION */
-
-    onAuthStateChanged(auth, async user => {
-
-      if (!user) {
-        window.location.href = "login.html";
-        return;
-      }
-
-      try {
-        await loadLevels(user);
-      } catch (error) {
-        console.error(error);
-        alert("حدث خطأ أثناء تحميل المستويات.");
-      }
-
+import { auth, db } from "./js/firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+const ROWS = [
+  { id: "beginner", page: "beginner.html" },
+  { id: "pre", page: "pre-intermediate.html" },
+  { id: "intermediate", page: "intermediate.html" },
+  { id: "upper", page: "upper-intermediate.html" },
+  { id: "advanced", page: "advanced.html" }
+];
+const RANK = { beginner: 0, preIntermediate: 1, intermediate: 2, upper: 3, advanced: 4 };
+
+ROWS.forEach(r => {
+  const btn = document.getElementById(r.id + "Btn");
+  if (btn) btn.addEventListener("click", () => { window.location.href = r.page; });
+});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = "login.html"; return; }
+  try {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (!snap.exists()) return;
+    const data = snap.data();
+    if (data.placementTestCompleted !== true && !data.currentLevel) { window.location.href = "welcome.html"; return; }
+    const cur = RANK[data.currentLevel] ?? 0;
+    ROWS.forEach((r, i) => {
+      const card = document.getElementById(r.id + "Level");
+      const badge = document.getElementById(r.id + "Badge");
+      const done = document.getElementById(r.id + "Completed");
+      if (!card) return;
+      card.classList.remove("current", "completed", "locked");
+      if (badge) badge.style.display = "none";
+      if (done) done.style.display = "none";
+      if (i < cur) { card.classList.add("completed"); if (done) done.style.display = "inline-block"; }
+      else if (i === cur) { card.classList.add("current"); if (badge) badge.style.display = "inline-block"; }
     });
-
-
-    /* LEVEL NAVIGATION */
-
-    beginnerBtn.addEventListener("click", () => {
-      window.location.href = "beginner.html";
-    });
-
-    preBtn.addEventListener("click", () => {
-      window.location.href = "pre-intermediate.html";
-    });
-
-    intermediateBtn.addEventListener("click", () => {
-      window.location.href = "intermediate.html";
-    });
-
-    advancedBtn.addEventListener("click", () => {
-      window.location.href = "advanced.html";
-    });
-
-  </script>
+  } catch (e) { console.error(e); }
+});
+</script>
 <script src="js/resume.js" type="module"></script>
-<script src="js/level-progress.js?v=6" type="module"></script>
+<script src="js/level-progress.js?v=7" type="module"></script>
 </body>
 </html>

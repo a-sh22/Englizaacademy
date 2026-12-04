@@ -1,0 +1,1058 @@
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Discussion &amp; Debate | Practice | Engliza Academy</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Nunito:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --primary:#6655d9;
+  --primary-dark:#5141bd;
+  --secondary:#8d7cf1;
+  --blue:#5489e8;
+  --light:#f5f4ff;
+  --text:#292746;
+  --muted:#77758f;
+  --border:#e9e6fa;
+  --white:#ffffff;
+  --green:#20a879;
+  --shadow:0 8px 28px rgba(80,65,160,.09);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:linear-gradient(180deg,#f7f6ff 0%,#f9fbff 50%,#f5f7ff 100%);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  line-height:1.8;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.page {
+  width:min(100% - 30px,1050px);
+  margin:auto;
+  padding:20px 0 65px;
+}
+
+.back-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 18px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--primary);
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:800;
+  margin-bottom:20px;
+  box-shadow:0 3px 12px rgba(70,60,150,.05);
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  border-radius:27px;
+  padding:34px 28px;
+  background:linear-gradient(125deg,#5141bd,#7969e9 58%,#7196ed);
+  color:white;
+  box-shadow:0 15px 35px rgba(85,68,190,.22);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.hero::before,
+.hero::after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+
+.hero::before {
+  width:230px;
+  height:230px;
+  top:-120px;
+  right:35%;
+}
+
+.hero::after {
+  width:180px;
+  height:180px;
+  bottom:-110px;
+  left:-40px;
+}
+
+.hero-content {
+  position:relative;
+  z-index:1;
+}
+
+.hero h1 {
+  font-family:'Nunito','Cairo',sans-serif;
+  font-size:clamp(27px,5vw,43px);
+  line-height:1.2;
+  margin:0 0 12px;
+  font-weight:900;
+  direction:ltr;
+  text-align:right;
+}
+
+.hero p {
+  margin:0;
+  color:#eeecff;
+  font-size:15px;
+  font-weight:600;
+}
+
+.hero-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+
+.hero-tag {
+  background:rgba(255,255,255,.17);
+  border:1px solid rgba(255,255,255,.2);
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.hero img {
+  width:115px;
+  height:115px;
+  object-fit:contain;
+  position:relative;
+  z-index:1;
+}
+
+.instruction {
+  margin:24px 0 30px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:17px 20px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  box-shadow:var(--shadow);
+}
+
+.instruction img {
+  width:65px;
+  height:65px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+
+.instruction strong {
+  color:var(--primary);
+  display:block;
+  margin-bottom:3px;
+}
+
+.instruction p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.section-heading {
+  margin:35px 0 18px;
+}
+
+.section-heading h2 {
+  font-size:23px;
+  color:var(--primary-dark);
+  margin:0;
+  font-weight:900;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin:3px 0 0;
+}
+
+.reading-card {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:23px;
+  padding:23px;
+  margin-bottom:23px;
+  box-shadow:var(--shadow);
+}
+
+.reading-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:17px;
+}
+
+.reading-number {
+  color:#9285e8;
+  font-weight:900;
+  font-size:12px;
+}
+
+.reading-title {
+  direction:ltr;
+  text-align:left;
+  font-family:'Nunito','Cairo',sans-serif;
+  font-weight:900;
+  font-size:23px;
+  color:#39335e;
+  line-height:1.35;
+  margin:4px 0 8px;
+}
+
+.level {
+  background:#eeeaff;
+  color:var(--primary);
+  font-size:11px;
+  padding:5px 11px;
+  border-radius:20px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.audio-box {
+  background:linear-gradient(110deg,#f2f0ff,#f1f6ff);
+  padding:14px;
+  border-radius:16px;
+  margin:17px 0;
+}
+
+.audio-label {
+  font-size:12px;
+  font-weight:800;
+  color:var(--primary-dark);
+  margin-bottom:7px;
+}
+
+audio {
+  width:100%;
+  height:40px;
+}
+
+.reading-text {
+  direction:ltr;
+  text-align:left;
+  background:#fcfbff;
+  border:1px solid #eeebfa;
+  padding:21px;
+  border-radius:17px;
+  font-family:'Nunito',sans-serif;
+  font-size:16px;
+  line-height:2;
+  color:#38364e;
+  white-space:normal;
+}
+
+.reading-text p {
+  margin:0 0 15px;
+}
+
+.reading-text p:last-child {
+  margin-bottom:0;
+}
+
+.reading-text strong {
+  color:#6655d9;
+  font-weight:900;
+}
+
+.vocab-toggle {
+  display:block;
+  width:100%;
+  margin-top:17px;
+  padding:12px 16px;
+  border:0;
+  border-radius:13px;
+  background:linear-gradient(110deg,#6655d9,#8271e9);
+  color:#fff;
+  font-size:14px;
+  font-weight:900;
+  transition:.2s;
+}
+
+.vocab-toggle:hover {
+  transform:translateY(-2px);
+  box-shadow:0 7px 17px rgba(100,80,210,.2);
+}
+
+.vocab-content {
+  display:none;
+  margin-top:20px;
+}
+
+.vocab-content.open {
+  display:block;
+}
+
+.vocab-intro {
+  background:#f4f2ff;
+  border-radius:13px;
+  padding:12px 15px;
+  font-size:13px;
+  color:#6557ae;
+  margin-bottom:16px;
+}
+
+.vocab-group-title {
+  color:var(--primary-dark);
+  font-size:17px;
+  font-weight:900;
+  margin:23px 0 13px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+
+.word-card {
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:17px;
+  padding:16px;
+  margin-bottom:13px;
+  box-shadow:0 4px 13px rgba(70,60,140,.04);
+}
+
+.word-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  direction:ltr;
+  text-align:left;
+  flex-wrap:wrap;
+}
+
+.word-title {
+  font-family:'Nunito',sans-serif;
+  color:#5141bd;
+  font-size:20px;
+  font-weight:900;
+}
+
+.word-type {
+  display:inline-block;
+  background:#f0edff;
+  color:#7869cf;
+  font-size:11px;
+  padding:3px 9px;
+  border-radius:20px;
+  margin-left:7px;
+  font-weight:800;
+}
+
+.speak-btn {
+  border:0;
+  background:#edf6ff;
+  color:#3976ca;
+  border-radius:10px;
+  min-width:39px;
+  height:37px;
+  font-size:17px;
+  font-weight:800;
+}
+
+.speak-btn:hover {
+  background:#dcecff;
+}
+
+.word-meaning {
+  color:#35334e;
+  font-weight:800;
+  margin:10px 0 5px;
+  font-size:14px;
+}
+
+.word-explanation {
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 10px;
+}
+
+.forms {
+  background:#f7f6ff;
+  border-radius:10px;
+  padding:9px 12px;
+  margin:9px 0;
+  color:#5e55a3;
+  font-size:12px;
+}
+
+.example {
+  direction:ltr;
+  text-align:left;
+  border-left:3px solid #a69aef;
+  padding:7px 10px;
+  margin-top:8px;
+  background:#faf9ff;
+  border-radius:0 9px 9px 0;
+  font-family:'Nunito',sans-serif;
+  font-size:13px;
+  color:#38364e;
+}
+
+.example .translation {
+  display:block;
+  direction:rtl;
+  text-align:right;
+  font-family:'Cairo',sans-serif;
+  color:#858199;
+  font-size:12px;
+  margin-top:3px;
+}
+
+.footer-box {
+  margin-top:35px;
+  padding:23px;
+  border-radius:20px;
+  background:linear-gradient(120deg,#5141bd,#8274e8);
+  color:#fff;
+  text-align:center;
+}
+
+.footer-box h3 {
+  margin:0 0 7px;
+  font-size:20px;
+}
+
+.footer-box p {
+  margin:0 0 17px;
+  font-size:13px;
+  color:#eeecff;
+}
+
+.next-btn {
+  display:inline-block;
+  background:#fff;
+  color:#5849c3;
+  padding:11px 25px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:900;
+}
+
+@media(max-width:650px) {
+  .page {
+    width:calc(100% - 22px);
+    padding-top:13px;
+  }
+
+  .hero {
+    padding:25px 19px;
+  }
+
+  .hero img {
+    width:78px;
+    height:78px;
+  }
+
+  .hero h1 {
+    font-size:27px;
+  }
+
+  .instruction {
+    padding:13px;
+  }
+
+  .instruction img {
+    width:50px;
+    height:50px;
+  }
+
+  .reading-card {
+    padding:16px;
+  }
+
+  .reading-title {
+    font-size:20px;
+  }
+
+  .reading-text {
+    padding:15px;
+    font-size:15px;
+  }
+
+  .word-card {
+    padding:13px;
+  }
+}
+</style>
+<link href="engliza-lesson.css?v=6" rel="stylesheet"/>
+<link href="engliza-b2c1.css?v=1" rel="stylesheet"/>
+</head>
+<body class="lvl-adv" data-resume-meta="Advanced · Unit 4" data-resume-title="Discussion &amp; Debate · Practice">
+<div class="page">
+<a class="back-btn" href="advanced-unit4.html">→ العودة إلى الوحدة</a>
+<header class="hero page-head"><span class="lvl-chip">Unit 4 · Lesson 4 of 4</span><div class="hero-content"><h1>Discussion &amp; Debate</h1><p>Listening · Discussion Language</p><div class="hero-tags"><span class="hero-tag">C1 Advanced</span><span class="hero-tag">3 Passages</span><span class="hero-tag">Vocabulary</span></div></div></header>
+<details class="tip-v3"><summary><span class="tip-v3-title">💡 قبل أن تبدأ</span><span class="tip-v3-hint">اضغط للعرض</span></summary><p>استمع للنص أولًا بدون ما تقرأ، بعدها اقرأ وانتبه للكلمات الملوّنة: هذي القاعدة اللي تعلمتها (Opinion &amp; discussion language). بعدها جاوب الأسئلة وافتح المفردات.</p></details>
+<div class="card info-card b2-note"><h2>💬 عبارات النقاش</h2><p class="ltr-line">Giving an opinion: As I see it, ... · From my point of view, ...</p><p class="ltr-line">Agreeing: I couldn't agree more. · That's a fair point.</p><p class="ltr-line">Disagreeing politely: I see what you mean, but ... · I'm not so sure about that.</p><p class="ltr-line">Balancing: On the one hand, ... On the other hand, ...</p><p class="ltr-line">Concluding: All things considered, ...</p></div>
+<div class="section-heading"><h2>Reading &amp; Listening</h2><p>3 نصوص مع صوت وأسئلة ومفردات.</p></div>
+<section class="reading-card"><div class="reading-top"><div><div class="reading-number">PASSAGE 01</div><h2 class="reading-title">Should Homework Be Banned?</h2></div><span class="level">C1</span></div><div class="audio-box"><div class="audio-label">🎧 Listen to the passage</div><audio controls="" preload="none"><source src="https://videos.englizaacademy.com/C1-pages/C1-10%20.mp3" type="audio/mpeg"/></audio></div><div class="reading-text"><p>The question of whether homework should be banned has become increasingly controversial. <mark class="gram">On the one hand</mark>, supporters of homework argue that it reinforces what students learn in class and helps them develop discipline. <mark class="gram">Furthermore</mark>, it gives parents a chance to see what their children are studying.</p><p><mark class="gram">On the other hand</mark>, critics point out that too much homework <mark class="gram">tends to cause</mark> stress and leaves little time for rest, hobbies or family life. <mark class="gram">It could be argued that</mark> young children, in particular, gain very little from long assignments. <mark class="gram">Personally, I would suggest that</mark> the answer lies somewhere in the middle. Rather than banning homework altogether, schools <mark class="gram">should perhaps focus</mark> on setting fewer, more meaningful tasks. <mark class="gram">After all</mark>, it is the quality of learning, not the quantity, that really matters.</p></div><div class="gram-legend"><mark class="gram">Opinion &amp; discussion language</mark> الكلمات الملوّنة هي القاعدة داخل النص</div>
+<div class="pq-block"><div class="pq-title">✅ Check your understanding</div>
+<div class="question-card">
+<div class="question-number">1</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What do supporters say homework helps develop?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result1')">Discipline</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result1')">Laziness</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result1')">Stress</button>
+</div>
+<p class="result-text" id="result1"></p>
+</div>
+<div class="question-card">
+<div class="question-number">2</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What do critics say about too much homework?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result2')">It causes stress.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result2')">It is too easy.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result2')">It is too short.</button>
+</div>
+<p class="result-text" id="result2"></p>
+</div>
+<div class="question-card">
+<div class="question-number">3</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What is the speaker&#x27;s view?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result3')">Ban homework completely.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result3')">Give fewer, more meaningful tasks.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result3')">Give more homework.</button>
+</div>
+<p class="result-text" id="result3"></p>
+</div>
+</div>
+<button class="vocab-toggle" onclick="toggleVocab('vocab1',this)">اضغط لعرض المفردات</button><div class="vocab-content" id="vocab1"><div class="vocab-intro">كلمات جديدة من النص. اضغط على 🔊 لسماع نطق الكلمة.</div><div class="vocab-group-title">Vocabulary | المفردات</div><div class="word-card"><div class="word-header"><span class="word-title">controversial</span><span class="word-type">Adjective | صفة</span><button class="speak-btn" onclick="speak('controversial')">🔊</button></div><div class="word-meaning">مثير للجدل</div><p class="word-explanation"></p><div class="example">It&#x27;s a controversial topic.<span class="translation">موضوع مثير للجدل.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">reinforce</span><span class="word-type">Verb | فعل</span><button class="speak-btn" onclick="speak('reinforce')">🔊</button></div><div class="word-meaning">يعزز / يقوّي</div><p class="word-explanation"></p><div class="example">Practice reinforces learning.<span class="translation">التمرين يعزز التعلم.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">critic</span><span class="word-type">Noun | اسم</span><button class="speak-btn" onclick="speak('critic')">🔊</button></div><div class="word-meaning">ناقد / معارض</div><p class="word-explanation"></p><div class="example">Critics say the plan won&#x27;t work.<span class="translation">المعارضين يقولون الخطة ما بتنجح.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">altogether</span><span class="word-type">Adverb | ظرف</span><button class="speak-btn" onclick="speak('altogether')">🔊</button></div><div class="word-meaning">تمامًا / بالكامل</div><p class="word-explanation"></p><div class="example">He stopped smoking altogether.<span class="translation">ترك التدخين تمامًا.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">meaningful</span><span class="word-type">Adjective | صفة</span><button class="speak-btn" onclick="speak('meaningful')">🔊</button></div><div class="word-meaning">له معنى / هادف</div><p class="word-explanation"></p><div class="example">I want a meaningful job.<span class="translation">أبي شغل له معنى.</span></div></div></div></section>
+<section class="reading-card"><div class="reading-top"><div><div class="reading-number">PASSAGE 02</div><h2 class="reading-title">Remote Work: Here to Stay?</h2></div><span class="level">C1</span></div><div class="audio-box"><div class="audio-label">🎧 Listen to the passage</div><audio controls="" preload="none"><source src="https://videos.englizaacademy.com/C1-pages/C1-11%20.mp3" type="audio/mpeg"/></audio></div><div class="reading-text"><p>Over the past few years, remote work has shifted from being a rare benefit to a normal part of working life. <mark class="gram">It seems that</mark> many employees have no intention of returning to the office full-time. Proponents claim that working from home improves productivity and saves hours of commuting. <mark class="gram">Nevertheless</mark>, it would be unwise to ignore the drawbacks.</p><p>Remote workers <mark class="gram">tend to feel</mark> more isolated, and it is <mark class="gram">arguably harder</mark> to build strong relationships with colleagues through a screen. <mark class="gram">Moreover</mark>, some managers remain unconvinced that people work as hard at home. <mark class="gram">In my view</mark>, the most likely outcome is a hybrid model, in which employees spend part of the week in the office and part at home. This approach <mark class="gram">would appear to offer</mark> the best of both worlds.</p></div><div class="gram-legend"><mark class="gram">Opinion &amp; discussion language</mark> الكلمات الملوّنة هي القاعدة داخل النص</div>
+<div class="pq-block"><div class="pq-title">✅ Check your understanding</div>
+<div class="question-card">
+<div class="question-number">4</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What do proponents say remote work saves?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result4')">Hours of commuting</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result4')">Electricity</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result4')">Office furniture</button>
+</div>
+<p class="result-text" id="result4"></p>
+</div>
+<div class="question-card">
+<div class="question-number">5</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What is one drawback mentioned?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result5')">Workers feel more isolated.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result5')">Workers earn less.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result5')">Workers sleep more.</button>
+</div>
+<p class="result-text" id="result5"></p>
+</div>
+<div class="question-card">
+<div class="question-number">6</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What does the speaker think is the most likely outcome?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result6')">Everyone returns to the office.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result6')">A hybrid model</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result6')">Only remote work</button>
+</div>
+<p class="result-text" id="result6"></p>
+</div>
+</div>
+<button class="vocab-toggle" onclick="toggleVocab('vocab2',this)">اضغط لعرض المفردات</button><div class="vocab-content" id="vocab2"><div class="vocab-intro">كلمات جديدة من النص. اضغط على 🔊 لسماع نطق الكلمة.</div><div class="vocab-group-title">Vocabulary | المفردات</div><div class="word-card"><div class="word-header"><span class="word-title">shift</span><span class="word-type">Verb | فعل</span><button class="speak-btn" onclick="speak('shift')">🔊</button></div><div class="word-meaning">يتحول / يتغير</div><p class="word-explanation"></p><div class="example">Public opinion has shifted.<span class="translation">الرأي العام تغير.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">proponent</span><span class="word-type">Noun | اسم</span><button class="speak-btn" onclick="speak('proponent')">🔊</button></div><div class="word-meaning">مؤيد</div><p class="word-explanation">عكسها opponent.</p><div class="example">Proponents of the plan are optimistic.<span class="translation">مؤيدين الخطة متفائلين.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">commute</span><span class="word-type">Verb / Noun</span><button class="speak-btn" onclick="speak('commute')">🔊</button></div><div class="word-meaning">التنقل اليومي للعمل</div><p class="word-explanation"></p><div class="example">My commute takes an hour.<span class="translation">مشواري للشغل ياخذ ساعة.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">drawback</span><span class="word-type">Noun | اسم</span><button class="speak-btn" onclick="speak('drawback')">🔊</button></div><div class="word-meaning">عيب / سلبية</div><p class="word-explanation"></p><div class="example">The only drawback is the price.<span class="translation">العيب الوحيد السعر.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">isolated</span><span class="word-type">Adjective | صفة</span><button class="speak-btn" onclick="speak('isolated')">🔊</button></div><div class="word-meaning">معزول / وحيد</div><p class="word-explanation"></p><div class="example">She felt isolated in the new city.<span class="translation">حست بالعزلة في المدينة الجديدة.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">hybrid</span><span class="word-type">Adjective | صفة</span><button class="speak-btn" onclick="speak('hybrid')">🔊</button></div><div class="word-meaning">هجين / يجمع بين نظامين</div><p class="word-explanation"></p><div class="example">We have a hybrid working model.<span class="translation">عندنا نظام عمل هجين.</span></div></div></div></section>
+<section class="reading-card"><div class="reading-top"><div><div class="reading-number">PASSAGE 03</div><h2 class="reading-title">Social Media and Young People</h2></div><span class="level">C1</span></div><div class="audio-box"><div class="audio-label">🎧 Listen to the passage</div><audio controls="" preload="none"><source src="https://videos.englizaacademy.com/C1-pages/C1-12.mp3" type="audio/mpeg"/></audio></div><div class="reading-text"><p>Few topics generate as much debate as the impact of social media on young people. <mark class="gram">There is little doubt</mark> that platforms such as Instagram and TikTok allow teenagers to connect, express themselves and discover new interests. <mark class="gram">However</mark>, <mark class="gram">research suggests</mark> that heavy use <mark class="gram">tends to be linked</mark> to anxiety, poor sleep and low self-esteem.</p><p><mark class="gram">It is worth noting</mark>, though, that the evidence is not entirely clear, and <mark class="gram">it may be that</mark> other factors play a role. <mark class="gram">Arguably</mark>, the problem is not social media itself, but the way it is used. <mark class="gram">Consequently</mark>, many experts believe that education is more effective than restriction. <mark class="gram">In other words</mark>, rather than simply limiting screen time, we should be teaching young people how to use these platforms in a healthy and critical way.</p></div><div class="gram-legend"><mark class="gram">Opinion &amp; discussion language</mark> الكلمات الملوّنة هي القاعدة داخل النص</div>
+<div class="pq-block"><div class="pq-title">✅ Check your understanding</div>
+<div class="question-card">
+<div class="question-number">7</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What positive effect of social media is mentioned?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result7')">Teenagers can connect and express themselves.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result7')">It improves sleep.</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result7')">It increases self-esteem for everyone.</button>
+</div>
+<p class="result-text" id="result7"></p>
+</div>
+<div class="question-card">
+<div class="question-number">8</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What is heavy use linked to?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result8')">Anxiety and poor sleep</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result8')">Better grades</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result8')">More exercise</button>
+</div>
+<p class="result-text" id="result8"></p>
+</div>
+<div class="question-card">
+<div class="question-number">9</div>
+<div class="question-type">📝 اختر الإجابة الصحيحة</div>
+<p class="question-english" dir="auto">What do many experts believe is more effective?</p>
+<div class="choice-container">
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result9')">Banning social media</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,true,'result9')">Education rather than restriction</button>
+<button class="choice-btn" dir="auto" onclick="checkAnswer(this,false,'result9')">More screen time</button>
+</div>
+<p class="result-text" id="result9"></p>
+</div>
+</div>
+<button class="vocab-toggle" onclick="toggleVocab('vocab3',this)">اضغط لعرض المفردات</button><div class="vocab-content" id="vocab3"><div class="vocab-intro">كلمات جديدة من النص. اضغط على 🔊 لسماع نطق الكلمة.</div><div class="vocab-group-title">Vocabulary | المفردات</div><div class="word-card"><div class="word-header"><span class="word-title">generate</span><span class="word-type">Verb | فعل</span><button class="speak-btn" onclick="speak('generate')">🔊</button></div><div class="word-meaning">يولّد / يسبب</div><p class="word-explanation"></p><div class="example">The news generated a lot of interest.<span class="translation">الخبر ولّد اهتمام كبير.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">impact</span><span class="word-type">Noun | اسم</span><button class="speak-btn" onclick="speak('impact')">🔊</button></div><div class="word-meaning">تأثير</div><p class="word-explanation"></p><div class="example">Stress has a big impact on health.<span class="translation">الضغط له تأثير كبير على الصحة.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">self-esteem</span><span class="word-type">Noun | اسم</span><button class="speak-btn" onclick="speak('self-esteem')">🔊</button></div><div class="word-meaning">تقدير الذات / الثقة بالنفس</div><p class="word-explanation"></p><div class="example">Sport can improve self-esteem.<span class="translation">الرياضة تحسن الثقة بالنفس.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">evidence</span><span class="word-type">Noun | اسم</span><button class="speak-btn" onclick="speak('evidence')">🔊</button></div><div class="word-meaning">دليل / أدلة</div><p class="word-explanation"></p><div class="example">There is no evidence for that.<span class="translation">ما فيه دليل على هالكلام.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">restriction</span><span class="word-type">Noun | اسم</span><button class="speak-btn" onclick="speak('restriction')">🔊</button></div><div class="word-meaning">تقييد / منع</div><p class="word-explanation"></p><div class="example">There are restrictions on phone use.<span class="translation">فيه قيود على استخدام الجوال.</span></div></div><div class="word-card"><div class="word-header"><span class="word-title">critical</span><span class="word-type">Adjective | صفة</span><button class="speak-btn" onclick="speak('critical')">🔊</button></div><div class="word-meaning">ناقد (يفكر بتمعّن) / حاسم</div><p class="word-explanation">critical thinking = التفكير النقدي.</p><div class="example">Students need critical thinking skills.<span class="translation">الطلاب يحتاجون مهارات التفكير النقدي.</span></div></div></div></section>
+<div class="footer-box"><h3>Great work! 🎉</h3><p>لقد أكملت تدريبات القراءة والاستماع والمفردات. استمر في التعلّم والتدرب!</p><button class="next-btn" onclick="completeLesson()">إنهاء الدرس والانتقال للدرس التالي ←</button></div>
+</div>
+<script>
+
+
+// ==========================================================
+// تنظيف النص
+// ==========================================================
+
+function normalizeText(text){
+
+return text
+
+.toLowerCase()
+
+.trim()
+
+.replace(/’/g,"'")
+
+.replace(/[.,!?؟]/g,"")
+
+.replace(/'/g,"")
+
+.replace(/-/g," ")
+
+.replace(/\s+/g," ")
+
+.trim();
+
+}
+
+
+
+// ==========================================================
+// إظهار أمثلة المضارع التام
+// ==========================================================
+
+function togglePresentPerfectExamples(){
+
+const content =
+document.getElementById(
+"presentPerfectExamplesContent"
+);
+
+const button =
+document.getElementById(
+"examplesToggle"
+);
+
+
+if(
+content.classList.contains("show")
+){
+
+content.classList.remove("show");
+
+button.innerHTML =
+"📖 عرض الجمل";
+
+}
+
+else{
+
+content.classList.add("show");
+
+button.innerHTML =
+"🙈 إخفاء الجمل";
+
+}
+
+}
+
+
+
+// ==========================================================
+// إخفاء الأمثلة
+// ==========================================================
+
+function hidePresentPerfectExamples(){
+
+const content =
+document.getElementById(
+"presentPerfectExamplesContent"
+);
+
+const button =
+document.getElementById(
+"examplesToggle"
+);
+
+content.classList.remove("show");
+
+button.innerHTML =
+"📖 عرض الجمل";
+
+}
+
+
+
+// ==========================================================
+// الأسئلة الكتابية
+// ==========================================================
+
+function checkWriting(
+inputId,
+resultId,
+correctAnswers
+){
+
+const input =
+document.getElementById(inputId);
+
+const result =
+document.getElementById(resultId);
+
+
+const userAnswer =
+normalizeText(
+input.value
+);
+
+
+const answers =
+correctAnswers.map(function(answer){
+
+return normalizeText(answer);
+
+});
+
+
+input.classList.remove(
+"correct-input",
+"wrong-input",
+"shake"
+);
+
+
+// ==========================================================
+// إجابة صحيحة
+// ==========================================================
+
+if(
+answers.includes(userAnswer)
+){
+
+input.classList.add(
+"correct-input"
+);
+
+
+result.innerHTML =
+
+'<div class="confetti">'+
+
+'<span class="star">✨</span>'+
+
+'<span class="star">⭐</span>'+
+
+'<span class="star">🌟</span>'+
+
+'<span class="star">✨</span>'+
+
+'<span class="star">⭐</span>'+
+
+'</div>'+
+
+'✅ أحسنت! إجابتك صحيحة.';
+
+
+result.className =
+"answer-result success-text";
+
+}
+
+
+// ==========================================================
+// إجابة خاطئة
+// ==========================================================
+
+else{
+
+input.classList.add(
+"wrong-input"
+);
+
+
+void input.offsetWidth;
+
+
+input.classList.add(
+"shake"
+);
+
+
+setTimeout(function(){
+
+input.classList.remove(
+"shake"
+);
+
+},400);
+
+
+result.innerHTML =
+
+"😅❌ إجابتك غير صحيحة."+
+
+"<br><br>"+
+
+"حاول مرة أخرى، وانتبه إلى:"+
+
+"<br><br>"+
+
+"هل نستخدم <b>have</b> أم <b>has</b>؟ وهل استخدمت الفعل بالتصريف الثالث؟";
+
+
+result.className =
+"answer-result error-text";
+
+}
+
+}
+
+
+
+// ==========================================================
+// أسئلة الاختيار
+// ==========================================================
+
+function checkAnswer(
+button,
+isCorrect,
+resultId
+){
+
+const result =
+document.getElementById(
+resultId
+);
+
+
+const container =
+button.parentElement;
+
+
+const allButtons =
+container.querySelectorAll(
+".choice-btn"
+);
+
+
+// منع الضغط مرة أخرى
+
+allButtons.forEach(function(btn){
+
+btn.disabled = true;
+
+});
+
+
+// ==========================================================
+// الإجابة الصحيحة
+// ==========================================================
+
+if(isCorrect){
+
+button.classList.add(
+"correct"
+);
+
+
+button.innerHTML +=
+" ✔️";
+
+
+result.innerHTML =
+
+'<div class="confetti">'+
+
+'<span class="star">✨</span>'+
+
+'<span class="star">⭐</span>'+
+
+'<span class="star">🌟</span>'+
+
+'<span class="star">✨</span>'+
+
+'<span class="star">⭐</span>'+
+
+'</div>'+
+
+'✅ أحسنت! لقد اخترت الإجابة الصحيحة.';
+
+
+result.className =
+"result-text success-text";
+
+}
+
+
+// ==========================================================
+// الإجابة الخاطئة
+// ==========================================================
+
+else{
+
+button.classList.add(
+"wrong"
+);
+
+
+button.innerHTML +=
+" ✖️";
+
+
+void button.offsetWidth;
+
+
+button.classList.add(
+"shake"
+);
+
+
+setTimeout(function(){
+
+button.classList.remove(
+"shake"
+);
+
+},400);
+
+
+result.innerHTML =
+
+"😅❌ لقد اخترت الإجابة الخاطئة.";
+
+
+result.className =
+"result-text error-text";
+
+
+// إظهار الإجابة الصحيحة
+
+allButtons.forEach(function(btn){
+
+const onclick =
+btn.getAttribute(
+"onclick"
+);
+
+
+if(
+onclick &&
+onclick.includes("true")
+){
+
+btn.classList.add(
+"correct"
+);
+
+
+if(
+!btn.innerHTML.includes("✔️")
+){
+
+btn.innerHTML +=
+" ✔️";
+
+}
+
+}
+
+});
+
+}
+
+}
+
+</script>
+<script>
+function checkWritingX(inputId, resultId, answers, hint){
+  var input = document.getElementById(inputId);
+  var result = document.getElementById(resultId);
+  var user = normalizeText(input.value);
+  var ok = answers.map(normalizeText).indexOf(user) !== -1;
+  input.classList.remove('correct-input','wrong-input','shake');
+  if (!user){ result.innerHTML = 'اكتب إجابتك أولًا.'; result.className = 'answer-result error-text'; return; }
+  if (ok){
+    input.classList.add('correct-input');
+    result.innerHTML = '<div class="confetti"><span class="star">✨</span><span class="star">⭐</span><span class="star">🌟</span><span class="star">✨</span><span class="star">⭐</span></div>✅ أحسنت! إجابتك صحيحة.';
+    result.className = 'answer-result success-text';
+  } else {
+    input.classList.add('wrong-input'); void input.offsetWidth; input.classList.add('shake');
+    setTimeout(function(){ input.classList.remove('shake'); }, 400);
+    result.innerHTML = '😅❌ إجابتك غير صحيحة.<br><br>' + hint +
+      '<br><button type="button" class="show-ans-btn" onclick="this.nextElementSibling.hidden=false;this.remove()">اعرض الإجابة الصحيحة</button><span class="model-ans" dir="ltr" hidden>' + answers[0] + '</span>';
+    result.className = 'answer-result error-text';
+  }
+}
+</script>
+<script>
+document.querySelectorAll('[data-video-slot]').forEach(function(box){
+  var s = box.querySelector('source');
+  var src = s ? (s.getAttribute('src') || '').trim() : '';
+  if (!src) { box.classList.add('is-empty'); }
+});
+function toggleBox(id, btn, openTxt, closeTxt){
+  var c = document.getElementById(id);
+  var open = c.classList.toggle('show');
+  if (btn) btn.innerHTML = open ? closeTxt : openTxt;
+}
+</script>
+<script>
+function toggleVocab(id, button){
+  var c = document.getElementById(id); var o = c.classList.toggle('open');
+  button.textContent = o ? 'إخفاء المفردات' : 'اضغط لعرض المفردات';
+}
+function speak(word){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(word); u.lang='en-US'; u.rate=.85;
+  var v = speechSynthesis.getVoices(); var en = v.find(function(x){return x.lang==='en-US'}) || v.find(function(x){return x.lang.indexOf('en')===0});
+  if(en) u.voice = en; speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window) speechSynthesis.getVoices();
+</script>
+<script type="module">
+import { finishLesson } from "./js/reward.js";
+window.completeLesson = function(){
+  finishLesson("c1-u4-l4", "Discussion & Debate | Practice", "advanced-unit4-review.html");
+};
+</script>
+<script src="js/resume.js" type="module"></script>
+</body>
+</html>
