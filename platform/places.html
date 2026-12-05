@@ -2123,22 +2123,14 @@ async function(){
 
 try{
 
-if(
-typeof completeLesson === "function"
-){
-
-await completeLesson("places");
-
+if(typeof window.finishLesson === "function"){
+window.finishLesson("places","الأماكن","things.html");
+return;
 }
 
 }
 catch(error){
-
-console.error(
-"Lesson completion error:",
-error
-);
-
+console.error("Lesson completion error:", error);
 }
 
 window.location.href =
@@ -2150,7 +2142,9 @@ window.location.href =
 
 </script>
 <!-- نظام المكافآت -->
-<script src="../rewards.js" type="module">
+<script type="module">
+import { finishLesson } from "./js/reward.js";
+window.finishLesson = finishLesson;
 </script>
 <script src="js/resume.js" type="module"></script>
 </body>
