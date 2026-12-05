@@ -1224,14 +1224,7 @@ No, she wasn't.
 
 </p>
 <input class="writing-input" id="ps3write6" placeholder="Write your answer..." type="text"/>
-<button onclick="checkWriting(
-'ps3write6',
-'ps3result6',
-[
-'Did Ahmed watch the match? No, he didn''t.',
-'Did Ahmed watch the match? No, he didn''t'
-]
-)">
+<button onclick="checkWriting(&quot;ps3write6&quot;,&quot;ps3result6&quot;,[&quot;Did Ahmed watch the match? No, he didn&#x27;t.&quot;, &quot;Did Ahmed watch the match? No, he didn&#x27;t&quot;, &quot;Did Ahmed watch the match? No, he did not.&quot;, &quot;Did Ahmed watch the match? No, he did not&quot;, &quot;Did Ahmed watch the match No he didnt&quot;])">
 
 تحقق من الإجابة
 
@@ -1284,7 +1277,7 @@ No, she wasn't.
 أنت الآن جاهز للدرس التالي. هيا نواصل التقدم! 
 
 </p>
-<button class="next-lesson-btn" onclick="window.location.href='practice1.html'">
+<button class="next-lesson-btn" onclick="finishLesson('pre-intermediate-unit3-past-simple3','Past Simple | Part 3','practice1.html')">
 
 🚀 الانتقال إلى الدرس التالي
 
@@ -1910,6 +1903,10 @@ button
 shuffleWords("words1");
 shuffleWords("words2");
 
+</script>
+<script type="module">
+import { finishLesson } from "./js/reward.js";
+window.finishLesson = finishLesson;
 </script>
 <script src="js/resume.js" type="module"></script>
 </body>
