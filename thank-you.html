@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>شكرًا لانضمامك – أكاديمية إنجليزا</title>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '29438419162441670');
+fbq('track', 'PageView');
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B4E5N64PVS"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-B4E5N64PVS');
+</script>
+
+<!-- تسجيل الشراء (مرة وحدة فقط وبعد دفع ناجح) -->
+<script>
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  var paymentId = p.get('payment_id');
+  var status = (p.get('status') || '').toLowerCase();
+  if (!paymentId) return;
+  if (status && status !== 'succeeded') return;
+
+  var key = 'engliza_purchase_' + paymentId;
+  try { if (localStorage.getItem(key)) return; } catch (e) {}
+
+  fbq('track', 'Purchase',
+    { content_name: 'Engliza Academy – English Course', value: 123, currency: 'USD' },
+    { eventID: paymentId });
+
+  gtag('event', 'purchase', {
+    transaction_id: paymentId, value: 123, currency: 'USD',
+    items: [{ item_name: 'Engliza Academy – English Course', price: 123, quantity: 1 }]
+  });
+
+  try { localStorage.setItem(key, '1'); } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@600;700&display=swap">
+<style>
+:root{--paper:#F7F5F0;--surface:#FFFFFF;--ink:#16172B;--muted:#5E6175;--line:#E6E3DC;--line-soft:#EFECE5;
+--navy:#171A3A;--navy-2:#262A52;--on-navy-muted:#B9BCD9;--gold:#E9B949;--gold-text:#F6D98A;--gold-soft:#FDF3DC;--gold-ink:#8A6510;
+--violet:#5B45D6;--violet-soft:#EEEAFD;--ok:#1E7A46;--ok-soft:#EAF6EF;
+--shadow:0 1px 2px rgba(22,23,43,.04),0 8px 24px -12px rgba(22,23,43,.12);
+--font:"IBM Plex Sans Arabic","Inter",-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+.en{font-family:"Inter",var(--font);direction:ltr;unicode-bidi:isolate}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:520px;margin:0 auto;padding:16px 18px 40px}
+.topbar{display:flex;align-items:center;gap:10px;padding:2px 0 16px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font:700 18px "Inter",sans-serif}
+.brand-name{font-weight:700;font-size:16px;line-height:1.2}
+.brand-name small{display:block;font:600 10.5px "Inter",sans-serif;letter-spacing:.14em;color:var(--violet);direction:ltr;text-align:right}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:28px;padding:30px 22px 26px;text-align:center}
+.hero::before{content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:340px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(233,185,73,.28),transparent 68%)}
+.hero>*{position:relative}
+.done{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(233,185,73,.15);animation:pop .5s ease both}
+.done .ico{width:32px;height:32px;stroke-width:2.6}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.hero h1{font-size:27px;font-weight:700;line-height:1.45}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--on-navy-muted);font-size:16px;margin-top:6px}
+.steps-title{font-size:18px;font-weight:700;margin:28px 2px 12px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.step .n{width:36px;height:36px;border-radius:12px;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;font:700 16px "Inter",sans-serif;flex:none}
+.step:first-child .n{background:var(--navy);color:var(--gold)}
+.step b{display:block;font-size:16px;line-height:1.6}
+.step span{display:block;color:var(--muted);font-size:14.5px;line-height:1.8;margin-top:2px}
+.help{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);text-align:center}
+.help-head{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16.5px;font-weight:700}
+.help-head .ico{color:var(--violet)}
+.note{font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.85}
+.note strong{color:var(--ink)}
+.ig-handle{display:inline-block;margin:12px 0 2px;padding:6px 16px;border-radius:12px;background:var(--gold-soft);color:var(--gold-ink);font:700 16px "Inter",sans-serif;direction:ltr}
+.ig-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:54px;margin:12px auto 4px;border-radius:16px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16px;transition:background .2s}
+.ig-btn:hover{background:var(--navy-2)}
+.ig-btn .ico{color:var(--gold)}
+.mail{display:inline-flex;align-items:center;gap:6px;color:var(--violet);text-decoration:none;font-weight:600}
+.mail .ico{width:18px;height:18px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+</svg>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">E</div>
+    <div class="brand-name">أكاديمية إنجليزا<small>ENGLIZA ACADEMY</small></div>
+  </header>
+
+  <div class="hero">
+    <div class="done"><svg class="ico"><use href="#i-check"/></svg></div>
+    <h1>أهلًا بك في <span>إنجليزا!</span></h1>
+    <p>تم استلام دفعتك بنجاح، ورحلتك بدأت رسميًا.</p>
+  </div>
+
+  <h2 class="steps-title">خطواتك الجاية</h2>
+  <ol class="steps">
+    <li class="step"><span class="n">1</span><div><b>شيّك على إيميلك</b><span>بيوصلك خلال دقائق بريد إلكتروني فيه رابط الدخول إلى المنصة.</span></div></li>
+    <li class="step"><span class="n">2</span><div><b>سوّ حسابك بنفس الإيميل اللي دفعت فيه</b><span>افتح الرابط وسجّل بنفس الإيميل عشان يتفعّل لك الدخول.</span></div></li>
+    <li class="step"><span class="n">3</span><div><b>ابدأ باختبار تحديد المستوى</b><span>عشان تبدأ من المستوى المناسب لك.</span></div></li>
+  </ol>
+
+  <div class="help">
+    <div class="help-head"><svg class="ico"><use href="#i-help"/></svg>ما وصلك الإيميل خلال 10 دقائق؟</div>
+    <p class="note">شيّك أول على مجلد Spam. وإذا ما لقيته، راسلنا على حساب الأكاديمية في إنستقرام:</p>
+    <div class="ig-handle">@engliza_academy_</div>
+    <a href="https://ig.me/m/engliza_academy_" class="ig-btn"><svg class="ico"><use href="#i-insta"/></svg>راسلنا على إنستقرام</a>
+    <p class="note">اكتب لنا <strong>الإيميل اللي دفعت فيه</strong> ونرسل لك رابط الدخول بأسرع وقت.</p>
+    <p class="note">أو عبر الإيميل: <a class="mail" href="mailto:englizaacademy@gmail.com"><svg class="ico"><use href="#i-mail"/></svg><span class="en">englizaacademy@gmail.com</span></a></p>
+  </div>
+</div>
+</body>
+</html>
