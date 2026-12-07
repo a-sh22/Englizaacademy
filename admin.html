@@ -125,6 +125,19 @@ input[readonly]{background:var(--paper);color:var(--muted)}
 .meta-link b{font-size:15px;display:flex;align-items:center;gap:4px}
 .meta-link b .ico{width:14px;height:14px;color:var(--muted)}
 .meta-link span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.wd-item{padding:14px;border-radius:16px;background:var(--paper);border:1px solid var(--line-soft);margin-bottom:10px}
+.wd-item:last-child{margin-bottom:0}
+.wd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.wd-top b{font-size:15.5px}
+.wd-amt{font:700 20px "Inter",var(--font);direction:ltr}
+.wd-details{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line-soft);font-size:14px;white-space:pre-wrap;word-break:break-word}
+.wd-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.wd-actions .btn{margin-top:0;flex:1;min-height:44px}
+.wd-actions select{flex:1;min-width:140px;direction:rtl}
+.btn.danger{background:var(--surface);color:var(--red);border:1px solid #F2C2BD}
+.btn.danger:hover{background:var(--red-soft)}
+.pill.approved{background:var(--violet-soft);color:var(--violet)}
+.wd-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--gold);color:var(--navy);font:700 12px "Inter",sans-serif;margin-inline-start:auto}
 @media (max-width:380px){.tab{font-size:13px;gap:4px}.tab .ico{width:16px;height:16px}.stat .n{font-size:23px}}
 </style>
 </head>
@@ -207,6 +220,12 @@ input[readonly]{background:var(--paper);color:var(--muted)}
 
     <!-- SUMMARY -->
     <div id="tab-summary">
+      <div class="card hidden" id="wdCard">
+        <h2><span class="h-ico gold"><svg class="ico"><use href="#i-send"/></svg></span>طلبات السحب<span class="wd-badge" id="wdCount">0</span></h2>
+        <div id="wdList"></div>
+        <div class="msg" id="wdMsg"></div>
+      </div>
+      <p class="muted note hidden" id="wdOff" style="margin:0 0 12px"><svg class="ico"><use href="#i-info"/></svg><span>طلبات السحب ما تشتغل للحين: لازم تضيفين قواعد withdrawals في Firebase.</span></p>
       <div class="card">
         <h2><span class="h-ico"><svg class="ico"><use href="#i-cart"/></svg></span>مبيعات الشهر</h2>
         <div class="grid">
@@ -290,8 +309,9 @@ input[readonly]{background:var(--paper);color:var(--muted)}
           <div class="row"><span>معلّقة (أقل من 14 يوم)</span><span class="r" id="dPending">$0</span></div>
           <div class="row"><span>مدفوعة له</span><span class="r" id="dPaid">$0</span></div>
           <div class="row"><span><b>مستحق الحين</b></span><span class="r" id="dDue" style="color:var(--green);font-weight:800">$0</span></div>
-          <label>تسجيل تحويل (بعد ما تحوّلين له في PayPal)</label>
+          <label>تسجيل تحويل (بعد ما تحوّلين له)</label>
           <input id="pAmount" type="number" step="0.01" placeholder="المبلغ بالدولار">
+          <select id="pMethod" style="direction:rtl;margin-top:8px"><option value="paypal">PayPal</option><option value="wise">Wise</option><option value="westernunion">Western Union</option><option value="bank">تحويل بنكي</option></select>
           <input id="pNote" placeholder="ملاحظة (اختياري)" style="margin-top:8px;direction:rtl">
           <button class="btn" id="pSave"><svg class="ico"><use href="#i-check"/></svg>تم الدفع</button>
           <div class="msg" id="pMsg"></div>
@@ -327,6 +347,8 @@ const ADMIN_EMAIL = "englizaacademy@gmail.com";
 const HOLD_DAYS = 14;
 const IPHONE_GOAL = 100;
 const SITE = "https://www.englizaacademy.com/";
+const METHODS = { paypal: "PayPal", wise: "Wise", westernunion: "Western Union", bank: "تحويل بنكي" };
+const METHOD_OPTS = (sel) => Object.entries(METHODS).map(([k, v]) => `<option value="${k}"${k === sel ? " selected" : ""}>${v}</option>`).join("");
 
 function toDate(v){ if(!v) return new Date(0); if(v.toDate) return v.toDate(); return new Date(v); }
 function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
@@ -430,7 +452,7 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 // ---------- DATA ----------
-let S = { month: monthKey(new Date()), sales: [], affs: {}, payouts: [], current: null };
+let S = { month: monthKey(new Date()), sales: [], affs: {}, payouts: [], withdrawals: [], wdOk: true, current: null };
 
 async function start(){
   show("appView");
@@ -446,6 +468,11 @@ async function loadAll(){
   S.sales = salesSnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) }));
   S.affs = {}; affSnap.docs.forEach(d => S.affs[d.id] = { code: d.id, ...d.data() });
   S.payouts = paySnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) }));
+  try {
+    const wdSnap = await getDocs(collection(db, "withdrawals"));
+    S.withdrawals = wdSnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) }));
+    S.wdOk = true;
+  } catch(e){ console.warn("withdrawals unavailable", e); S.withdrawals = []; S.wdOk = false; }
   render();
 }
 
@@ -511,8 +538,57 @@ function render(){
     : `<div class="empty">ما في مسوّقين للحين. اضغطي "إضافة مسوّق جديد"</div>`;
   document.querySelectorAll("#affList .clickable").forEach(r => r.onclick = () => openAff(r.dataset.code));
 
+  renderWithdrawals();
   if (S.current) renderDetail();
 }
+
+// ---------- WITHDRAWAL REQUESTS ----------
+function renderWithdrawals(){
+  $("wdOff").classList.toggle("hidden", S.wdOk);
+  const open = S.withdrawals.filter(w => w.status === "pending" || w.status === "approved").sort((x, y) => x.createdAt - y.createdAt);
+  $("wdCard").classList.toggle("hidden", !open.length);
+  $("wdCount").textContent = open.length;
+  $("wdList").innerHTML = open.map(w => {
+    const a = S.affs[w.affiliateCode] || {};
+    const due = affData(w.affiliateCode).sum.due;
+    const st = w.status === "approved" ? '<span class="pill approved">تمت الموافقة</span>' : '<span class="pill pending">جديد</span>';
+    const actions = w.status === "pending"
+      ? `<button class="btn" data-act="approve" data-id="${esc(w.id)}"><svg class="ico"><use href="#i-check"/></svg>موافقة</button><button class="btn danger" data-act="reject" data-id="${esc(w.id)}">رفض</button>`
+      : `<select id="wm-${esc(w.id)}">${METHOD_OPTS(w.method)}</select><button class="btn gold" data-act="paid" data-id="${esc(w.id)}"><svg class="ico"><use href="#i-check"/></svg>تم الدفع</button><button class="btn danger" data-act="reject" data-id="${esc(w.id)}">رفض</button>`;
+    return `<div class="wd-item">
+      <div class="wd-top"><span><b>${esc(w.affiliateName || a.name || w.affiliateCode)}</b> ${st}<br><span class="muted">${fmtDate(w.createdAt)} · ${esc(METHODS[w.method] || w.method || "")}</span></span><span class="wd-amt">${usd(Number(w.amountUsd) || 0)}</span></div>
+      <div class="wd-details">${esc(w.details || "")}</div>
+      <p class="muted" style="margin-top:6px">مستحق له الحين حسب الحساب: <span dir="ltr">${usd(due)}</span></p>
+      <div class="wd-actions">${actions}</div>
+    </div>`;
+  }).join("");
+}
+$("wdList").onclick = async (ev) => {
+  const b = ev.target.closest("button[data-act]"); if (!b) return;
+  const w = S.withdrawals.find(x => x.id === b.dataset.id); if (!w) return;
+  const name = w.affiliateName || w.affiliateCode, amt = usd(Number(w.amountUsd) || 0);
+  try {
+    if (b.dataset.act === "approve") {
+      if (!confirm(`موافقة على طلب سحب ${amt} لـ ${name}؟`)) return;
+      b.disabled = true;
+      await updateDoc(doc(db, "withdrawals", w.id), { status: "approved", approvedAt: serverTimestamp() });
+      showMsg($("wdMsg"), "تمت الموافقة. بعد ما تحوّلين له، اضغطي تم الدفع.", "ok");
+    } else if (b.dataset.act === "reject") {
+      if (!confirm(`رفض طلب سحب ${amt} لـ ${name}؟`)) return;
+      b.disabled = true;
+      await updateDoc(doc(db, "withdrawals", w.id), { status: "rejected", rejectedAt: serverTimestamp() });
+      showMsg($("wdMsg"), "تم رفض الطلب.", "ok");
+    } else if (b.dataset.act === "paid") {
+      const method = $("wm-" + w.id).value;
+      if (!confirm(`تأكيد: حوّلتي ${amt} لـ ${name} عن طريق ${METHODS[method]}؟`)) return;
+      b.disabled = true;
+      const p = await addDoc(collection(db, "payouts"), { affiliateCode: w.affiliateCode, affiliateEmail: (w.affiliateEmail || "").toLowerCase(), amountUsd: Number(w.amountUsd) || 0, method, note: "طلب سحب", withdrawalId: w.id, createdAt: serverTimestamp() });
+      await updateDoc(doc(db, "withdrawals", w.id), { status: "paid", paidAt: serverTimestamp(), payoutId: p.id, paidMethod: method });
+      showMsg($("wdMsg"), "تم تسجيل الدفع.", "ok");
+    }
+    await loadAll();
+  } catch(e){ showMsg($("wdMsg"), arError(e), "err"); b.disabled = false; }
+};
 
 // ---------- ADD AFFILIATE ----------
 $("addAffBtn").onclick = () => $("addAffCard").classList.toggle("hidden");
@@ -564,7 +640,7 @@ function renderDetail(fillForms){
   $("dPending").textContent = usd(sum.pending);
   $("dPaid").textContent = usd(sum.paid);
   $("dDue").textContent = usd(sum.due);
-  if (fillForms) { $("pAmount").value = sum.due ? sum.due : ""; $("pNote").value = ""; $("eType").value = a.type || "normal"; $("ePaypal").value = a.paypal || ""; }
+  if (fillForms) { $("pAmount").value = sum.due ? sum.due : ""; $("pMethod").value = "paypal"; $("pNote").value = ""; $("eType").value = a.type || "normal"; $("ePaypal").value = a.paypal || ""; }
   $("eToggle").textContent = a.active === false ? "إعادة تفعيل المسوّق" : "إيقاف المسوّق";
   const pct = Math.min(100, sum.count / IPHONE_GOAL * 100);
   $("dIphoneBar").style.width = pct + "%";
@@ -576,7 +652,7 @@ function renderDetail(fillForms){
     : `<div class="empty">ما في مبيعات للحين</div>`;
   const pl = [...payouts].sort((x, y) => y.createdAt - x.createdAt);
   $("dPayouts").innerHTML = pl.length ? pl.map(p => `
-    <div class="row"><span>${fmtDate(p.createdAt)}<br><span class="muted">${esc(p.note || "")}</span></span><span class="r">${usd(Number(p.amountUsd) || 0)}</span></div>`).join("")
+    <div class="row"><span>${fmtDate(p.createdAt)}${p.method ? " · " + esc(METHODS[p.method] || p.method) : ""}<br><span class="muted">${esc(p.note || "")}</span></span><span class="r">${usd(Number(p.amountUsd) || 0)}</span></div>`).join("")
     : `<div class="empty">ما في تحويلات للحين</div>`;
 }
 
@@ -586,10 +662,10 @@ $("pSave").onclick = async () => {
   const amount = Number($("pAmount").value);
   if (!(amount > 0)) return showMsg($("pMsg"), "اكتبي المبلغ اللي حوّلتيه.", "err");
   const a = S.affs[S.current];
-  if (!confirm(`تأكيد: حوّلتي ${usd(amount)} لـ ${a.name || S.current}؟`)) return;
+  if (!confirm(`تأكيد: حوّلتي ${usd(amount)} لـ ${a.name || S.current} عن طريق ${METHODS[$("pMethod").value]}؟`)) return;
   $("pSave").disabled = true;
   try {
-    await addDoc(collection(db, "payouts"), { affiliateCode: S.current, affiliateEmail: (a.email || "").toLowerCase(), amountUsd: amount, note: $("pNote").value.trim(), createdAt: serverTimestamp() });
+    await addDoc(collection(db, "payouts"), { affiliateCode: S.current, affiliateEmail: (a.email || "").toLowerCase(), amountUsd: amount, method: $("pMethod").value, note: $("pNote").value.trim(), createdAt: serverTimestamp() });
     showMsg($("pMsg"), "تم تسجيل التحويل", "ok");
     await loadAll(); renderDetail(true);
   } catch(e){ showMsg($("pMsg"), arError(e), "err"); }

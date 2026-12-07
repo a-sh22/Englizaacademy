@@ -3,68 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1028">
+<meta name="theme-color" content="#171A3A">
 <meta name="robots" content="noindex, nofollow">
 <title>Engliza Academy | شركاء إنجليزا</title>
-<style>:root{--navy:#0b1028;--navy2:#111a39;--navy3:#19264b;--purple:#a78bfa;--gold:#e8c77a;--gold2:#f6e4b1;--white:#f8f9ff;--muted:#aeb9d5;--line:rgba(255,255,255,.12);--panel:rgba(255,255,255,.055);--green:#5fd39a;--red:#ff8a8a;--orange:#ffc36b}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap">
+<style>
+
+:root{
+  --paper:#F7F5F0;--surface:#FFFFFF;--ink:#16172B;--muted:#5E6175;--line:#E6E3DC;--line-soft:#EFECE5;
+  --navy:#171A3A;--navy-2:#262A52;--navy-3:#2C2F5C;--on-navy-muted:#B9BCD9;
+  --gold:#E9B949;--gold-text:#F6D98A;--gold-soft:#FDF3DC;--gold-ink:#8A6510;
+  --violet:#5B45D6;--violet-soft:#EEEAFD;
+  --green:#1E7A46;--green-soft:#EAF6EF;--orange:#B4580A;--orange-soft:#FDF0E3;--red:#B3261E;--red-soft:#FCEEEC;
+  --shadow:0 1px 2px rgba(22,23,43,.04),0 8px 24px -12px rgba(22,23,43,.12);
+  --font:"IBM Plex Sans Arabic","Inter",-apple-system,"Segoe UI",sans-serif;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;font-family:"SF Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--white);background:radial-gradient(circle at 80% 0%,rgba(167,139,250,.18),transparent 45%),radial-gradient(circle at 0% 30%,rgba(232,199,122,.10),transparent 40%),var(--navy);line-height:1.7;font-size:16px}
-button,input,select{font:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
-.brand{text-align:center;letter-spacing:.35em;font-size:12px;font-weight:700;color:var(--gold);margin:6px 0 4px}
-.bar{width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--purple));margin:6px auto 14px}
-h1{text-align:center;font-size:24px;margin-bottom:4px}
-.sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-.card h2{font-size:17px;margin-bottom:10px;color:var(--gold2)}
-label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
-input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(5,10,30,.5);color:var(--white);outline:none;direction:ltr;text-align:right}
-input:focus,select:focus{border-color:var(--gold)}
-.btn{display:block;width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1430;font-weight:700;cursor:pointer;margin-top:14px;font-size:16px}
-.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
-.btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin-top:0}
-.btn:disabled{opacity:.6}
+body{min-height:100vh;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+
+/* Header */
+.head{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;padding:20px;margin-bottom:16px}
+.head::before{content:"";position:absolute;inset:-120px -80px auto auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(233,185,73,.2),transparent 65%)}
+.head>*{position:relative}
+.head-row{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font:800 20px "Inter",sans-serif;flex:none}
+.brand{font:600 11px "Inter",sans-serif;letter-spacing:.16em;color:var(--gold-text);direction:ltr;text-align:right}
+h1{font-size:22px;font-weight:700;line-height:1.4}
+.sub{color:var(--on-navy-muted);font-size:14px;margin-top:10px}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:700;margin-bottom:12px;color:var(--ink)}
+.card h2 .ico{color:var(--violet)}
+.h-ico{width:34px;height:34px;border-radius:10px;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;flex:none}
+.h-ico .ico{width:18px;height:18px}
+.h-ico.gold{background:var(--gold-soft);color:var(--gold-ink)}
+
+/* Forms */
+label{display:block;font-size:14px;color:var(--muted);font-weight:500;margin:12px 0 5px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);outline:none;direction:ltr;text-align:right;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-soft);background:#fff}
+input[readonly]{background:var(--paper);color:var(--muted)}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 16px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;margin-top:14px;font-size:15.5px;transition:background .2s,transform .15s;text-decoration:none}
+.btn:hover{background:var(--navy-2)}
+.btn:active{transform:scale(.99)}
+.btn .ico{width:18px;height:18px}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--violet);color:var(--violet)}
+.btn.small{display:inline-flex;width:auto;min-height:44px;padding:0 16px;font-size:14px;margin-top:0;white-space:nowrap}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:#EFC459}
+.btn:disabled{opacity:.6;cursor:default}
+
 .msg{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px;display:none}
-.msg.err{display:block;background:rgba(255,100,100,.12);color:var(--red);border:1px solid rgba(255,120,120,.3)}
-.msg.ok{display:block;background:rgba(95,211,154,.12);color:var(--green);border:1px solid rgba(95,211,154,.3)}
-.tabs{display:flex;gap:6px;background:rgba(5,10,30,.45);padding:5px;border-radius:14px;margin-bottom:14px}
-.tab{flex:1;padding:10px 6px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-weight:600;font-size:14px}
-.tab.on{background:var(--navy3);color:var(--gold2);border:1px solid var(--line)}
+.msg.err{display:block;background:var(--red-soft);color:var(--red);border:1px solid #F2C2BD}
+.msg.ok{display:block;background:var(--green-soft);color:var(--green);border:1px solid #B7E0C6}
+
+/* Top row + tabs */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.who{display:flex;align-items:center;gap:8px;min-width:0}
+.who .avatar{width:32px;height:32px;border-radius:50%;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;flex:none}
+.who .avatar .ico{width:16px;height:16px}
+.top .muted{direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top button{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;flex:none}
+.top button:hover{color:var(--red);border-color:#F2C2BD}
+.top button .ico{width:16px;height:16px}
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:5px;border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-weight:600;font-size:14px;transition:.2s}
+.tab .ico{width:18px;height:18px}
+.tab.on{background:var(--navy);color:#fff}
+.tab.on .ico{color:var(--gold)}
+
+.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px}
+.month button{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--ink);border:0;border-radius:12px;cursor:pointer}
+.month button:hover{background:var(--violet-soft);color:var(--violet)}
+.month b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.month b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+/* Stats */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:rgba(5,10,30,.4);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.stat .n{font-size:22px;font-weight:800;color:var(--gold2)}
-.stat .l{font-size:13px;color:var(--muted)}
+.stat{background:var(--paper);border:1px solid var(--line-soft);border-radius:16px;padding:14px 12px;text-align:right}
+.stat .l{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+.stat .l .ico{width:16px;height:16px}
+.stat .n{font:700 26px/1.3 "Inter",var(--font);color:var(--ink);margin-top:4px}
 .stat.green .n{color:var(--green)}.stat.orange .n{color:var(--orange)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
 .row:last-child{border-bottom:0}
-.row .r{text-align:left;direction:ltr}
-.muted{color:var(--muted);font-size:13px}
-.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700}
-.pill.paid{background:rgba(95,211,154,.15);color:var(--green)}
-.pill.pending{background:rgba(255,195,107,.15);color:var(--orange)}
-.pill.refunded{background:rgba(255,120,120,.15);color:var(--red)}
-.pill.vip{background:rgba(232,199,122,.18);color:var(--gold)}
-.progress{height:12px;border-radius:10px;background:rgba(5,10,30,.6);overflow:hidden;border:1px solid var(--line)}
-.progress div{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:10px;transition:width .6s}
+.row .r{text-align:left;direction:ltr;font-family:"Inter",var(--font);font-weight:600}
+.row .r .pill,.row .r .muted{font-family:var(--font)}
+.muted{color:var(--muted);font-size:13px;font-weight:400}
+.note{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--paper)}
+.note .ico{width:16px;height:16px;margin-top:3px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.pill.paid{background:var(--green-soft);color:var(--green)}
+.pill.pending{background:var(--orange-soft);color:var(--orange)}
+.pill.refunded{background:var(--red-soft);color:var(--red)}
+.pill.vip{background:var(--gold-soft);color:var(--gold-ink)}
+.progress{height:12px;border-radius:10px;background:var(--paper);overflow:hidden;border:1px solid var(--line-soft)}
+.progress div{height:100%;background:linear-gradient(90deg,var(--violet),var(--gold));border-radius:10px;transition:width .6s}
 .linkbox{display:flex;gap:8px;align-items:center}
 .linkbox input{font-size:14px}
-.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.month button{background:var(--navy3);color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;font-size:18px}
-.month b{font-size:16px}
 .hidden{display:none!important}
-.clickable{cursor:pointer}
-.clickable:hover{background:rgba(255,255,255,.03)}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.top a,.top button{color:var(--muted);font-size:13px;background:none;border:0;cursor:pointer;text-decoration:underline}
-.empty{text-align:center;color:var(--muted);padding:14px;font-size:14px}
+.clickable{cursor:pointer;border-radius:12px;margin:0 -8px;padding-left:8px;padding-right:8px;transition:background .15s}
+.clickable:hover{background:var(--paper)}
+.empty{text-align:center;color:var(--muted);padding:16px;font-size:14px;background:var(--paper);border-radius:12px}
+#dName{font-size:19px}
+#dInfo{line-height:1.9;font-size:14px}
+
+/* Meta shortcuts */
+.meta-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meta-link{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--paper);border:1px solid var(--line-soft);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .15s}
+.meta-link:hover{border-color:var(--violet);transform:translateY(-1px)}
+.meta-link .h-ico{background:#E7EEFF;color:#0866FF}
+.meta-link b{font-size:15px;display:flex;align-items:center;gap:4px}
+.meta-link b .ico{width:14px;height:14px;color:var(--muted)}
+.meta-link span{font-size:12.5px;color:var(--muted);line-height:1.6}
+@media (max-width:380px){.tab{font-size:13px;gap:4px}.tab .ico{width:16px;height:16px}.stat .n{font-size:23px}}
+
+textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);outline:none;font:inherit;resize:vertical;min-height:84px;transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-soft);background:#fff}
+.hello{font-size:19px}
+.hint{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.hint .ico{width:16px;height:16px;margin-top:3px;color:var(--violet)}
+.big-stats .stat .n{font-size:28px}
+.wd{margin-top:14px;padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line-soft)}
+.wd h3{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700}
+.wd h3 .ico{width:18px;height:18px;color:var(--violet)}
+.wd .amount{display:inline-block;direction:ltr;font:700 22px "Inter",var(--font);color:var(--green)}
+.wd-status{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.wd-status .h-ico{width:38px;height:38px}
+.wd-status b{display:block;font-size:15px}
+.wd-status span{display:block;font-size:13.5px;color:var(--muted);line-height:1.8}
+.pill.approved{background:var(--violet-soft);color:var(--violet)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+</svg>
+
 <div class="wrap">
-  <div class="brand">ENGLIZA ACADEMY</div>
-  <div class="bar"></div>
-  <h1>شركاء إنجليزا 🤝</h1>
-  <p class="sub" id="subline">تابع مبيعاتك وعمولاتك أول بأول</p>
+  <div class="head">
+    <div class="head-row">
+      <div class="brand-mark">E</div>
+      <div><div class="brand">ENGLIZA PARTNERS</div><h1>شركاء إنجليزا</h1></div>
+    </div>
+    <p class="sub" id="subline">تابع مبيعاتك وعمولاتك أول بأول</p>
+  </div>
 
   <!-- AUTH -->
   <div id="authView" class="card hidden">
@@ -76,7 +199,7 @@ input:focus,select:focus{border-color:var(--gold)}
     <input id="email" type="email" autocomplete="username">
     <label>كلمة المرور</label>
     <input id="pass" type="password" autocomplete="current-password">
-    <p class="muted hidden" id="regNote" style="margin-top:8px">📩 استخدم نفس الإيميل اللي أعطيته لأكاديمية إنجليزا.</p>
+    <p class="hint hidden" id="regNote"><svg class="ico"><use href="#i-mail"/></svg><span>استخدم نفس الإيميل اللي أعطيته لأكاديمية إنجليزا.</span></p>
     <button class="btn" id="authBtn">دخول</button>
     <button class="btn ghost" id="forgot">نسيت كلمة المرور؟</button>
     <div class="msg" id="aMsg"></div>
@@ -84,69 +207,101 @@ input:focus,select:focus{border-color:var(--gold)}
 
   <!-- VERIFY -->
   <div id="verifyView" class="card hidden">
-    <h2>📩 أكّد بريدك الإلكتروني</h2>
+    <h2><span class="h-ico"><svg class="ico"><use href="#i-mail"/></svg></span>أكّد بريدك الإلكتروني</h2>
     <p class="muted" style="font-size:15px">أرسلنا لك رابط تأكيد على إيميلك. افتحه (وشيك Spam)، وارجع هنا واضغط "أكّدت".</p>
-    <button class="btn" id="vDone">أكّدت ✅</button>
+    <button class="btn" id="vDone"><svg class="ico"><use href="#i-check"/></svg>أكّدت</button>
     <button class="btn ghost" id="vSend">أرسل الرابط مرة ثانية</button>
     <div class="msg" id="vMsg"></div>
   </div>
 
   <!-- NOT AN AFFILIATE -->
   <div id="noView" class="card hidden">
-    <h2>هذا الإيميل غير مسجّل كشريك</h2>
+    <h2><span class="h-ico"><svg class="ico"><use href="#i-info"/></svg></span>هذا الإيميل غير مسجّل كشريك</h2>
     <p class="muted" style="font-size:15px" id="noText">تأكد إنك دخلت بنفس الإيميل اللي أعطيته للأكاديمية، أو تواصل معنا على support@englizaacademy.com</p>
     <button class="btn ghost" id="noLogout">تسجيل خروج</button>
   </div>
 
   <!-- DASHBOARD -->
   <div id="appView" class="hidden">
-    <div class="top"><span class="muted" id="whoami"></span><button id="logout">تسجيل خروج</button></div>
-
-    <div class="card">
-      <h2 id="hello"></h2>
-      <label>رابطك الخاص (شاركه مع متابعينك)</label>
-      <div class="linkbox"><input id="link" readonly><button class="btn small" id="copy">نسخ</button></div>
-      <p class="muted" style="margin-top:8px">أي أحد يفتح رابطك ويشتري خلال 30 يوم، تنحسب البيعة لك ✨</p>
+    <div class="top">
+      <div class="who"><span class="avatar"><svg class="ico"><use href="#i-user"/></svg></span><span class="muted" id="whoami"></span></div>
+      <button id="logout"><svg class="ico"><use href="#i-logout"/></svg>تسجيل خروج</button>
     </div>
 
     <div class="card">
-      <h2 id="monthTitle">هالشهر</h2>
+      <h2 id="hello" class="hello"></h2>
+      <label>رابطك الخاص (شاركه مع متابعينك)</label>
+      <div class="linkbox"><input id="link" readonly><button class="btn small" id="copy">نسخ</button></div>
+      <p class="hint"><svg class="ico"><use href="#i-info"/></svg><span>أي أحد يفتح رابطك ويشتري خلال 30 يوم، تنحسب البيعة لك.</span></p>
+    </div>
+
+    <div class="card">
+      <h2><span class="h-ico"><svg class="ico"><use href="#i-chart"/></svg></span><span id="monthTitle">هالشهر</span></h2>
       <div class="grid">
-        <div class="stat"><div class="n" id="clicks">0</div><div class="l">زيارات من رابطك</div></div>
-        <div class="stat"><div class="n" id="mSales">0</div><div class="l">مبيعات هالشهر</div></div>
-        <div class="stat"><div class="n" id="mComm">$0</div><div class="l">عمولة هالشهر</div></div>
-        <div class="stat"><div class="n" id="rate">$13</div><div class="l">عمولتك الحالية لكل بيعة</div></div>
+        <div class="stat"><div class="l"><svg class="ico"><use href="#i-eye"/></svg>زيارات من رابطك</div><div class="n" id="clicks">0</div></div>
+        <div class="stat"><div class="l"><svg class="ico"><use href="#i-cart"/></svg>مبيعات هالشهر</div><div class="n" id="mSales">0</div></div>
+        <div class="stat"><div class="l"><svg class="ico"><use href="#i-dollar"/></svg>عمولة هالشهر</div><div class="n" id="mComm">$0</div></div>
+        <div class="stat"><div class="l"><svg class="ico"><use href="#i-trend"/></svg>عمولتك الحالية لكل بيعة</div><div class="n" id="rate">$13</div></div>
       </div>
-      <div id="tierBox" style="margin-top:12px">
+      <div id="tierBox" style="margin-top:14px">
         <div class="progress"><div id="tierBar" style="width:0%"></div></div>
         <p class="muted" id="tierText" style="margin-top:6px"></p>
       </div>
     </div>
 
     <div class="card">
-      <h2>💰 عمولاتك</h2>
+      <h2><span class="h-ico gold"><svg class="ico"><use href="#i-wallet"/></svg></span>عمولاتك</h2>
       <div class="grid">
-        <div class="stat orange"><div class="n" id="pending">$0</div><div class="l">معلّقة ⏳</div></div>
-        <div class="stat green"><div class="n" id="due">$0</div><div class="l">جاهزة للتحويل ✅</div></div>
+        <div class="stat orange"><div class="l"><svg class="ico"><use href="#i-clock"/></svg>معلّقة</div><div class="n" id="pending">$0</div></div>
+        <div class="stat green"><div class="l"><svg class="ico"><use href="#i-check"/></svg>جاهزة للسحب</div><div class="n" id="due">$0</div></div>
       </div>
       <div class="row" style="margin-top:8px"><span>استلمت لين الحين</span><span class="r" id="paid">$0</span></div>
       <div class="row"><span>كل أرباحك من البداية</span><span class="r" id="total">$0</span></div>
-      <p class="muted" style="margin-top:8px">العمولة تكون "معلّقة" أول 14 يوم من البيعة (فترة ضمان الطالب)، وبعدها تصير جاهزة. التحويل مرة بالشهر على PayPal.</p>
+      <p class="muted note"><svg class="ico"><use href="#i-info"/></svg><span>العمولة تكون "معلّقة" أول 14 يوم من البيعة (فترة ضمان الطالب)، وبعدها تصير جاهزة وتقدر تطلب سحبها. نحوّل لك عن طريق PayPal أو Wise أو Western Union أو تحويل بنكي.</span></p>
+
+      <!-- WITHDRAWAL -->
+      <div class="wd" id="wdBox">
+        <h3><svg class="ico"><use href="#i-send"/></svg>طلب سحب</h3>
+
+        <div id="wdForm" class="hidden">
+          <p class="muted" style="margin-top:6px">المبلغ الجاهز للسحب: <span class="amount" id="wdAmount">$0</span></p>
+          <label>طريقة الاستلام</label>
+          <select id="wdMethod" style="direction:rtl">
+            <option value="paypal">PayPal</option>
+            <option value="wise">Wise</option>
+            <option value="westernunion">Western Union</option>
+            <option value="bank">تحويل بنكي</option>
+          </select>
+          <label id="wdDetailsLabel">إيميل PayPal</label>
+          <textarea id="wdDetails" style="direction:rtl"></textarea>
+          <button class="btn" id="wdBtn"><svg class="ico"><use href="#i-send"/></svg>أرسل طلب السحب</button>
+        </div>
+
+        <div id="wdOpen" class="wd-status hidden">
+          <span class="h-ico"><svg class="ico"><use href="#i-clock"/></svg></span>
+          <div><b id="wdOpenTitle"></b><span id="wdOpenText"></span></div>
+        </div>
+
+        <p class="muted hidden" id="wdNone" style="margin-top:6px">لما تصير عندك عمولة جاهزة، تقدر تطلب سحبها من هنا.</p>
+        <p class="muted hidden" id="wdOff" style="margin-top:6px">طلب السحب غير متاح حاليًا. تواصل معنا على support@englizaacademy.com</p>
+        <div class="msg" id="wdMsg"></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>🎁 تحدي الآيفون</h2>
+      <h2><span class="h-ico gold"><svg class="ico"><use href="#i-gift"/></svg></span>تحدي الآيفون</h2>
       <div class="progress"><div id="iphoneBar" style="width:0%"></div></div>
       <p class="muted" id="iphoneText" style="margin-top:6px"></p>
     </div>
 
-    <div class="card"><h2>مبيعاتك</h2><div id="salesList"></div></div>
-    <div class="card"><h2>تحويلاتك</h2><div id="payoutsList"></div></div>
+    <div class="card"><h2><span class="h-ico"><svg class="ico"><use href="#i-cart"/></svg></span>مبيعاتك</h2><div id="salesList"></div></div>
+    <div class="card"><h2><span class="h-ico"><svg class="ico"><use href="#i-list"/></svg></span>طلبات السحب</h2><div id="wdList"></div></div>
+    <div class="card"><h2><span class="h-ico"><svg class="ico"><use href="#i-send"/></svg></span>تحويلاتك</h2><div id="payoutsList"></div></div>
 
     <div class="card">
-      <h2>نظام العمولات</h2>
+      <h2><span class="h-ico"><svg class="ico"><use href="#i-dollar"/></svg></span>نظام العمولات</h2>
       <div id="rules"></div>
-      <p class="muted" style="margin-top:8px">إيميل PayPal المسجّل: <span id="paypal" style="direction:ltr;display:inline-block"></span><br>لأي استفسار: support@englizaacademy.com</p>
+      <p class="muted note"><svg class="ico"><use href="#i-mail"/></svg><span>لأي استفسار: support@englizaacademy.com</span></p>
     </div>
   </div>
 </div>
@@ -154,13 +309,21 @@ input:focus,select:focus{border-color:var(--gold)}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
-import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+import { getFirestore, collection, getDocs, query, where, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 
 // ===== shared logic (commission rules) =====
 const ADMIN_EMAIL = "englizaacademy@gmail.com";
 const HOLD_DAYS = 14;
 const IPHONE_GOAL = 100;
 const SITE = "https://www.englizaacademy.com/";
+const METHODS = { paypal: "PayPal", wise: "Wise", westernunion: "Western Union", bank: "تحويل بنكي" };
+const METHOD_HINT = {
+  paypal: ["إيميل PayPal", "اكتب إيميل حسابك في PayPal"],
+  wise: ["بيانات Wise", "اكتب الإيميل أو رقم الهاتف المسجّل في Wise"],
+  westernunion: ["بيانات Western Union", "اسمك الكامل مثل ما هو في الهوية، والدولة والمدينة، ورقم هاتفك"],
+  bank: ["بيانات الحساب البنكي", "اسم صاحب الحساب، اسم البنك، الدولة، رقم IBAN"]
+};
+const WD_STATUS = { pending: ["pending", "قيد المراجعة"], approved: ["approved", "تمت الموافقة"], paid: ["paid", "تم التحويل"], rejected: ["refunded", "مرفوض"] };
 
 function toDate(v){ if(!v) return new Date(0); if(v.toDate) return v.toDate(); return new Date(v); }
 function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
@@ -251,11 +414,11 @@ $("authBtn").onclick = async () => {
   $("authBtn").disabled = false;
 };
 $("forgot").onclick = async () => {
-  try { await sendPasswordResetEmail(auth, $("email").value.trim()); showMsg($("aMsg"), "أرسلنا رابط تغيير كلمة المرور لإيميلك 📩", "ok"); }
+  try { await sendPasswordResetEmail(auth, $("email").value.trim()); showMsg($("aMsg"), "أرسلنا رابط تغيير كلمة المرور لإيميلك", "ok"); }
   catch(e){ showMsg($("aMsg"), arError(e), "err"); }
 };
 $("vSend").onclick = async () => {
-  try { await sendEmailVerification(auth.currentUser); showMsg($("vMsg"), "تم الإرسال ✅ شيك إيميلك (وSpam).", "ok"); }
+  try { await sendEmailVerification(auth.currentUser); showMsg($("vMsg"), "تم الإرسال. شيك إيميلك (وSpam).", "ok"); }
   catch(e){ showMsg($("vMsg"), arError(e), "err"); }
 };
 $("vDone").onclick = async () => {
@@ -288,17 +451,23 @@ async function load(){
     ]);
     const sales = computeCommissions(salesSnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) })).filter(s => s.affiliateCode === a.code), a.type);
     const payouts = paySnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) }));
-    render(a, sales, payouts);
+    let wds = [], wdOk = true;
+    try {
+      const wdSnap = await getDocs(query(collection(db, "withdrawals"), where("affiliateEmail", "==", email)));
+      wds = wdSnap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) })).filter(w => w.affiliateCode === a.code);
+    } catch(e){ console.warn("withdrawals unavailable", e); wdOk = false; }
+    render(a, sales, payouts, wds, wdOk);
     show("appView");
   } catch(e){ console.error(e); show("noView"); $("noText").textContent = arError(e) + " (" + (e.code || e.message) + ")"; }
 }
 
-function render(a, sales, payouts){
+function render(a, sales, payouts, wds, wdOk){
   const sum = summarize(sales, payouts);
+  CUR = { a, sum, email: (auth.currentUser.email || "").toLowerCase() };
   const thisMonth = monthKey(new Date());
   const mSales = sales.filter(s => s.status !== "refunded" && monthKey(s.createdAt) === thisMonth);
   $("whoami").textContent = auth.currentUser.email;
-  $("hello").textContent = "أهلًا " + (a.name || "") + " 👋";
+  $("hello").textContent = "أهلًا " + (a.name || "");
   $("link").value = SITE + "?ref=" + a.code;
   $("monthTitle").textContent = "شهر " + monthLabel(thisMonth);
   $("clicks").textContent = Number(a.clicks || 0);
@@ -307,13 +476,13 @@ function render(a, sales, payouts){
   $("rate").textContent = "$" + rateFor(mSales.length, a.type);
 
   if (a.type === "vip") {
-    $("tierBox").innerHTML = '<p class="muted">عمولتك ثابتة <b style="color:var(--gold2)">$26</b> على كل بيعة ⭐</p>';
+    $("tierBox").innerHTML = '<p class="muted">عمولتك ثابتة <b style="color:var(--gold-ink)">$26</b> على كل بيعة</p>';
     $("rules").innerHTML = '<div class="row"><span>كل بيعة</span><span class="r">$26</span></div>';
   } else {
     const n = mSales.length; const nt = nextTierInfo(n, a.type);
     const start = n < 15 ? 0 : 15, end = n < 15 ? 15 : 30;
     $("tierBar").style.width = (nt ? Math.min(100, (n - start) / (end - start) * 100) : 100) + "%";
-    $("tierText").textContent = nt ? `باقي لك ${nt.left} مبيعات هالشهر وتصير عمولتك $${nt.rate} لكل بيعة 🔥` : "وصلت أعلى مرحلة هالشهر: $23 لكل بيعة 🏆";
+    $("tierText").textContent = nt ? `باقي لك ${nt.left} مبيعات هالشهر وتصير عمولتك $${nt.rate} لكل بيعة` : "وصلت أعلى مرحلة هالشهر: $23 لكل بيعة";
     $("rules").innerHTML = `
       <div class="row"><span>أول 15 بيعة في الشهر</span><span class="r">$13 لكل بيعة</span></div>
       <div class="row"><span>من البيعة 16 إلى 30</span><span class="r">$18 لكل بيعة</span></div>
@@ -327,22 +496,70 @@ function render(a, sales, payouts){
   $("total").textContent = usd(sum.total);
 
   $("iphoneBar").style.width = Math.min(100, sum.count / IPHONE_GOAL * 100) + "%";
-  $("iphoneText").textContent = sum.count >= IPHONE_GOAL ? `🎉 وصلت ${sum.count} بيعة! تستحق الآيفون 📱` : `${sum.count} / ${IPHONE_GOAL} بيعة — باقي ${IPHONE_GOAL - sum.count} وتفوز بآيفون 📱`;
+  $("iphoneText").textContent = sum.count >= IPHONE_GOAL ? `وصلت ${sum.count} بيعة! تستحق الآيفون` : `${sum.count} / ${IPHONE_GOAL} بيعة — باقي ${IPHONE_GOAL - sum.count} وتفوز بآيفون`;
 
   const list = [...sales].sort((x, y) => y.createdAt - x.createdAt);
   $("salesList").innerHTML = list.length ? list.map((s, i) => `
     <div class="row"><span>بيعة <span class="muted">${fmtDate(s.createdAt)}</span></span>
     <span class="r">${s.status === "refunded" ? "$0" : usd(s.commission)} ${statusPill(s)}</span></div>`).join("")
-    : `<div class="empty">ما في مبيعات للحين. شارك رابطك وابدأ 🚀</div>`;
+    : `<div class="empty">ما في مبيعات للحين. شارك رابطك وابدأ</div>`;
 
   const pl = [...payouts].sort((x, y) => y.createdAt - x.createdAt);
   $("payoutsList").innerHTML = pl.length ? pl.map(p => `
-    <div class="row"><span>${fmtDate(p.createdAt)}</span><span class="r">${usd(Number(p.amountUsd) || 0)}</span></div>`).join("")
+    <div class="row"><span>${fmtDate(p.createdAt)}${p.method ? `<br><span class="muted">${esc(METHODS[p.method] || p.method)}</span>` : ""}</span><span class="r">${usd(Number(p.amountUsd) || 0)}</span></div>`).join("")
     : `<div class="empty">ما في تحويلات للحين</div>`;
-  $("paypal").textContent = a.paypal || "—";
+  renderWithdrawals(sum, wds, wdOk, a);
 }
 
-$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("link").value); $("copy").textContent = "تم ✅"; setTimeout(() => $("copy").textContent = "نسخ", 1500); } catch(e){ $("link").select(); } };
+// ---------- WITHDRAWALS ----------
+let CUR = null;
+function renderWithdrawals(sum, wds, wdOk, a){
+  const open = wds.find(w => w.status === "pending" || w.status === "approved");
+  ["wdForm","wdOpen","wdNone","wdOff"].forEach(i => $(i).classList.add("hidden"));
+  if (!wdOk) $("wdOff").classList.remove("hidden");
+  else if (open) {
+    $("wdOpen").classList.remove("hidden");
+    $("wdOpenTitle").textContent = (open.status === "approved" ? "تمت الموافقة على طلبك: " : "طلبك قيد المراجعة: ") + usd(Number(open.amountUsd) || 0);
+    $("wdOpenText").textContent = open.status === "approved" ? "بنحوّل لك المبلغ عن طريق " + (METHODS[open.method] || open.method) + " قريبًا." : "أرسلت الطلب بتاريخ " + fmtDate(open.createdAt) + "، وبنراجعه بأسرع وقت.";
+  } else if (sum.due > 0) {
+    $("wdForm").classList.remove("hidden");
+    $("wdAmount").textContent = usd(sum.due);
+    if (!$("wdDetails").value && a.paypal) { $("wdMethod").value = "paypal"; $("wdDetails").value = a.paypal; }
+    setMethodHint();
+  } else $("wdNone").classList.remove("hidden");
+
+  const list = [...wds].sort((x, y) => y.createdAt - x.createdAt);
+  $("wdList").innerHTML = list.length ? list.map(w => {
+    const st = WD_STATUS[w.status] || ["pending", w.status];
+    return `<div class="row"><span>${fmtDate(w.createdAt)}<br><span class="muted">${esc(METHODS[w.method] || w.method || "")}</span></span>
+    <span class="r">${usd(Number(w.amountUsd) || 0)}<br><span class="pill ${st[0]}">${st[1]}</span></span></div>`;
+  }).join("") : `<div class="empty">ما في طلبات سحب للحين</div>`;
+}
+function setMethodHint(){
+  const h = METHOD_HINT[$("wdMethod").value] || METHOD_HINT.paypal;
+  $("wdDetailsLabel").textContent = h[0]; $("wdDetails").placeholder = h[1];
+}
+$("wdMethod").onchange = setMethodHint;
+$("wdBtn").onclick = async () => {
+  if (!CUR || !(CUR.sum.due > 0)) return;
+  const method = $("wdMethod").value, details = $("wdDetails").value.trim();
+  if (details.length < 3) return showMsg($("wdMsg"), "اكتب بيانات الاستلام عشان نقدر نحوّل لك.", "err");
+  if (!confirm(`تأكيد طلب سحب ${usd(CUR.sum.due)} عن طريق ${METHODS[method]}؟`)) return;
+  $("wdBtn").disabled = true;
+  try {
+    await addDoc(collection(db, "withdrawals"), {
+      affiliateCode: CUR.a.code, affiliateEmail: CUR.email, affiliateName: CUR.a.name || "",
+      amountUsd: Math.round(CUR.sum.due * 100) / 100, method, details: details.slice(0, 500),
+      status: "pending", createdAt: serverTimestamp()
+    });
+    showMsg($("wdMsg"), "تم إرسال طلبك. بنراجعه ونحوّل لك بأسرع وقت.", "ok");
+    $("wdDetails").value = "";
+    await load();
+  } catch(e){ showMsg($("wdMsg"), arError(e), "err"); }
+  $("wdBtn").disabled = false;
+};
+
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("link").value); $("copy").textContent = "تم النسخ"; setTimeout(() => $("copy").textContent = "نسخ", 1500); } catch(e){ $("link").select(); } };
 </script>
 </body>
 </html>
