@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#0b1028" name="theme-color"/>
+<title>English Skills | Engliza Academy</title>
+<link rel="stylesheet" href="engliza.css?v=8">
+<style>.seg5{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:4px}.seg5 .level-card{padding-left:4px!important;padding-right:4px!important;font-size:12.5px!important;white-space:nowrap;min-width:0}body[data-level="upper"]{--lv:#D2456E;--lv-soft:#FBE7EE;--lv-dark:#8E2547}</style>
+</head>
+<body class="v5 lvl-beg" data-resume-meta="" data-resume-title="ENGLISH SKILLS">
+<div class="container">
+<div class="topbar5"><a class="back5" href="home.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></a><span class="crumb5">المهارات</span><span class="spacer5"></span></div>
+<header class="hero5" style="display:block">
+<div class="hero5-kicker">تدرّب خارج الدروس</div>
+<h1>English Skills</h1>
+<p class="hero5-sub">اختر مستواك، وابدأ بالمهارة اللي تبيها</p>
+<div class="seg5" role="group" aria-label="المستوى">
+<button aria-pressed="true" class="level-card selected" data-level="beginner" type="button">Beginner</button>
+<button aria-pressed="false" class="level-card" data-level="pre" type="button">Pre-Int</button>
+<button aria-pressed="false" class="level-card" data-level="intermediate" type="button">Inter</button>
+<button aria-pressed="false" class="level-card" data-level="upper" type="button">Upper</button>
+<button aria-pressed="false" class="level-card" data-level="advanced" type="button">Advanced</button>
+</div>
+</header>
+<div class="sec5" id="selectedLevelLabel">المهارات · Beginner</div>
+<div class="list5" style="margin-top:0">
+<article class="skill-card reading row5" style="min-height:88px">
+<a class="skill-button lvbtn" href="reading-page.html" id="readingLink" aria-label="Reading"></a>
+<span class="tile5 skill-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span>
+<span class="txt5"><span class="en5" style="font-size:17px">Reading</span><span class="ar5" id="readingDescription">نصوص قصيرة مع صور وأسئلة</span></span>
+<span class="skill-count" id="readingCount"></span>
+</article>
+<article class="skill-card listening row5" style="min-height:88px">
+<a class="skill-button lvbtn" href="listening-page.html" id="listeningLink" aria-label="Listening"></a>
+<span class="tile5 skill-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span>
+<span class="txt5"><span class="en5" style="font-size:17px">Listening</span><span class="ar5" id="listeningDescription">مقاطع صوتية تدرّب أذنك</span></span>
+<span class="skill-count" id="listeningCount"></span>
+</article>
+<article class="skill-card vocabulary row5" style="min-height:88px">
+<a class="skill-button lvbtn" href="vocabulary-page.html" id="vocabularyLink" aria-label="Vocabulary"></a>
+<span class="tile5 skill-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span>
+<span class="txt5"><span class="en5" style="font-size:17px">Vocabulary</span><span class="ar5" id="vocabularyDescription">كلمات بالنطق والأمثلة</span></span>
+<span class="skill-count" id="vocabularyCount"></span>
+</article>
+</div>
+<details class="how5" style="margin-top:16px"><summary>لا تعرف من وين تبدأ؟<span>عرض</span></summary><ul><li>اختر المستوى اللي تدرس دروسه حاليًا، ثم ابدأ بالمهارة اللي تبي تطوّرها.</li><li>يُفضّل تنهي معظم دروس المستوى أولًا، ثم تنتقل للقراءة والاستماع والمفردات.</li></ul></details>
+</div>
+<script>
+/*
+  روابط المستويات الحالية محفوظة كما وردت في كود الصفحة.
+  روابط Advanced تُترك فارغة عمدًا حتى تُضاف ملفاتها لاحقًا.
+*/
+
+const levels = {
+  beginner: {
+    name: "المبتدئ",
+    english: "Beginner",
+    reading: "reading-page.html",
+    listening: "listening-page.html",
+    vocabulary: "vocabulary-page.html",
+    count: {
+      reading: "30 قراءة",
+      listening: "30 مقطع",
+      vocabulary: "32 موضوع"
+    }
+  },
+
+  pre: {
+    name: "ما قبل المتوسط",
+    english: "Pre-intermediate",
+    reading: "reading-pre-intermediate.html",
+    listening: "listening-pre-intermediate.html",
+    vocabulary: "vocabulary-pre-intermediate.html",
+    count: {
+      reading: "30 قراءة",
+      listening: "45 مقطع",
+      vocabulary: "30 موضوع"
+    }
+  },
+
+  intermediate: {
+    name: "المتوسط",
+    english: "Intermediate",
+    reading: "reading-intermediate.html",
+    listening: "listening-intermediate.html",
+    vocabulary: "vocabulary-intermediate.html",
+    count: {
+      reading: "30 قراءة",
+      listening: "45 مقطع",
+      vocabulary: "30 موضوع"
+    }
+  },
+
+  upper: {
+    name: "فوق المتوسط",
+    english: "Upper-Intermediate",
+    reading: "reading-upper.html",
+    listening: "listening-upper.html",
+    vocabulary: "vocabulary-upper.html",
+    count: {
+      reading: "11 قراءة",
+      listening: "50 استماع",
+      vocabulary: "10 مواضيع"
+    }
+  },
+
+  advanced: {
+    name: "المتقدم",
+    english: "Advanced",
+    reading: "reading-advanced.html",
+    listening: "listening-advanced.html",
+    vocabulary: "vocabulary-advanced.html",
+    count: {
+      reading: "10 قراءات",
+      listening: "10 استماعات",
+      vocabulary: "10 مواضيع"
+    }
+  }
+};
+
+const skillConfig = {
+  reading: {
+    linkId: "readingLink",
+    countId: "readingCount",
+    descriptionId: "readingDescription",
+    readyText: "ابدأ القراءة",
+    placeholderText: "القراءة قريبًا"
+  },
+
+  listening: {
+    linkId: "listeningLink",
+    countId: "listeningCount",
+    descriptionId: "listeningDescription",
+    readyText: "ابدأ الاستماع",
+    placeholderText: "الاستماع قريبًا"
+  },
+
+  vocabulary: {
+    linkId: "vocabularyLink",
+    countId: "vocabularyCount",
+    descriptionId: "vocabularyDescription",
+    readyText: "ابدأ المفردات",
+    placeholderText: "المفردات قريبًا"
+  }
+};
+
+const defaultDescriptions = {
+  reading: "نصوص قصيرة مع صور وأسئلة",
+  listening: "مقاطع صوتية تدرّب أذنك",
+  vocabulary: "كلمات بالنطق والأمثلة"
+};
+
+function updateSkill(skillKey, level) {
+  const config = skillConfig[skillKey];
+  const link = document.getElementById(config.linkId);
+  const count = document.getElementById(config.countId);
+  const description = document.getElementById(config.descriptionId);
+  const target = level[skillKey];
+
+  count.textContent = level.count[skillKey];
+  description.textContent = defaultDescriptions[skillKey];
+
+  if (target) {
+    link.href = target;
+    link.classList.remove("coming-soon");
+    link.removeAttribute("aria-disabled");
+    link.innerHTML = "";
+    link.tabIndex = 0;
+  } else {
+    link.removeAttribute("href");
+    link.classList.add("coming-soon");
+    link.setAttribute("aria-disabled", "true");
+    link.textContent = "";
+    link.tabIndex = -1;
+  }
+}
+
+function selectLevel(levelKey) {
+  const level = levels[levelKey];
+  if (!level) return;
+
+  document.querySelectorAll(".level-card").forEach(card => {
+    const isSelected = card.dataset.level === levelKey;
+
+    card.classList.toggle("selected", isSelected);
+    card.setAttribute("aria-pressed", String(isSelected));
+
+    const status = card.querySelector(".level-status");
+    if (status) status.textContent = isSelected ? "المستوى المختار" : "";
+  });
+
+  document.getElementById("selectedLevelLabel").textContent =
+    `المهارات · ${level.english}`;
+  document.body.dataset.level = levelKey;
+
+  updateSkill("reading", level);
+  updateSkill("listening", level);
+  updateSkill("vocabulary", level);
+
+  document.querySelectorAll(".skill-card").forEach(card => {
+    card.classList.remove("skill-highlight");
+    void card.offsetWidth;
+    card.classList.add("skill-highlight");
+  });
+}
+
+document.querySelectorAll(".level-card").forEach(card => {
+  card.addEventListener("click", () => {
+    selectLevel(card.dataset.level);
+  });
+});
+
+/* Initial level */
+selectLevel("beginner");
+</script>
+<script src="js/resume.js" type="module"></script>
+</body>
+</html>
